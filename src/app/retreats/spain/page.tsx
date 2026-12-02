@@ -1,5 +1,5 @@
 "use client";
-// DRAFT — Casa Amor, Spain, June 2027. Duplicated from the Mexico page.
+// Casa Amor, Spain, June 15–20, 2027. Live Dec 2026.
 // Search this file for "TBD" to find every hold still to fill in.
 // PhotoHold = image slot to replace with <Image>. TextHold = copy to write.
 

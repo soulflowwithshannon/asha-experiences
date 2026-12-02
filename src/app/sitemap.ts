@@ -41,6 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://ashaexperiences.com/retreats/spain",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: "https://ashaexperiences.com/retreats/kenya",
       lastModified: new Date(),
       changeFrequency: "weekly",
