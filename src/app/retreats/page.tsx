@@ -122,7 +122,7 @@ export default function RetreatsPage() {
         <h1 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(38px,6vw,64px)", color: "var(--color-text-headline)", fontWeight: 700, lineHeight: 1.05, marginBottom: 18 }}>
           choose your journey
         </h1>
-        <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(20px,2.6vw,26px)", color: "var(--color-text-body)", maxWidth: 560, margin: "0 auto" }}>
+        <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(20px,2.6vw,26px)", color: "var(--color-text-body)", maxWidth: 720, margin: "0 auto", textWrap: "balance" }}>
           small groups, faraway places, and the version of you you&apos;ve been missing.
         </p>
       </section>

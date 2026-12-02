@@ -315,7 +315,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
     ),
   },
   {
-    question: "I've never done a retreat, and I don't really \"do\" vulnerability.",
+    question: "I've never done a retreat, and opening up is new to me. will I fit in?",
     answer: (
       <div>
         <p style={faqPara}>most women who come haven&apos;t done one either. <strong>nothing here is mandatory:</strong> some women go deep on day one, others watch for a day or two first, <em>and both are welcome.</em></p>

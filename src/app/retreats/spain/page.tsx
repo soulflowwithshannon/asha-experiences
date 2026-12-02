@@ -111,8 +111,8 @@ function SpainHero() {
           Andalusia, Spain
         </p>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: "clamp(15px,2vw,20px)", fontWeight: 500, color: "#F6E3EC", maxWidth: 640, margin: "40px auto 0", lineHeight: 1.7 }}>
-          <span style={{ display: "block", fontSize: "clamp(21px,2.8vw,28px)", fontWeight: 400, letterSpacing: "0.08em", color: "#FFF4FA", lineHeight: 1.3 }}>a summer love affair with yourself</span>
-          <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(18px,2.2vw,22px)", lineHeight: 1.3, color: "#F6E3EC" }}>ten women. one summer house. one hot girl summer.</span>
+          <span className="amor-tagline" style={{ display: "block", fontSize: "clamp(21px,2.8vw,28px)", fontWeight: 400, letterSpacing: "0.08em", color: "#FFF4FA", lineHeight: 1.3 }}>a summer love affair <br className="amor-phone-br" />with yourself</span>
+          <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(18px,2.2vw,22px)", lineHeight: 1.3, color: "#F6E3EC" }}>ten women. one summer house. <br className="amor-phone-br" />one hot girl summer.</span>
         </p>
         <a href="#rooms" className="amor-btn" style={{ display: "inline-block", marginTop: 40, padding: "14px 30px", borderRadius: 999, background: AMOR.pink, color: "#fff", fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.04em", textDecoration: "none", boxShadow: `0 0 24px rgba(255,79,174,0.55)` }}>
           come fall in love with your life →
@@ -194,7 +194,7 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     body: <>dinner by candlelight in the garden, with women who already feel like old friends.</>,
     why: "you're met, without having to explain yourself.",
     photo: "a long garden table at dusk, set with plates and glowing candles",
-    img: "/images/spain garden table.jpeg",
+    img: "/images/spain garden table clear.jpg",
     imgPos: "center 78%",
     light: true,
   },
@@ -270,9 +270,10 @@ function DayTimeline() {
         <FadeIn delay={0.1}>
           <div style={{ marginTop: 72, textAlign: "center" }}>
             <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(44px,7vw,72px)", color: "#FFF4FA", lineHeight: 1.1, textShadow: neonGlow, marginBottom: 20 }}>and through it all, sisterhood</p>
-            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "#F6DDEA", lineHeight: 1.5 }}>
-              women beside you. truth in the room. laughter that opens the body.<br />
-              the relief of not having to explain yourself. the relief of being met.
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: "clamp(14.5px,1.6vw,16px)", color: "#F6DDEA", lineHeight: 1.4 }}>
+              {["women beside you.", "truth in the room.", "laughter that opens the body.", "the relief of not having to explain yourself.", "the relief of being met."].map((t, i) => (
+                <span key={t} style={{ display: "block", marginTop: i ? 10 : 0, textWrap: "balance" }}>{t}</span>
+              ))}
             </p>
           </div>
         </FadeIn>
@@ -305,6 +306,8 @@ function AmorStyles() {
       .amor-float { animation: amor-float 7s ease-in-out infinite; }
       @keyframes amor-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
       .amor-marquee { animation: amor-marquee 38s linear infinite; }
+      .amor-phone-br { display: none; }
+      @media (max-width: 560px) { .amor-phone-br { display: inline; } .amor-tagline { font-size: 26px !important; letter-spacing: 0.06em !important; } }
       @keyframes amor-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
       .amor-pulse { display: inline-block; animation: amor-pulse 2.4s ease-in-out infinite; }
       .amor-btn { transition: transform 0.25s ease, box-shadow 0.25s ease; }
@@ -355,7 +358,7 @@ const pinkEm: React.CSSProperties = { color: AMOR.pink, fontStyle: "italic" };
 
 const faqs: { question: string; answer: ReactNode }[] = [
   {
-    question: "I've never done a retreat, and I don't really \"do\" vulnerability.",
+    question: "I've never done a retreat, and opening up is new to me. will I fit in?",
     answer: (
       <div>
         <p style={faqPara}>most women who come haven&apos;t done one either. <strong>nothing here is mandatory:</strong> some women go deep on day one, others float in the pool and watch for a day or two first, <em style={pinkEm}>and both are welcome.</em></p>
@@ -655,10 +658,10 @@ function ClosingBand() {
     <section style={{ position: "relative", overflow: "hidden", padding: "72px 24px", textAlign: "center", background: `radial-gradient(ellipse at 15% 20%, rgba(189,235,218,0.25), transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(255,79,174,0.3), transparent 55%), ${AMOR.night}` }}>
       <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><NeonHeart size={48} className="amor-flicker" /></div>
       <p className="amor-flicker" style={{ fontFamily: "var(--font-script)", fontSize: "clamp(48px,8vw,88px)", color: "#FFF4FA", lineHeight: 1.05, textShadow: neonGlow, marginBottom: 16 }}>
-        your seat at the table is waiting
+        your seat <br className="amor-phone-br" />at the table <br className="amor-phone-br" />is waiting
       </p>
       <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "#F6DDEA", marginBottom: 32 }}>
-        <span style={{ display: "block", fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, color: "#FFF4FA", marginBottom: 10 }}>come for the sunshine. stay for the sisterhood. this summer, you&apos;re the one. <span aria-hidden="true" style={{ fontStyle: "normal" }}>🍒</span></span>
+        <span style={{ display: "block", fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, lineHeight: 1.25, textWrap: "balance", color: "#FFF4FA", marginBottom: 10 }}>come for the sunshine. <br className="amor-phone-br" />stay for the sisterhood. <br className="amor-phone-br" />this summer, you&apos;re the one. <span aria-hidden="true" style={{ fontStyle: "normal" }}>🍒</span></span>
         June 15 – 20, 2027 · only 10 spots
       </p>
       <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
