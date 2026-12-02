@@ -355,11 +355,11 @@ function WhatsNext() {
   const cta: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 13, fontWeight: 600, color: "var(--color-accent)" };
   return (
     <section style={{ background: "var(--color-bg-surface)", padding: "56px 24px 64px" }}>
-      <div style={{ maxWidth: 760, margin: "0 auto" }}>
+      <div style={{ maxWidth: 980, margin: "0 auto" }}>
         <FadeIn>
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--color-text-body)", textAlign: "center", marginBottom: 24 }}>what&apos;s next</p>
         </FadeIn>
-        <div className="next-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+        <div className="next-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
           <FadeIn>
             <Link href="/retreats/spain" style={card}>
               <p style={label}>Spain, June 2027</p>
@@ -368,6 +368,13 @@ function WhatsNext() {
             </Link>
           </FadeIn>
           <FadeIn delay={0.08}>
+            <Link href="/retreats/kenya" style={card}>
+              <p style={label}>Kenya, November 2027</p>
+              <p style={title}>Into the Wild</p>
+              <span style={cta}>see the retreat →</span>
+            </Link>
+          </FadeIn>
+          <FadeIn delay={0.16}>
             <Link href="/retreats/custom" style={card}>
               <p style={title}>your own retreat</p>
               <p style={line}>for your friends, your team or your community.</p>
@@ -376,7 +383,7 @@ function WhatsNext() {
           </FadeIn>
         </div>
       </div>
-      <style>{`@media(max-width:600px){.next-grid{grid-template-columns:1fr!important}}`}</style>
+      <style>{`@media(max-width:760px){.next-grid{grid-template-columns:1fr!important}}`}</style>
     </section>
   );
 }
