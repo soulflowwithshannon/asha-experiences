@@ -447,7 +447,6 @@ ${kenyaCta}
     readTime: "4 min read",
     theme: "the experience",
     destination: true,
-    draft: true,
     image: "/images/Vejer de la Frontera.jpeg",
     body: `
 <p>You know that summer you've been promising yourself? The one where you stop overthinking and say yes to what excites you?</p>
@@ -482,7 +481,7 @@ ${kenyaCta}
 <h2>We do the week together</h2>
 <p>Some retreats give you a morning session and a dinner, and the rest is on you. Casa Amor isn't that. From airport pickup to the last goodbye, we're a group, and the week is planned for you.</p>
 
-<p>You still get time to yourself every afternoon. If you want to see Seville, Cádiz or Tarifa, they're all close. Come early or stay on, and we'll help you plan it.</p>
+<p>You still get a few hours to yourself every afternoon. Save Seville, Cádiz or Tarifa for before or after: come early or stay on, and we'll help you plan it.</p>
 
 <h2>Who it's for</h2>
 <p>The woman who's been holding it all together and forgot to make room for a little fun. Maybe you're healing from a heartbreak or a big change. Maybe nothing's wrong at all, and life just needs more adventure.</p>
