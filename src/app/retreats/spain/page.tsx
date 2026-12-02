@@ -154,14 +154,15 @@ function HeartDivider() {
    to neon night as you scroll. Not every stop happens every day (flamenco,
    the horseback ride are one-offs), hence "a day (or five)". */
 
-const dayStops: { when: string; title: string; body: ReactNode; why: string; photo: string; img?: string; img2?: string; photo2?: string; light?: boolean }[] = [
+const dayStops: { when: string; title: string; body: ReactNode; why: string; photo: string; img?: string; imgPos?: string; light?: boolean }[] = [
   {
     when: "sunrise",
     title: "wake up slow",
     body: <>yoga and somatic work in the shala, then journaling by the saltwater pool while the house is still quiet.</>,
     why: "you come back into your body before the world asks anything of you.",
-    photo: "Shannon stretching, arms raised in soft morning light",
-    img: "/images/Shannon stretch.jpg",
+    photo: "people resting on yoga mats in a bright room, a teacher seated by the windows",
+    img: "/images/Inner festival yoga.JPG",
+    imgPos: "center 22%",
   },
   {
     when: "late morning",
@@ -184,10 +185,8 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "feel it all",
     body: <>a sunset horseback ride along the beach. another night, a flamenco class and a live show in Vejer.</>,
     why: "joy and fire get to live in your body again.",
-    photo: "three riders on horseback walking along the shoreline",
-    img: "/images/spain horseback riding.webp",
-    photo2: "a flamenco dancer in a red ruffled dress mid-spin, a guitarist playing beside her",
-    img2: "/images/spain flamenco dance.webp",
+    photo: "a flamenco dancer in a red ruffled dress mid-spin, a guitarist playing beside her",
+    img: "/images/spain flamenco dance.webp",
   },
   {
     when: "evening",
@@ -250,18 +249,9 @@ function DayTimeline() {
 
                   <div style={{ order: left ? 1 : 0, transform: `rotate(${left ? 2 : -2}deg)` }} className="amor-stop-photo">
                     <div style={{ background: "#fff", padding: 10, paddingBottom: 34, borderRadius: 6, boxShadow: "0 10px 30px rgba(36,23,42,0.18)" }}>
-                      {s.img && s.img2 ? (
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, aspectRatio: "4/3" }}>
-                          <div style={{ position: "relative", borderRadius: 2, overflow: "hidden" }}>
-                            <Image src={s.img} alt={s.photo} fill sizes="(max-width: 760px) 45vw, 230px" style={{ objectFit: "cover", objectPosition: "center 60%" }} />
-                          </div>
-                          <div style={{ position: "relative", borderRadius: 2, overflow: "hidden" }}>
-                            <Image src={s.img2} alt={s.photo2 ?? ""} fill sizes="(max-width: 760px) 45vw, 230px" style={{ objectFit: "cover", objectPosition: "42% center" }} />
-                          </div>
-                        </div>
-                      ) : s.img ? (
+                      {s.img ? (
                         <div style={{ position: "relative", aspectRatio: "4/3", borderRadius: 2, overflow: "hidden" }}>
-                          <Image src={s.img} alt={s.photo} fill sizes="(max-width: 760px) 90vw, 460px" style={{ objectFit: "cover" }} />
+                          <Image src={s.img} alt={s.photo} fill sizes="(max-width: 760px) 90vw, 460px" style={{ objectFit: "cover", objectPosition: s.imgPos ?? "center" }} />
                         </div>
                       ) : (
                         <PhotoHold label={s.photo} aspectRatio="4/3" style={{ borderRadius: 2 }} />

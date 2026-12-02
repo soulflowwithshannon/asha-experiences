@@ -439,53 +439,69 @@ ${kenyaCta}
   {
     // target search: "women's retreats in Spain" (+ 2027)
     slug: "womens-retreats-in-spain-2027",
-    title: "Women's retreats in Spain 2027: what we're planning",
+    title: "Women's retreats in Spain 2027: a week at Casa Amor",
     metaTitle: "Women's retreats in Spain 2027",
-    description: "Looking at women's retreats in Spain for 2027? Here's what we're planning for Casa Amor in Andalusia, what the week will feel like, and how to hear first.",
-    summary: "A white hilltop town, the beaches of the Costa de la Luz, and slow June evenings. A first look at Casa Amor, our 2027 retreat in Spain.",
-    date: "2026-11-25",
+    description: "Looking at women's retreats in Spain for 2027? Here's what five nights at Casa Amor in Andalusia look like: the house, the days, the rooms and the prices.",
+    summary: "A white hilltop town, the beaches of the Costa de la Luz, and one summer house for ten women. What a week at Casa Amor looks like.",
+    date: "2026-12-02",
     readTime: "4 min read",
     theme: "the experience",
     destination: true,
     draft: true,
     image: "/images/Vejer de la Frontera.jpeg",
     body: `
-<p>If you've been looking at women's retreats in Spain for 2027, here's a first look at what we're planning: <strong>Casa Amor</strong>, five nights in Andalusia in June 2027.</p>
+<p>You know that summer you've been promising yourself? The one where you stop overthinking and say yes to what excites you?</p>
 
-<p>It isn't open for booking yet. This is us thinking out loud, so you know what's coming.</p>
+<p>We're making it happen in Spain. <strong>Casa Amor</strong> is five nights in Andalusia, from June 15 to 20, 2027, for no more than ten women. If you're looking at women's retreats in Spain for 2027, here's what the week looks like.</p>
 
 <h2>Why Andalusia</h2>
-<p>[PLACEHOLDER: in your own words, why you chose Spain, and this corner of it, for Casa Amor]</p>
+<p>Slow mornings, whitewashed villages, and long lunches that turn into even longer conversations. That's why we chose it.</p>
 
-<p>Casa Amor sits between the countryside around Vejer de la Frontera, a small white town on a hill in the province of Cádiz, and the beaches of the Costa de la Luz on the Atlantic coast. It's a slower, quieter Spain than most people picture.</p>
+<p>We stay in a private finca outside Vejer de la Frontera, a small white town in the province of Cádiz, on the edge of a natural park. The beaches of the Costa de la Luz are a short drive away.</p>
 
-<p>Spain is also one of the easiest places in Europe to travel on your own, and Vejer is small and walkable.</p>
+<p>Spain is also one of the easiest places in Europe to travel on your own. Vejer is small and walkable, and people still say hello in the street.</p>
 
-<h2>What a women's retreat in Spain could feel like</h2>
-<p>Here's what we're planning for the week. Some of it may change as we finalize the details.</p>
-<ul>
-<li>slow mornings, and a real siesta. June in Andalusia is warm, so afternoons slow right down</li>
-<li>a saltwater pool to float in</li>
-<li>candlelit dinners in the garden</li>
-<li>beach picnics on the Costa de la Luz</li>
-<li>a sunset horseback ride along the beach</li>
-<li>a flamenco class, and a live show in Vejer</li>
-<li>sound baths, circles, and time to actually rest</li>
-</ul>
-<p>[PLACEHOLDER: check this list against the final Casa Amor itinerary before publishing]</p>
+<h2>One summer house, ten women</h2>
+<p>If you've been on retreat with us before, this one has a different energy. It's a summer house. We share the kitchen, the living room, the pool and the bathrooms, even if you book a private bedroom.</p>
+
+<p>Expect borrowed sunscreen, a queue for the mirror, and 2am talks in the kitchen. If you love a full house, you'll love this.</p>
+
+<h2>What a day looks like</h2>
+<p><strong>Sunrise.</strong> Yoga and somatic work in the shala, then journaling by the saltwater pool while the house is still quiet.</p>
+
+<p><strong>Late morning.</strong> A long breakfast in the garden, a swim, a nap if you want one.</p>
+
+<p><strong>Afternoon.</strong> Picnics on the sand, and a few hours of free time. June in Andalusia is warm, so siesta is part of the schedule.</p>
+
+<p><strong>Golden hour.</strong> A sunset horseback ride along the beach. Another night, a flamenco class and a live show in Vejer.</p>
+
+<p><strong>Evening.</strong> Dinner by candlelight at a long table in the garden.</p>
+
+<p><strong>Night.</strong> Sound baths under the stars. And one night, a villa watch party for the Love Island girlies.</p>
+
+<h2>We do the week together</h2>
+<p>Some retreats give you a morning session and a dinner, and the rest is on you. Casa Amor isn't that. From airport pickup to the last goodbye, we're a group, and the week is planned for you.</p>
+
+<p>You still get time to yourself every afternoon. If you want to see Seville, Cádiz or Tarifa, they're all close. Come early or stay on, and we'll help you plan it.</p>
 
 <h2>Who it's for</h2>
-<p>The same women who come on every ASHA retreat: women who've spent years putting everyone else first and are ready to come back to themselves.</p>
+<p>The woman who's been holding it all together and forgot to make room for a little fun. Maybe you're healing from a heartbreak or a big change. Maybe nothing's wrong at all, and life just needs more adventure.</p>
 
-<p>You don't need to know anyone. Most women who come on retreat with us arrive on their own (here's <a href="/blog/going-on-a-womens-retreat-alone-heres-what-happened">what that's really like</a>). We're keeping the group small. [PLACEHOLDER: group size, e.g. "no more than 10 women"]</p>
+<p>You don't need to know anyone. Most women come on their own (here's <a href="/blog/going-on-a-womens-retreat-alone-heres-what-happened">what that's really like</a>). You don't need to be especially fit either, and nothing is mandatory.</p>
 
-<h2>What we don't know yet</h2>
+<h2>Rooms and prices</h2>
 <ul>
-<li><strong>price and rooms:</strong> [PLACEHOLDER: price and room options, once set]</li>
-<li><strong>getting there:</strong> [PLACEHOLDER: which airport we'll collect everyone from]</li>
+<li><strong>The main character suite, $3,200:</strong> your own bedroom with a queen or king bed, and a shared bathroom</li>
+<li><strong>The bestie suite, $2,700:</strong> a twin room for two. Bring your best friend, or come solo and we'll pair you with another woman</li>
+<li><strong>The hideaway, $2,000:</strong> a bunk in the wooden cabin, which sleeps up to three and has its own bathroom and terrace</li>
 </ul>
 
-<p>If you're weighing up the cost of a retreat in general, <a href="/blog/how-to-afford-a-womens-retreat">how to afford a women's retreat</a> might help. And if you're comparing options, our <a href="/blog/womens-retreats-2027-ultimate-guide">2027 guide to women's retreats</a> covers what to look for in any of them.</p>
+<p>Prices are per person. Every room includes all meals, activities and transport for the week, including airport transfers. Flights, personal spending and travel insurance aren't included.</p>
+
+<h2>Getting there</h2>
+<p>Fly into Málaga (AGP) on June 15 and plan to land by 3pm. We pick everyone up and drive to the house together. If your flight is late, tell us. Your ride is always covered. On June 20, we take you back to the airport.</p>
+
+<p>If you're weighing up the cost, <a href="/blog/how-to-afford-a-womens-retreat">how to afford a women's retreat</a> might help. And if you're comparing options, our <a href="/blog/womens-retreats-2027-ultimate-guide">2027 guide to women's retreats</a> covers what to look for in any of them.</p>
 ${spainCta}
     `.trim(),
   },
