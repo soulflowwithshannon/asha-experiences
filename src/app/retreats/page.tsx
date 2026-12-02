@@ -2,7 +2,7 @@
 // social, so it has to work as a fast, thumb-friendly list on a phone.
 //
 // Keep `retreats` in date order and current: when a retreat ends, drop its
-// card (Morocco ends Dec 5 2026).
+// card.
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,28 +53,6 @@ type Retreat = {
 
 const retreats: Retreat[] = [
   {
-    name: "Sacred Sands",
-    place: "Morocco",
-    dates: "Nov 29 – Dec 5, 2026",
-    line: "seven days in the desert, the Atlas foothills and the medina.",
-    status: "starting soon",
-    href: "/retreats/morocco",
-    cta: "see the retreat",
-    image: "/images/morocco-hero-v2.png",
-    alt: "the Moroccan desert at golden hour",
-  },
-  {
-    name: "Into the Wild",
-    place: "Kenya",
-    dates: "Nov 28 – Dec 4, 2027",
-    line: "a safari retreat on 90,000 acres of open savannah.",
-    status: "now booking",
-    href: "/retreats/kenya",
-    cta: "see the retreat",
-    image: "/images/Into the Wild Hero.jpg",
-    alt: "the savannah at Ol Pejeta, Kenya",
-  },
-  {
     name: "Casa Amor",
     place: "Andalusia, Spain",
     dates: "June 15 – 20, 2027",
@@ -87,6 +65,17 @@ const retreats: Retreat[] = [
     position: "center 60%",
   },
   {
+    name: "Into the Wild",
+    place: "Ol Pejeta, Kenya",
+    dates: "Nov 28 – Dec 4, 2027",
+    line: "six nights between the open plains of Ol Pejeta and the base of Mount Kenya.",
+    status: "now booking",
+    href: "/retreats/kenya",
+    cta: "see the retreat",
+    image: "/images/Into the Wild Hero.jpg",
+    alt: "the savannah at Ol Pejeta, Kenya",
+  },
+  {
     name: "Your Own Retreat",
     place: "anywhere you dream",
     dates: "any dates",
@@ -94,9 +83,8 @@ const retreats: Retreat[] = [
     status: "custom",
     href: "/retreats/custom",
     cta: "design yours",
-    image: "/images/ReturnToLove girls group.jpg",
-    alt: "a group of women arm in arm, laughing under string lights",
-    position: "center 35%",
+    image: "/images/Mexican jungle.jpeg",
+    alt: "sunlight falling through tall palms onto a quiet jungle path",
   },
 ];
 
@@ -104,7 +92,7 @@ function Card({ r, i }: { r: Retreat; i: number }) {
   const inner = (
     <>
       <div className="rc-img">
-        <Image src={r.image} alt={r.alt} fill sizes="(max-width: 760px) 100vw, (max-width: 1080px) 380px, 300px" style={{ objectFit: "cover", objectPosition: r.position ?? "center" }} priority={i < 2} />
+        <Image src={r.image} alt={r.alt} fill sizes="(max-width: 760px) 100vw, (max-width: 1080px) 33vw, 400px" style={{ objectFit: "cover", objectPosition: r.position ?? "center" }} priority={i < 2} />
       </div>
       <div className="rc-shade" aria-hidden="true" />
       <span className="rc-status">{r.status}</span>
@@ -159,8 +147,8 @@ export default function RetreatsPage() {
       </section>
 
       <style>{`
-        .rc-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-        .rc { position: relative; display: block; aspect-ratio: 3 / 4.6; border-radius: 10px; overflow: hidden; text-decoration: none; background: #2D2521; box-shadow: 0 10px 30px rgba(45,37,33,0.12); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+        .rc-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .rc { position: relative; display: block; aspect-ratio: 3 / 4.1; border-radius: 10px; overflow: hidden; text-decoration: none; background: #2D2521; box-shadow: 0 10px 30px rgba(45,37,33,0.12); transition: transform 0.35s ease, box-shadow 0.35s ease; }
         .rc:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(45,37,33,0.22); }
         .rc:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
         .rc-img { position: absolute; inset: 0; transition: transform 0.9s ease; }
@@ -177,10 +165,6 @@ export default function RetreatsPage() {
         .rc-btn { display: inline-block; padding: 13px 28px; font-family: var(--font-dm-sans); font-size: 13px; letter-spacing: 0.04em; text-decoration: none; }
         .rc-btn-fill { background: var(--color-accent); color: #FFFCF5; border: 1px solid var(--color-accent); }
         .rc-btn-line { border: 1px solid var(--color-accent); color: var(--color-accent); }
-        @media (max-width: 1080px) {
-          .rc-grid { grid-template-columns: 1fr 1fr; max-width: 760px; }
-          .rc { aspect-ratio: 4 / 5; }
-        }
         @media (max-width: 760px) {
           .rc-grid { grid-template-columns: 1fr; gap: 16px; }
           .rc { aspect-ratio: 4 / 3.6; }
