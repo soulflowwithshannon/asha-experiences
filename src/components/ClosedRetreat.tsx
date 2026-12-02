@@ -59,13 +59,13 @@ export type ClosedRetreatProps = {
 
 const NEXT = [
   {
-    href: "/retreats/spain-waitlist",
+    href: "/retreats/spain",
     image: "/images/Vejer de la Frontera.jpeg",
     alt: "the white town of Vejer de la Frontera",
     eyebrow: "Andalusia, Spain · June 15 – 20, 2027",
     name: "Casa Amor",
     line: "five nights between the countryside of Vejer and the beaches of the Costa de la Luz.",
-    cta: "join the Spain list →",
+    cta: "see the retreat →",
   },
   {
     href: "/retreats/kenya",

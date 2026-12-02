@@ -361,10 +361,10 @@ function WhatsNext() {
         </FadeIn>
         <div className="next-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
           <FadeIn>
-            <Link href="/retreats/spain-waitlist" style={card}>
+            <Link href="/retreats/spain" style={card}>
               <p style={label}>Spain, June 2027</p>
               <p style={title}>Casa Amor</p>
-              <span style={cta}>join the Spain list →</span>
+              <span style={cta}>see the retreat →</span>
             </Link>
           </FadeIn>
           <FadeIn delay={0.08}>
