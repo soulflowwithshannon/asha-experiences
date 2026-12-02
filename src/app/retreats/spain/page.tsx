@@ -162,7 +162,7 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     why: "you come back into your body before the world asks anything of you.",
     photo: "people resting on yoga mats in a bright room, a teacher seated by the windows",
     img: "/images/Inner festival yoga.JPG",
-    imgPos: "center 22%",
+    imgPos: "center 36%",
   },
   {
     when: "late morning",
@@ -193,8 +193,9 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "the long table",
     body: <>dinner by candlelight in the garden, with women who already feel like old friends.</>,
     why: "you're met, without having to explain yourself.",
-    photo: "a long candlelit dinner table in the garden under string lights",
-    img: "/images/casa amor candle table.jpg",
+    photo: "a long garden table at dusk, set with plates and glowing candles",
+    img: "/images/spain garden table.jpeg",
+    imgPos: "center 78%",
     light: true,
   },
   {
@@ -202,8 +203,9 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "let it go",
     body: <>sound baths under the stars, to release what you came here to put down.</>,
     why: "you leave lighter than you arrived.",
-    photo: "women lying under blankets during a candlelit sound bath, crystal bowls glowing",
-    img: "/images/sound healing.jpg",
+    photo: "singing bowls, mats and blankets laid out on the sand at sunset",
+    img: "/images/spain sound bath.jpeg",
+    imgPos: "center 72%",
     light: true,
   },
 ];
