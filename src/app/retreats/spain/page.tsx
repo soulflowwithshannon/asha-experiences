@@ -1,0 +1,1015 @@
+"use client";
+// DRAFT — Casa Amor, Spain, June 2027. Duplicated from the Mexico page.
+// Search this file for "TBD" to find every hold still to fill in.
+// PhotoHold = image slot to replace with <Image>. TextHold = copy to write.
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { useEffect, useState, ReactNode } from "react";
+import FadeIn from "@/components/FadeIn";
+import { retreatQuotes } from "@/components/Testimonials";
+import VideoPair from "@/components/VideoPair";
+import FaqJsonLd from "@/components/FaqJsonLd";
+import Link from "next/link";
+import { CALENDAR_URL } from "@/components/MeetUs";
+import { SplitHeadline, StaggerBlock, StaggerChild } from "@/components/AnimatedText";
+
+/* ---------- draft placeholders ---------- */
+
+function PhotoHold({ label, aspectRatio = "4/3", dark = false, style }: { label: string; aspectRatio?: string; dark?: boolean; style?: React.CSSProperties }) {
+  return (
+    <div
+      style={{
+        width: "100%",
+        aspectRatio,
+        borderRadius: 8,
+        border: `1.5px dashed ${dark ? "rgba(241,240,229,0.45)" : "var(--color-accent)"}`,
+        background: dark ? "rgba(255,255,255,0.04)" : "var(--color-bg-surface)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        textAlign: "center",
+        padding: 16,
+        ...style,
+      }}
+    >
+      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: dark ? "#E8D5BC" : "var(--color-accent)", fontWeight: 700 }}>
+        photo TBD<br />
+        <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0, fontSize: 13 }}>{label}</span>
+      </p>
+    </div>
+  );
+}
+
+function TextHold({ children = "text TBD", dark = false }: { children?: ReactNode; dark?: boolean }) {
+  return (
+    <span
+      style={{
+        background: dark ? "rgba(232,184,138,0.18)" : "#F3E3C8",
+        outline: `1px dashed ${dark ? "#E8B88A" : "var(--color-accent)"}`,
+        borderRadius: 3,
+        padding: "0 6px",
+        fontStyle: "italic",
+      }}
+    >
+      [{children}]
+    </span>
+  );
+}
+
+/* ---------- hero ---------- */
+
+/* Casa Amor palette: neon pink + mint on a warm night, blended with ASHA cream.
+   Scoped to this page only; the site-wide tokens are untouched. */
+const AMOR = {
+  pink: "#FF4FAE",
+  pinkSoft: "#FBD3E8",
+  mint: "#BDEBDA",
+  mintSoft: "#E6F6EF",
+  mintDeep: "#3E8F78",
+  night: "#24172A",
+};
+const neonGlow = `0 0 4px #fff, 0 0 10px ${AMOR.pink}, 0 0 22px ${AMOR.pink}, 0 0 44px ${AMOR.pink}`;
+
+function NeonHeart({ size = 64, className }: { size?: number; className?: string }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true" style={{ filter: `drop-shadow(0 0 6px ${AMOR.pink}) drop-shadow(0 0 14px ${AMOR.pink})` }}>
+      <path d="M32 54 C 12 40, 6 28, 10 19 C 14 10, 26 9, 32 19 C 38 9, 50 10, 54 19 C 58 28, 52 40, 32 54 Z" stroke="#FFE6F3" strokeWidth="3" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SpainHero() {
+  return (
+    <section style={{ position: "relative", minHeight: "82vh", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", background: AMOR.night }}>
+      {/* Vejer de la Frontera, looking out over the countryside to the coast (ASHA's own photo). */}
+      <Image src="/images/Vejer de la Frontera.jpeg" alt="the white town of Vejer de la Frontera looking out over green countryside to the sea" fill priority sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 47%" }} />
+      {/* night overlay so the neon title still glows over the bright white town */}
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 20% 25%, rgba(189,235,218,0.22), transparent 55%), radial-gradient(ellipse at 80% 80%, rgba(255,79,174,0.30), transparent 55%), linear-gradient(to bottom, rgba(36,23,42,0.55), rgba(36,23,42,0.48) 50%, rgba(36,23,42,0.6))` }} />
+
+      {/* floating hearts */}
+      {[
+        { left: "12%", top: "30%", size: 28, delay: "0s" },
+        { left: "84%", top: "22%", size: 36, delay: "1.2s" },
+        { left: "76%", top: "70%", size: 22, delay: "2.1s" },
+        { left: "18%", top: "74%", size: 30, delay: "0.6s" },
+      ].map((h, i) => (
+        <div key={i} className="amor-float" style={{ position: "absolute", left: h.left, top: h.top, opacity: 0.55, animationDelay: h.delay }}>
+          <NeonHeart size={h.size} />
+        </div>
+      ))}
+
+      <div style={{ position: "relative", zIndex: 2, textAlign: "center", padding: "0 24px" }}>
+        <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: "0.22em", textTransform: "uppercase", color: AMOR.mint, fontWeight: 500, marginBottom: 18 }}>
+          June 15 – 20, 2027
+        </p>
+        <div style={{ display: "flex", justifyContent: "center" }}><NeonHeart size={56} className="amor-flicker" /></div>
+        <h1 className="amor-flicker" style={{ fontFamily: "var(--font-script)", fontSize: "clamp(72px,14vw,150px)", color: "#FFF4FA", fontWeight: 400, lineHeight: 1, margin: "0 0 8px", textShadow: neonGlow }}>
+          Casa Amor
+        </h1>
+        <p style={{ fontFamily: "var(--font-cormorant)", fontSize: "clamp(26px,3.6vw,38px)", color: "#F1F0E5", fontWeight: 600, fontStyle: "italic", marginBottom: 28 }}>
+          Andalusia, Spain
+        </p>
+        <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: "clamp(15px,2vw,20px)", fontWeight: 500, color: "#F6E3EC", maxWidth: 640, margin: "40px auto 0", lineHeight: 1.7 }}>
+          <span style={{ display: "block", fontSize: "clamp(21px,2.8vw,28px)", fontWeight: 400, letterSpacing: "0.08em", color: "#FFF4FA", lineHeight: 1.3 }}>a summer love affair with yourself</span>
+          <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(18px,2.2vw,22px)", lineHeight: 1.3, color: "#F6E3EC" }}>ten women. one summer house. one hot girl summer.</span>
+        </p>
+        <a href="#rooms" className="amor-btn" style={{ display: "inline-block", marginTop: 40, padding: "14px 30px", borderRadius: 999, background: AMOR.pink, color: "#fff", fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.04em", textDecoration: "none", boxShadow: `0 0 24px rgba(255,79,174,0.55)` }}>
+          come fall in love with your life →
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Marquee() {
+  const items = ["summer house life", "saltwater pool", "flamenco in Vejer", "candlelit garden dinners", "beach picnics", "sunset horseback rides", "sound baths", "women who feel like old friends"];
+  const row = items.map((t) => (
+    <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 22, paddingRight: 22 }}>
+      <span>{t}</span><span style={{ color: AMOR.night }}>♥</span>
+    </span>
+  ));
+  return (
+    <div style={{ background: AMOR.pink, color: "#fff", overflow: "hidden", whiteSpace: "nowrap", padding: "14px 0", fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(18px,2.2vw,24px)" }} aria-label={items.join(", ")}>
+      <div className="amor-marquee" style={{ display: "inline-flex" }} aria-hidden="true">
+        {row}{row}
+      </div>
+    </div>
+  );
+}
+
+function HeartDivider() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "0 0 40px" }}>
+      <div style={{ flex: 1, height: 1, background: `linear-gradient(to right, transparent, ${AMOR.pink})` }} />
+      <span className="amor-pulse" style={{ color: AMOR.pink, fontSize: 18, textShadow: `0 0 10px ${AMOR.pink}` }}>♥</span>
+      <div style={{ flex: 1, height: 1, background: `linear-gradient(to left, transparent, ${AMOR.pink})` }} />
+    </div>
+  );
+}
+
+/* ---------- a day at Casa Amor ----------
+   Replaces the old "how do we support that" pillars. One composite day,
+   morning to night; the background moves from mint morning to pink sunset
+   to neon night as you scroll. Not every stop happens every day (flamenco,
+   the horseback ride are one-offs), hence "a day (or five)". */
+
+const dayStops: { when: string; title: string; body: ReactNode; why: string; photo: string; img?: string; img2?: string; photo2?: string; light?: boolean }[] = [
+  {
+    when: "sunrise",
+    title: "wake up slow",
+    body: <>yoga and somatic work in the shala, then journaling by the saltwater pool while the house is still quiet.</>,
+    why: "you come back into your body before the world asks anything of you.",
+    photo: "Shannon stretching, arms raised in soft morning light",
+    img: "/images/Shannon stretch.jpg",
+  },
+  {
+    when: "late morning",
+    title: "nowhere to be",
+    body: <>a long breakfast in the garden, a swim, a nap if you want one. nobody needs you for anything.</>,
+    why: "rest stops being something you earn.",
+    photo: "pink heart-shaped floats drifting in a turquoise pool",
+    img: "/images/casa amor pool.jpg",
+  },
+  {
+    when: "afternoon",
+    title: "beach days",
+    body: <>picnics on the sand with blankets, baskets and <em>a playlist we build together</em>.</>,
+    why: "you remember what it feels like to play.",
+    photo: "turquoise water and golden sand on the Costa de la Luz near Vejer, framed by palms",
+    img: "/images/vejer de la frontera beach.webp",
+  },
+  {
+    when: "golden hour",
+    title: "feel it all",
+    body: <>a sunset horseback ride along the beach. another night, a flamenco class and a live show in Vejer.</>,
+    why: "joy and fire get to live in your body again.",
+    photo: "three riders on horseback walking along the shoreline",
+    img: "/images/spain horseback riding.webp",
+    photo2: "a flamenco dancer in a red ruffled dress mid-spin, a guitarist playing beside her",
+    img2: "/images/spain flamenco dance.webp",
+  },
+  {
+    when: "evening",
+    title: "the long table",
+    body: <>dinner by candlelight in the garden, with women who already feel like old friends.</>,
+    why: "you're met, without having to explain yourself.",
+    photo: "a long candlelit dinner table in the garden under string lights",
+    img: "/images/casa amor candle table.jpg",
+    light: true,
+  },
+  {
+    when: "night",
+    title: "let it go",
+    body: <>sound baths under the stars, to release what you came here to put down.</>,
+    why: "you leave lighter than you arrived.",
+    photo: "women lying under blankets during a candlelit sound bath, crystal bowls glowing",
+    img: "/images/sound healing.jpg",
+    light: true,
+  },
+];
+
+function DayTimeline() {
+  return (
+    <section style={{ position: "relative", padding: "72px 24px 88px", background: `linear-gradient(to bottom, ${AMOR.mintSoft} 0%, #FFF8F2 20%, ${AMOR.pinkSoft} 42%, #F39BC9 58%, #7A3468 76%, ${AMOR.night} 92%)` }}>
+      <div style={{ maxWidth: 1000, margin: "0 auto", position: "relative" }}>
+        <FadeIn>
+          <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,60px)", color: AMOR.pink, textAlign: "center", lineHeight: 1, marginBottom: 4 }}>a day (or five)</p>
+          <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,42px)", color: "var(--color-text-headline)", textAlign: "center", marginBottom: 16 }}>
+            at Casa Amor
+          </h2>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", textAlign: "center", maxWidth: 520, margin: "0 auto 52px", lineHeight: 1.7 }}>
+            out of office. into our summer era.
+          </p>
+        </FadeIn>
+
+        <div className="amor-timeline" style={{ position: "relative" }}>
+          {/* the glowing line */}
+          <div className="amor-line" aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, left: "50%", width: 2, transform: "translateX(-50%)", background: `linear-gradient(to bottom, ${AMOR.mint}, ${AMOR.pink} 50%, #FFD6EC)`, boxShadow: `0 0 12px ${AMOR.pink}` }} />
+
+          <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 64 }}>
+            {dayStops.map((s, i) => {
+              const textMain = s.light ? "#FFF4FA" : "var(--color-text-headline)";
+              const textBody = s.light ? "#F6DDEA" : "var(--color-text-body)";
+              const left = i % 2 === 0;
+              return (
+                <li key={s.when} className={`amor-stop ${left ? "amor-stop-left" : "amor-stop-right"}`} style={{ position: "relative", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 72, alignItems: "center" }}>
+                  {/* heart marker on the line */}
+                  <div className="amor-marker" aria-hidden="true" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", zIndex: 2 }}>
+                    <span className="amor-pulse" style={{ color: s.light ? "#FFE6F3" : AMOR.pink, fontSize: 22, textShadow: `0 0 10px ${AMOR.pink}, 0 0 20px ${AMOR.pink}` }}>♥</span>
+                  </div>
+
+                  <FadeIn delay={0.05} className="amor-stop-text" style={{ order: left ? 0 : 1, textAlign: left ? "right" : "left" }}>
+                    <div>
+                      <p style={{ fontFamily: "var(--font-script)", fontSize: 34, color: s.light ? AMOR.mint : AMOR.pink, lineHeight: 1, marginBottom: 6, textShadow: s.light ? `0 0 12px ${AMOR.mint}` : "none" }}>{s.when}</p>
+                      <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(24px,3vw,32px)", color: textMain, marginBottom: 12 }}>{s.title}</h3>
+                      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: textBody, lineHeight: 1.75, marginBottom: 12 }}>{s.body}</p>
+                      <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: 19, color: s.light ? "#FFD6EC" : AMOR.mintDeep, lineHeight: 1.4 }}>{s.why}</p>
+                    </div>
+                  </FadeIn>
+
+                  <div style={{ order: left ? 1 : 0, transform: `rotate(${left ? 2 : -2}deg)` }} className="amor-stop-photo">
+                    <div style={{ background: "#fff", padding: 10, paddingBottom: 34, borderRadius: 6, boxShadow: "0 10px 30px rgba(36,23,42,0.18)" }}>
+                      {s.img && s.img2 ? (
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, aspectRatio: "4/3" }}>
+                          <div style={{ position: "relative", borderRadius: 2, overflow: "hidden" }}>
+                            <Image src={s.img} alt={s.photo} fill sizes="(max-width: 760px) 45vw, 230px" style={{ objectFit: "cover", objectPosition: "center 60%" }} />
+                          </div>
+                          <div style={{ position: "relative", borderRadius: 2, overflow: "hidden" }}>
+                            <Image src={s.img2} alt={s.photo2 ?? ""} fill sizes="(max-width: 760px) 45vw, 230px" style={{ objectFit: "cover", objectPosition: "42% center" }} />
+                          </div>
+                        </div>
+                      ) : s.img ? (
+                        <div style={{ position: "relative", aspectRatio: "4/3", borderRadius: 2, overflow: "hidden" }}>
+                          <Image src={s.img} alt={s.photo} fill sizes="(max-width: 760px) 90vw, 460px" style={{ objectFit: "cover" }} />
+                        </div>
+                      ) : (
+                        <PhotoHold label={s.photo} aspectRatio="4/3" style={{ borderRadius: 2 }} />
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {/* sisterhood close, on the night sky */}
+        <FadeIn delay={0.1}>
+          <div style={{ marginTop: 72, textAlign: "center" }}>
+            <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(44px,7vw,72px)", color: "#FFF4FA", lineHeight: 1.1, textShadow: neonGlow, marginBottom: 20 }}>and through it all, sisterhood</p>
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "#F6DDEA", lineHeight: 1.5 }}>
+              women beside you. truth in the room. laughter that opens the body.<br />
+              the relief of not having to explain yourself. the relief of being met.
+            </p>
+          </div>
+        </FadeIn>
+      </div>
+      <style>{`
+        @media (max-width: 760px) {
+          .amor-line { left: 14px !important; }
+          .amor-stop { grid-template-columns: 1fr !important; gap: 20px !important; padding-left: 44px; }
+          .amor-marker { left: 14px !important; top: 18px !important; }
+          .amor-stop-text { order: 0 !important; text-align: left !important; }
+          .amor-stop-photo { order: 1 !important; transform: rotate(-1.5deg) !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+function AmorStyles() {
+  return (
+    <style>{`
+      @keyframes amor-flicker {
+        0%, 19%, 21%, 23%, 54%, 56%, 100% { opacity: 1; }
+        20%, 22%, 55% { opacity: 0.45; }
+      }
+      .amor-flicker { animation: amor-flicker 6s infinite; }
+      @keyframes amor-float {
+        0%, 100% { transform: translateY(0) rotate(-6deg); }
+        50% { transform: translateY(-16px) rotate(6deg); }
+      }
+      .amor-float { animation: amor-float 7s ease-in-out infinite; }
+      @keyframes amor-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .amor-marquee { animation: amor-marquee 38s linear infinite; }
+      @keyframes amor-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+      .amor-pulse { display: inline-block; animation: amor-pulse 2.4s ease-in-out infinite; }
+      .amor-btn { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+      .amor-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 36px rgba(255,79,174,0.8) !important; }
+      .amor-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+      .amor-card:hover { transform: rotate(0deg) translateY(-6px) !important; box-shadow: 0 12px 28px rgba(255,79,174,0.22); }
+      @media (prefers-reduced-motion: reduce) {
+        .amor-flicker, .amor-float, .amor-marquee, .amor-pulse { animation: none; }
+      }
+    `}</style>
+  );
+}
+
+/* ---------- FAQ ---------- */
+
+function FAQItem({ question, answer }: { question: string; answer: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ borderBottom: "0.5px solid var(--color-border)" }}>
+      <button
+        onClick={() => setOpen(!open)}
+        style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 0", background: "none", border: "none", cursor: "pointer", textAlign: "left" }}
+      >
+        <span style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-headline)", fontWeight: 500 }}>{question}</span>
+        <motion.span
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.35, ease: "easeInOut" }}
+          style={{ color: AMOR.pink, flexShrink: 0, marginLeft: 24, fontFamily: "var(--font-cormorant)", fontSize: 22, lineHeight: 1, display: "inline-block" }}
+        >
+          ↓
+        </motion.span>
+      </button>
+      <motion.div initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: 0.35, ease: "easeInOut" }} style={{ overflow: "hidden" }}>
+        <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.8, paddingBottom: 24 }}>{answer}</div>
+      </motion.div>
+    </div>
+  );
+}
+
+// Same shape as Kenya (Nov 2026): short lists and bold leads instead of long
+// paragraphs. Order: emotional readiness → group fit → logistics → money.
+// Left off on purpose (owner's call): visa, "can I come with someone",
+// "I'm in the middle of something hard".
+const faqList: React.CSSProperties = { listStyle: "disc", paddingLeft: 20, margin: "0 0 14px", display: "flex", flexDirection: "column", gap: 6 };
+const faqLead: React.CSSProperties = { marginBottom: 8 };
+const faqPara: React.CSSProperties = { marginBottom: 14 };
+const pinkEm: React.CSSProperties = { color: AMOR.pink, fontStyle: "italic" };
+
+const faqs: { question: string; answer: ReactNode }[] = [
+  {
+    question: "I've never done a retreat, and I don't really \"do\" vulnerability.",
+    answer: (
+      <div>
+        <p style={faqPara}>most women who come haven&apos;t done one either. <strong>nothing here is mandatory:</strong> some women go deep on day one, others float in the pool and watch for a day or two first, <em style={pinkEm}>and both are welcome.</em></p>
+        <p style={faqLead}><strong>you don&apos;t need to be especially fit, either.</strong></p>
+        <ul style={{ ...faqList, marginBottom: 0 }}>
+          <li>most of the week happens by the pool, on the beach, in circle and around the long table</li>
+          <li>the movement is gentle yoga and dancing, as much or as little as you like</li>
+          <li>June in Andalusia is warm, so afternoons slow right down. siesta is part of the schedule.</li>
+        </ul>
+      </div>
+    ),
+  },
+  {
+    question: "I never take time for myself. how do I even justify this?",
+    answer: (
+      <div>
+        <p style={faqPara}><strong>we hear this from almost every woman who books.</strong> the ones who feel they can&apos;t take five days for themselves are usually the ones who need it most.</p>
+        <p><em style={pinkEm}>this isn&apos;t selfish. it&apos;s what lets you keep showing up for everyone else without running on empty.</em></p>
+      </div>
+    ),
+  },
+  {
+    question: "what's the vibe of the group?",
+    answer: (
+      <div>
+        <p style={faqPara}>intimate and real. <strong>10 women or fewer</strong>, on purpose, so everyone is seen and nobody gets lost in the crowd.</p>
+        <p style={faqLead}><strong>who you&apos;ll meet:</strong></p>
+        <ul style={faqList}>
+          <li>moms and working women, late 20s to 50s</li>
+          <li>some in the middle of a big transition, some just tired of not feeling like themselves</li>
+          <li>most come solo</li>
+        </ul>
+        <p style={faqLead}><strong>this week is a together week.</strong></p>
+        <p style={faqPara}>some retreats give you a morning session and a dinner, and the rest is on you. Casa Amor isn&apos;t that. from airport pickup to the last goodbye, we&apos;re doing it as a group: the beach days, the village nights, the dinners, the dancing. it&apos;s all planned, and it&apos;s all included.</p>
+        <p style={faqPara}><strong>you&apos;ll still get time to yourself.</strong> every afternoon there&apos;s a few hours of free time: nap, read, float in the pool, or call home.</p>
+        <p style={faqPara}><em>what we ask: stay with the group for the week, and save the solo day trips for before or after.</em> the magic of this week only happens when all ten of us are in it.</p>
+        <p><em style={pinkEm}>by day two, you&apos;d never guess you were strangers.</em></p>
+      </div>
+    ),
+  },
+  {
+    question: "is it safe for a woman traveling on her own?",
+    answer: (
+      <div>
+        <p style={faqPara}><strong>Spain is one of the easiest places in Europe to travel solo</strong>, and Vejer is a small, walkable white town where people still say hello in the street.</p>
+        <p style={faqPara}><em style={pinkEm}>from the moment we pick you up at the airport, you&apos;re with us the whole week.</em> beach days, the horseback ride and nights out in town are all together.</p>
+        <p style={faqLead}><strong>if anything goes wrong:</strong></p>
+        <ul style={{ ...faqList, marginBottom: 0 }}>
+          <li>112 is the emergency number anywhere in Spain, and operators speak English</li>
+          <li>we recommend travel insurance that covers medical care abroad</li>
+        </ul>
+      </div>
+    ),
+  },
+  {
+    question: "how do I get there, and what if my flight is late?",
+    answer: (
+      <div>
+        <ul style={faqList}>
+          <li><strong>fly into:</strong> Málaga airport (AGP), and plan to land <strong>by 3pm</strong></li>
+          <li><strong>June 15th:</strong> we pick everyone up at the airport and drive to Casa Amor together</li>
+          <li><strong>June 20th:</strong> group transfer back to the airport</li>
+        </ul>
+        <p style={faqPara}><strong>flight late?</strong> don&apos;t stress. just tell us, and <em>your ride to the house is always covered</em>, whatever time you land.</p>
+        <p><em style={pinkEm}>want to come early or stay on? Seville, Cádiz and Tarifa are all close. tell us and we&apos;ll help you plan it.</em></p>
+      </div>
+    ),
+  },
+  {
+    question: "how do payments and cancellations work?",
+    answer: (
+      <div>
+        <p style={faqLead}><strong>two ways to pay:</strong></p>
+        <ul style={faqList}>
+          <li>pay in full, or</li>
+          <li>hold your spot with a <strong>$1,000 deposit</strong>, then pay the rest by the balance date</li>
+        </ul>
+        <p style={faqPara}>the balance is due <strong>30 days before the retreat (May 16, 2027)</strong>. rooms are <strong>$3,200</strong> for the main character suite, <strong>$2,700</strong> for the bestie suite and <strong>$2,000</strong> for the hideaway, per person.</p>
+        <p style={faqPara}><strong>all payments are non-refundable</strong>, including the deposit.</p>
+        <p style={faqLead}><strong>if your plans change</strong>, you can transfer your spot:</p>
+        <ul style={faqList}>
+          <li>to another woman, or</li>
+          <li>to a future ASHA retreat within 12 months</li>
+        </ul>
+        <p style={faqPara}>up to <strong>4 months before the retreat starts</strong>. just email us.</p>
+        <p><em style={pinkEm}>we strongly recommend travel insurance to protect your trip.</em></p>
+      </div>
+    ),
+  },
+];
+
+/* ---------- still deciding (Casa Amor version of StillDeciding) ---------- */
+
+function AmorStillDeciding() {
+  const link: React.CSSProperties = { color: AMOR.pink, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" };
+  const row: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, padding: "12px 0", borderTop: `1px dashed ${AMOR.pinkSoft}` };
+  return (
+    <FadeIn>
+      <div style={{ maxWidth: 520, margin: "64px auto 0", textAlign: "center", background: "#fff", borderRadius: 24, padding: "32px 28px 20px", boxShadow: `0 0 0 1.5px ${AMOR.pinkSoft}, 0 14px 34px rgba(255,79,174,0.12)` }}>
+        <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(38px,5vw,50px)", color: AMOR.pink, lineHeight: 1, marginBottom: 8 }}>still deciding?</p>
+        <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 21, color: "var(--color-text-headline)", marginBottom: 18 }}>that&apos;s fair, it&apos;s a big yes.</p>
+        <p style={row}><strong>look back</strong> through <em>a day (or five)</em> and what the women said</p>
+        <p style={row}><strong>hear it from someone who&apos;s been</strong><br /><Link href="/contact?about=past-guest&retreat=Casa%20Amor#send" style={link}>talk to a past guest →</Link></p>
+        <p style={row}><strong>one thing we haven&apos;t answered?</strong><br /><Link href="/contact?retreat=Casa%20Amor#send" style={link}>ask us here →</Link> <em>we write back within a day</em></p>
+      </div>
+    </FadeIn>
+  );
+}
+
+/* ---------- this one's for you if… ---------- */
+
+const forYou: ReactNode[] = [
+  <>you&apos;ve been <strong>the strong one</strong> for way too long</>,
+  <>you&apos;re healing from <strong>a heartbreak, a big change,</strong> or a year that asked too much</>,
+  <>you love to travel but wish you had <strong>the girlfriends to go with</strong></>,
+  <>you want the deep talks <em>and</em> the dance floor</>,
+  <>you love <strong>a full house</strong>: borrowed sunscreen, a queue for the mirror, and 2am talks in the kitchen</>,
+  <>or nothing&apos;s wrong at all. life&apos;s good, it just needs <strong>more adventure</strong>.</>,
+];
+
+function ForYouIf() {
+  return (
+    <section style={{ background: "var(--color-bg-page)", padding: "24px 24px 0" }}>
+      <div style={{ maxWidth: 620, margin: "0 auto", textAlign: "center" }}>
+        <FadeIn>
+          <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,58px)", color: AMOR.pink, lineHeight: 1, marginBottom: 28 }}>this one&apos;s for you if…</p>
+        </FadeIn>
+        <ul style={{ listStyle: "none", padding: 0, margin: "0 0 32px", display: "flex", flexDirection: "column", gap: 12, textAlign: "left" }}>
+          {forYou.map((line, i) => (
+            <li key={i} className="amor-card amor-foryou" style={{ display: "flex", gap: 14, alignItems: "center", background: i % 2 ? AMOR.pinkSoft : AMOR.mintSoft, borderRadius: 999, padding: "14px 24px", fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.5, color: "var(--color-text-body)" }}>
+              <span aria-hidden="true" style={{ color: AMOR.pink, fontSize: 16, flexShrink: 0 }}>♥</span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+        <FadeIn>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-headline)", lineHeight: 1.7 }}>
+            <strong>just bring yourself.</strong> <em style={{ fontFamily: "var(--font-cormorant)", fontSize: 21 }}>we&apos;ll save you a spot by the pool.</em>
+          </p>
+        </FadeIn>
+        <div style={{ maxWidth: 420, margin: "44px auto 0" }}><HeartDivider /></div>
+      </div>
+      <style>{`@media (max-width: 560px) { .amor-foryou { border-radius: 18px !important; } }`}</style>
+    </section>
+  );
+}
+
+/* ---------- page ---------- */
+
+/* ---------- back half: consolidated ----------
+   proof → price → meet us (+ call) → questions → closing CTA,
+   plus a sticky booking bar on phones. */
+
+const TESTIMONIAL_VIDEO = "https://pub-2741403aca194491b445876d4a738ef8.r2.dev/videos/Testimonials.mp4";
+
+function pillStyle(kind: "pink" | "outline" | "outlineLight"): React.CSSProperties {
+  const base: React.CSSProperties = { display: "inline-block", padding: "13px 28px", borderRadius: 999, fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.03em", textDecoration: "none", textAlign: "center" };
+  if (kind === "pink") return { ...base, background: AMOR.pink, color: "#fff", boxShadow: "0 0 22px rgba(255,79,174,0.45)" };
+  if (kind === "outlineLight") return { ...base, border: "1.5px solid #FFE6F3", color: "#FFF4FA" };
+  return { ...base, border: `1.5px solid ${AMOR.pink}`, color: AMOR.pink, background: "#fff" };
+}
+
+function QuoteText({ text, emphasis }: { text: string; emphasis?: string }) {
+  if (!emphasis || !text.includes(emphasis)) return <>{text}</>;
+  const [a, b] = text.split(emphasis);
+  return <>{a}<strong style={{ color: "var(--color-text-headline)" }}>{emphasis}</strong>{b}</>;
+}
+
+function ProofSection() {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <section style={{ background: "var(--color-bg-page)", padding: "64px 0 56px" }}>
+      <FadeIn>
+        <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,58px)", color: AMOR.pink, textAlign: "center", lineHeight: 1, marginBottom: 4 }}>in their words</p>
+        <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", marginBottom: 40, padding: "0 24px" }}>
+          women who came back different
+        </h2>
+      </FadeIn>
+
+      {/* swipeable quotes */}
+      <div className="amor-quotes" style={{ display: "flex", justifyContent: retreatQuotes.length < 3 ? "center" : "flex-start", gap: 18, overflowX: "auto", scrollSnapType: "x mandatory", padding: "8px 24px 20px", maxWidth: 1100, margin: "0 auto", scrollbarWidth: "none" }}>
+        {retreatQuotes.map((q, i) => (
+          <figure key={q.name} style={{ flex: "0 0 min(320px, 82vw)", scrollSnapAlign: "center", margin: 0, background: i === 1 ? AMOR.pinkSoft : AMOR.mintSoft, borderRadius: 20, padding: "26px 24px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+            <blockquote style={{ margin: 0, fontFamily: "var(--font-dm-sans)", fontSize: 14.5, lineHeight: 1.7, color: "var(--color-text-body)" }}>
+              <span style={{ fontFamily: "var(--font-script)", fontSize: 48, color: AMOR.pink, lineHeight: 0.4, display: "block", marginBottom: 10 }}>&ldquo;</span>
+              <QuoteText text={q.text} emphasis={q.emphasis} />
+            </blockquote>
+            <figcaption style={{ marginTop: 18, fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: AMOR.pink, fontWeight: 700 }}>
+              <span style={{ color: "var(--color-accent)" }}>★★★★★</span>&nbsp; {q.name}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      {/* testimonial video: a thumbnail until she taps it */}
+      <div style={{ maxWidth: 720, margin: "28px auto 0", padding: "0 24px" }}>
+        {playing ? (
+          <video controls autoPlay playsInline style={{ width: "100%", display: "block", borderRadius: 18 }}>
+            <source src={TESTIMONIAL_VIDEO} type="video/mp4" />
+          </video>
+        ) : (
+          <button onClick={() => setPlaying(true)} className="amor-card" aria-label="play the testimonial video" style={{ position: "relative", display: "block", width: "100%", aspectRatio: "16/9", border: "none", padding: 0, borderRadius: 18, overflow: "hidden", cursor: "pointer", background: AMOR.night }}>
+            <Image src="/images/ReturnToLove group hug.jpg" alt="" fill sizes="720px" style={{ objectFit: "cover", opacity: 0.75 }} />
+            <span style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, background: "linear-gradient(to top, rgba(36,23,42,0.65), rgba(36,23,42,0.1))" }}>
+              <span style={{ width: 68, height: 68, borderRadius: "50%", background: AMOR.pink, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, paddingLeft: 4, boxShadow: `0 0 28px ${AMOR.pink}` }}>▶</span>
+              <span style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, color: "#fff", letterSpacing: "0.04em" }}>hear it from them</span>
+            </span>
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
+
+const steps = [
+  { title: "reserve your spot", body: "pick your room, then pay in full or hold your spot with a $1,000 deposit." },
+  { title: "you hear from us", body: "Ashley and Shannon reach out personally, ask about dietary needs and send your pre-travel guide." },
+  { title: "we meet you there", body: "airport transfers are included, and we're with you all week." },
+];
+
+function BookingSteps() {
+  return (
+    <ol className="amor-steps" style={{ listStyle: "none", padding: 0, margin: "48px auto 0", maxWidth: 900, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
+      {steps.map((st, i) => (
+        <li key={st.title} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+          <span style={{ flexShrink: 0, width: 32, height: 32, borderRadius: "50%", background: AMOR.pink, color: "#fff", fontFamily: "var(--font-dm-sans)", fontWeight: 700, fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
+          <span style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13.5, lineHeight: 1.6, color: "var(--color-text-body)" }}>
+            <strong style={{ display: "block", color: "var(--color-text-headline)", fontSize: 14.5 }}>{st.title}</strong>
+            {st.body}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const guides = [
+  { name: "Ashley", photo: "/images/Ashley (new).JPG", role: "sound healer, reiki practitioner & dj", line: "she helps your body do what it's been holding off on: exhale." },
+  { name: "Shannon", photo: "/images/Shannon (new).JPG", role: "somatic guide & circle facilitator", line: "she holds space for women to come back to themselves, with softness, strength and soul." },
+];
+
+function MeetSection() {
+  return (
+    <section id="meet" style={{ background: AMOR.mintSoft, padding: "64px 24px 52px" }}>
+      <div style={{ maxWidth: 900, margin: "0 auto", textAlign: "center" }}>
+        <FadeIn>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: AMOR.mintDeep, marginBottom: 10 }}>who&apos;s holding the space</p>
+          <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,58px)", color: AMOR.pink, lineHeight: 1, marginBottom: 4 }}>hi, it&apos;s us</p>
+          <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", marginBottom: 40 }}>
+            meet Shannon &amp; Ashley
+          </h2>
+        </FadeIn>
+
+        <div className="amor-guides" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, marginBottom: 44 }}>
+          {guides.map((g) => (
+            <FadeIn key={g.name}>
+              <div style={{ display: "flex", alignItems: "center", gap: 18, textAlign: "left" }}>
+                <div style={{ position: "relative", width: 96, height: 96, flexShrink: 0, borderRadius: "50%", overflow: "hidden", boxShadow: `0 0 0 4px #fff, 0 0 0 6px ${AMOR.pink}` }}>
+                  <Image src={g.photo} alt={g.name} fill sizes="96px" style={{ objectFit: "cover", objectPosition: "center 25%" }} />
+                </div>
+                <div>
+                  <p style={{ fontFamily: "var(--font-heading)", fontSize: 22, color: "var(--color-text-headline)" }}>{g.name}</p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: AMOR.mintDeep, fontWeight: 700, marginBottom: 6 }}>{g.role}</p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.6, color: "var(--color-text-body)" }}>{g.line}</p>
+                </div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+
+        <FadeIn>
+          <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(22px,3vw,28px)", color: "var(--color-text-headline)", marginBottom: 24 }}>
+            to the woman on the fence
+          </p>
+        </FadeIn>
+      </div>
+
+      <VideoPair
+        orientation="vertical"
+        labelTone="dark"
+        background="transparent"
+        padding="0"
+        clips={[
+          { file: "Ashley women on the fence.MOV", label: "ashley" },
+          { file: "Shannon to the women.MOV", label: "shannon" },
+        ]}
+      />
+
+      <AmorStillDeciding />
+      <style>{`@media (max-width: 700px) { .amor-guides { grid-template-columns: 1fr !important; gap: 24px !important; max-width: 420px; margin-left: auto; margin-right: auto; } }`}</style>
+    </section>
+  );
+}
+
+function ClosingBand() {
+  return (
+    <section style={{ position: "relative", overflow: "hidden", padding: "72px 24px", textAlign: "center", background: `radial-gradient(ellipse at 15% 20%, rgba(189,235,218,0.25), transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(255,79,174,0.3), transparent 55%), ${AMOR.night}` }}>
+      <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><NeonHeart size={48} className="amor-flicker" /></div>
+      <p className="amor-flicker" style={{ fontFamily: "var(--font-script)", fontSize: "clamp(48px,8vw,88px)", color: "#FFF4FA", lineHeight: 1.05, textShadow: neonGlow, marginBottom: 16 }}>
+        your seat at the table is waiting
+      </p>
+      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "#F6DDEA", marginBottom: 32 }}>
+        <span style={{ display: "block", fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, color: "#FFF4FA", marginBottom: 10 }}>come for the sunshine. stay for the sisterhood. this summer, you&apos;re the one. <span aria-hidden="true" style={{ fontStyle: "normal" }}>🍒</span></span>
+        June 15 – 20, 2027 · only 10 spots
+      </p>
+      <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
+        <a href="#rooms" className="amor-btn" style={pillStyle("pink")}>reserve your spot</a>
+        <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="amor-btn" style={pillStyle("outlineLight")}>book a call first</a>
+      </div>
+    </section>
+  );
+}
+
+/** Phones only: appears once she scrolls past the hero. */
+function StickyBookBar() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div className="amor-sticky" aria-hidden={!show} style={{ position: "fixed", left: 12, right: 84, bottom: 14, zIndex: 90, display: "none", gap: 8, padding: 6, borderRadius: 999, background: "rgba(36,23,42,0.92)", backdropFilter: "blur(8px)", boxShadow: "0 8px 24px rgba(0,0,0,0.25)", transform: show ? "translateY(0)" : "translateY(140%)", transition: "transform 0.35s ease" }}>
+      <a href="#rooms" tabIndex={show ? 0 : -1} style={{ ...pillStyle("pink"), flex: 1, padding: "11px 10px", fontSize: 13, boxShadow: "none" }}>reserve</a>
+      <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1} style={{ ...pillStyle("outlineLight"), flex: 1, padding: "10px 10px", fontSize: 13 }}>book a call</a>
+      <style>{`@media (max-width: 760px) { .amor-sticky { display: flex !important; } }`}</style>
+    </div>
+  );
+}
+
+// Two ways to book each room. Paste the Stripe checkout links in when they
+// exist; until then the buttons render as dashed "link TBD" placeholders.
+const DEPOSIT = "$1,000";
+// one deposit checkout covers every room
+const DEPOSIT_URL = "https://buy.stripe.com/eVq00k5nG4xve9sdXw0sU0k";
+// Room facts from the venue's own site (Nov 2026): private doubles have a
+// queen or king bed; twins have two singles; both share a bathroom. The cabin
+// has bunk beds, its own shared bathroom and a terrace.
+const roomHolds: { name: string; price: string; tagline: string; occupancy: string; img?: string; imgAlt?: string; bullets: ReactNode[]; payInFullUrl?: string; depositUrl?: string }[] = [
+  {
+    name: "the main character suite",
+    price: "$3,200",
+    tagline: "private room · queen or king bed",
+    occupancy: "private room",
+    img: "/images/spain private room.avif",
+    imgAlt: "a private bedroom with a double bed, green throw and a wooden wardrobe",
+    bullets: [
+      <><strong>your room:</strong> all yours, <em>with space to spread out</em></>,
+      <><strong>your bathroom:</strong> shared with just a couple of other women</>,
+      <><strong>for you if:</strong> you sleep best alone, like your own rhythm, or want a little extra room to rest</>,
+    ],
+    payInFullUrl: "https://buy.stripe.com/7sY4gA03m4xv3uOcTs0sU0l", depositUrl: DEPOSIT_URL,
+  },
+  {
+    name: "the bestie suite",
+    price: "$2,700",
+    tagline: "twin room · two women · your own bed",
+    occupancy: "shared room",
+    img: "/images/spain share room.avif",
+    imgAlt: "a bright twin room with two single beds and rolled towels",
+    bullets: [
+      <><strong>your room:</strong> two beds, made for two</>,
+      <><strong>your roommate:</strong> bring your best friend, or come solo and <em>we&apos;ll pair you with another woman coming on her own</em></>,
+      <><strong>your bathroom:</strong> shared with just a couple of other women</>,
+      <><em>some of the best friendships from our retreats started in a room like this.</em></>,
+    ],
+    payInFullUrl: "https://buy.stripe.com/9B69AU03m4xv9Tc7z80sU0m", depositUrl: DEPOSIT_URL,
+  },
+  {
+    name: "the hideaway",
+    price: "$2,000",
+    tagline: "wooden cabin · bunk beds · sleeps up to 3",
+    occupancy: "bunk cabin",
+    img: "/images/casa bunk beds.avif",
+    imgAlt: "inside the wooden cabin: a sunlit wooden bunk bed, air-conditioning and a little sink",
+    bullets: [
+      <><strong>your room:</strong> our wooden cabin, <em>with its own little terrace</em></>,
+      <><strong>your roommates:</strong> it sleeps up to three, but it&apos;s not always full</>,
+      <><strong>your bathroom:</strong> the cabin has its own, <em>shared only with whoever&apos;s in the cabin</em></>,
+      <><strong>for you if:</strong> you want the most budget-friendly way in, and easily the most fun room on the property</>,
+      <><em>late-night talks and borrowed clothes included. same week as everyone else.</em></>,
+    ],
+    payInFullUrl: "https://buy.stripe.com/fZudRa17q6FD3uO3iS0sU0n", depositUrl: DEPOSIT_URL,
+  },
+];
+
+function BookButton({ href, kind, children }: { href?: string; kind: "pink" | "outline"; children: ReactNode }) {
+  if (href) {
+    return <a href={href} target="_blank" rel="noopener noreferrer" className="amor-btn" style={{ ...pillStyle(kind), display: "block", fontSize: 13.5 }}>{children}</a>;
+  }
+  // no checkout link yet
+  return (
+    <div style={{ ...pillStyle(kind), display: "block", fontSize: 13.5, boxShadow: "none", opacity: 0.75, cursor: "default", borderStyle: "dashed", ...(kind === "pink" ? { border: `1.5px dashed #fff` } : {}) }}>
+      {children} <span style={{ fontWeight: 400, fontSize: 11 }}>(link TBD)</span>
+    </div>
+  );
+}
+
+export default function SpainPage() {
+  return (
+    <main>
+
+      {/* HERO */}
+      <SpainHero />
+      <Marquee />
+      <AmorStyles />
+
+      {/* INVITATION */}
+      <section id="invitation" style={{ background: "var(--color-bg-page)", padding: "60px 32px" }}>
+        <div style={{ maxWidth: 600, margin: "0 auto", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.9 }}>
+          <StaggerBlock>
+            <StaggerChild>
+              <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,54px)", color: AMOR.pink, lineHeight: 1.1, marginBottom: 24 }}>welcome to Casa Amor, babe <span aria-hidden="true" style={{ fontFamily: "var(--font-dm-sans)", fontSize: "0.6em" }}>🍒</span></p>
+              <p style={{ marginBottom: 12, lineHeight: 1.5 }}>you know that summer you&apos;ve been promising yourself? the one where you stop overthinking, say yes to what excites you and feel like the main character again?</p>
+              <p style={{ marginBottom: 28, fontWeight: 700, color: "var(--color-text-headline)" }}>yeah. we&apos;re making that summer happen.</p>
+            </StaggerChild>
+            <StaggerChild>
+              <p style={{ marginBottom: 28 }}>
+                <span style={{ fontFamily: "var(--font-script)", fontSize: 34, color: AMOR.pink, lineHeight: 1 }}>Casa Amor</span> is a retreat for the woman<br />
+                who&apos;s been holding it all together and forgot to make room for a little fun.
+              </p>
+            </StaggerChild>
+            <StaggerChild>
+              <p style={{ marginBottom: 40 }}>
+                five nights in Andalusia, Spain,<br />
+                between the countryside of Vejer de la Frontera<br />
+                and the beaches of the Costa de la Luz.
+              </p>
+            </StaggerChild>
+            <StaggerChild>
+              <HeartDivider />
+            </StaggerChild>
+            <StaggerChild>
+              <p style={{ marginBottom: 10 }}>a little hot girl summer. a little healed girl summer.</p>
+              <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, lineHeight: 1.5, color: "var(--color-text-headline)" }}>and the plot twist? the greatest love story of the summer might be the one with yourself.</p>
+            </StaggerChild>
+          </StaggerBlock>
+        </div>
+      </section>
+
+      {/* FEATURE IMAGE */}
+      <section style={{ background: "var(--color-bg-page)", padding: "0 32px 56px" }}>
+        <div style={{ maxWidth: 900, margin: "0 auto" }}>
+          {/* ASHA past retreat (Return to Love). Mood, not taken in Spain. */}
+          <div style={{ position: "relative", aspectRatio: "4/3", borderRadius: 18, overflow: "hidden", boxShadow: "0 12px 32px rgba(36,23,42,0.12)" }}>
+            <Image src="/images/ReturnToLove girls group.jpg" alt="a group of women in white arm in arm, laughing under string lights" fill sizes="(max-width: 900px) 100vw, 900px" style={{ objectFit: "cover", objectPosition: "center 35%" }} />
+          </div>
+        </div>
+      </section>
+
+      {/* A DAY AT CASA AMOR (replaces "how do we support that") */}
+      <DayTimeline />
+
+      {/* THE LOCATION */}
+      <section style={{ background: "var(--color-bg-surface)", padding: "60px 48px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center", maxWidth: 1280, margin: "0 auto" }} className="stay-grid">
+          {/* Arco de las Monjas, Vejer. Photo by David Cerini on Unsplash (Unsplash License). */}
+          <div style={{ position: "relative", aspectRatio: "4/5", borderRadius: 18, overflow: "hidden", boxShadow: "0 12px 32px rgba(36,23,42,0.15)" }}>
+            <Image src="/images/vejer-arches.jpg" alt="sunlit stone arches over a cobbled lane in Vejer de la Frontera, opening onto the white village" fill sizes="(max-width: 768px) 100vw, 640px" style={{ objectFit: "cover", objectPosition: "center 40%" }} />
+          </div>
+          <div style={{ maxWidth: 512 }}>
+            <FadeIn><p className="eyebrow-accent" style={{ marginBottom: 16, fontWeight: 700 }}>your European summer is calling</p></FadeIn>
+            <FadeIn delay={0.1}>
+              <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 24 }}>
+                countryside mornings.<br />beach afternoons.
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.8, display: "flex", flexDirection: "column", gap: 20 }}>
+                <p><em>there&apos;s a reason we chose Spain.</em> slow mornings, whitewashed villages, and long lunches that turn into even longer conversations.</p>
+                <p><strong>a private finca outside Vejer de la Frontera</strong>, on the edge of a natural park.</p>
+                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+                  {([
+                    <><strong>one house, shared like a summer share:</strong> a shared kitchen, living room and bathrooms, and someone always out by the pool</>,
+                    <><strong>the beaches</strong> of the Costa de la Luz, a short drive away</>,
+                    <><strong>a saltwater pool</strong>, an outdoor bar and lemon, fig and banana trees</>,
+                    <><strong>a yoga shala</strong>, two minutes through the garden</>,
+                    <><strong>cool bedrooms</strong> with air-conditioning or ceiling fans</>,
+                  ] as ReactNode[]).map((li, i) => (
+                    <li key={i} style={{ display: "flex", gap: 10, lineHeight: 1.55 }}><span aria-hidden="true" style={{ color: AMOR.pink }}>♥</span><span>{li}</span></li>
+                  ))}
+                </ul>
+                <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, color: "var(--color-text-headline)", lineHeight: 1.4 }}>days by the pool, nights under the stars.</p>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+        {/* THE HOUSE: shared living spaces, to show the summer-house energy */}
+        <div style={{ maxWidth: 1280, margin: "56px auto 0" }}>
+          <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(36px,5vw,50px)", color: AMOR.pink, textAlign: "center", lineHeight: 1, marginBottom: 28 }}>your summer house</p>
+          <div className="amor-house" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
+            {[
+              { src: "/images/spain living room.avif", alt: "the shared living room with a big grey sectional sofa and arched doorways", cap: "the living room", pos: "center 60%" },
+              { src: "/images/spain lounge area 1.avif", alt: "an outdoor bar and lounge under a thatched palapa roof, string lights overhead", cap: "the pool bar", pos: "center" },
+              { src: "/images/spain outdoor area.avif", alt: "a shaded stone terrace with a wooden table, cactus pots and the garden beyond", cap: "the terrace", pos: "center" },
+              { src: "/images/spain pool.avif", alt: "the saltwater pool at golden hour with sun loungers and string lights", cap: "the pool", pos: "center 70%" },
+            ].map((ph, i) => (
+              <figure key={ph.src} className="amor-card" style={{ margin: 0, background: "#fff", padding: "10px 10px 12px", borderRadius: 6, boxShadow: "0 6px 20px rgba(36,23,42,0.10)", transform: `rotate(${[-1.5, 1, -1, 1.5][i]}deg)` }}>
+                <div style={{ position: "relative", aspectRatio: "1/1", overflow: "hidden", borderRadius: 2 }}>
+                  <Image src={ph.src} alt={ph.alt} fill sizes="(max-width: 768px) 50vw, 300px" style={{ objectFit: "cover", objectPosition: ph.pos }} />
+                </div>
+                <figcaption style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: 18, color: "var(--color-text-headline)", textAlign: "center", marginTop: 8 }}>{ph.cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+        <style>{`@media(max-width:768px){.stay-grid{grid-template-columns:1fr!important}.amor-house{grid-template-columns:1fr 1fr!important;gap:14px!important}}`}</style>
+      </section>
+
+      {/* WHAT'S INCLUDED */}
+      <section style={{ background: AMOR.mintSoft, padding: "64px 24px", position: "relative", overflow: "hidden" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,60px)", color: AMOR.pink, textAlign: "center", lineHeight: 1, marginBottom: 4, textShadow: "0 0 18px rgba(255,79,174,0.35)" }}>a little taste</p>
+          <SplitHeadline
+            text="what's taken care of"
+            as="h2"
+            style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 40 }}
+          />
+          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 18 }}>
+            {([
+              <><strong>five nights in a private villa</strong> with a saltwater pool, garden and yoga shala</>,
+              <><strong>all meals</strong>, served at a <em>long candlelit table in the garden</em></>,
+              <><strong>beach picnics</strong> with blankets, baskets and <em>a playlist we build together</em></>,
+              <>a <strong>flamenco class</strong> and <strong>live show</strong> in Vejer</>,
+              <>a <strong>sunset horseback ride</strong> on the beach</>,
+              <><strong>daily yoga, somatic work, journaling and sound baths</strong> with Shannon and Ashley</>,
+              <><strong>the Casa Amor pool club</strong>: music, mocktails and lazy afternoons</>,
+              <>a <strong>villa watch party</strong> for the Love Island girlies. <em>nobody&apos;s getting dumped.</em></>,
+              <><strong>all transportation</strong> during the week, <em>including airport transfers</em></>,
+              <>a <strong>welcome bag</strong> <em>and a few surprises along the way</em></>,
+              <>a house full of women who&apos;ll feel like <em>old friends by day two</em></>,
+            ] as ReactNode[]).map((item, i) => (
+              <li key={i} className="amor-card" style={{ background: i % 3 === 1 ? AMOR.pinkSoft : "#FFFFFF", borderRadius: 18, padding: "22px 22px 20px", transform: `rotate(${[-1.5, 1, -0.5, 1.5, -1][i % 5]}deg)`, boxShadow: "0 4px 14px rgba(36,23,42,0.06)", fontFamily: "var(--font-dm-sans)", fontSize: 14.5, color: "var(--color-text-body)", lineHeight: 1.65 }}>
+                <span style={{ display: "block", color: AMOR.pink, fontSize: 18, marginBottom: 8 }}>♥</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", textAlign: "center", marginTop: 48, lineHeight: 1.8 }}>
+            <strong style={{ color: AMOR.mintDeep, letterSpacing: "0.06em", textTransform: "uppercase", fontSize: 12 }}>not included:</strong>{" "}
+            flights to/from Málaga airport (AGP) · personal spending and souvenirs · travel insurance <em>(recommended but not required)</em>
+          </p>
+        </div>
+      </section>
+
+      {/* PROOF */}
+      <ProofSection />
+
+      {/* THIS ONE'S FOR YOU IF */}
+      <ForYouIf />
+
+      {/* ROOMS */}
+      <section id="rooms" style={{ background: `linear-gradient(to bottom, var(--color-bg-page), ${AMOR.pinkSoft})`, padding: "8px 24px 60px" }}>
+        <div style={{ maxWidth: 1140, margin: "0 auto" }}>
+          <FadeIn>
+            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,48px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 8 }}>
+              choose your room
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", textAlign: "center", maxWidth: 520, margin: "0 auto 44px", lineHeight: 1.7 }}>
+              every room is part of the house. <strong>private means your own bedroom.</strong> bathrooms are shared across the house, <em>the private rooms included.</em>
+            </p>
+          </FadeIn>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, alignItems: "stretch" }} className="rooms-grid">
+            {roomHolds.map((room, i) => (
+              <FadeIn key={room.name} delay={i * 0.15}>
+                <div className="amor-card" style={{ background: "#fff", borderRadius: 22, padding: 28, display: "flex", flexDirection: "column", height: "100%", boxShadow: "0 6px 24px rgba(36,23,42,0.08)" }}>
+                  {room.img ? (
+                    <div style={{ position: "relative", aspectRatio: "4/3", marginBottom: 24, borderRadius: 14, overflow: "hidden" }}>
+                      <Image src={room.img} alt={room.imgAlt ?? room.name} fill sizes="(max-width: 960px) 480px, 360px" style={{ objectFit: "cover" }} />
+                    </div>
+                  ) : (
+                    <PhotoHold label={room.name} aspectRatio="4/3" style={{ marginBottom: 24, borderRadius: 14 }} />
+                  )}
+                  <h3 style={{ fontFamily: "var(--font-heading)", fontSize: 28, color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 8, lineHeight: 1.1 }}>
+                    {room.name}
+                  </h3>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: AMOR.mintDeep, fontWeight: 700, marginBottom: 16 }}>
+                    {room.tagline}
+                  </p>
+                  <ul style={{ listStyle: "none", padding: 0, margin: "0 0 24px", display: "flex", flexDirection: "column", gap: 10 }}>
+                    {room.bullets.map((line, j) => (
+                      <li key={j} style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, color: "var(--color-text-body)", lineHeight: 1.6, display: "flex", gap: 10 }}>
+                        <span aria-hidden="true" style={{ color: AMOR.pink, flexShrink: 0 }}>♥</span>
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div style={{ marginTop: "auto" }}>
+                    <p style={{ fontFamily: "var(--font-heading)", fontSize: 34, color: AMOR.pink, marginBottom: 4 }}>{room.price}</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginBottom: 8 }}>per person · {room.occupancy}</p>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 8 }}>
+                      <BookButton href={room.payInFullUrl} kind="pink">pay in full</BookButton>
+                      <BookButton href={room.depositUrl} kind="outline">reserve with a {DEPOSIT} deposit</BookButton>
+                    </div>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "var(--color-text-body)", textAlign: "center", marginTop: 10, lineHeight: 1.6 }}>
+                      with the deposit, the balance is due 30 days before the retreat
+                    </p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, color: "var(--color-text-body)", textAlign: "center", marginTop: 6, fontStyle: "italic" }}>all payments, including deposits, are non-refundable</p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, color: "var(--color-text-body)", textAlign: "center", marginTop: 36, lineHeight: 1.7 }}>
+            <strong style={{ color: AMOR.pink }}>only 10 spots.</strong> <em>every room includes all meals, activities and transport for the full week.</em>
+          </p>
+          <BookingSteps />
+        </div>
+        <style>{`@media(max-width:960px){.rooms-grid{grid-template-columns:1fr!important;max-width:480px;margin:0 auto}} @media(max-width:700px){.amor-steps{grid-template-columns:1fr!important;max-width:420px!important}}`}</style>
+      </section>
+
+      {/* MEET US + VIDEOS + CALL */}
+      <MeetSection />
+
+      {/* QUESTIONS */}
+      <section style={{ background: AMOR.mintSoft, padding: "0 24px 64px" }}>
+        <div style={{ maxWidth: 760, margin: "0 auto" }}>
+          {/* separates the meet-us block from the questions (same background) */}
+          <div style={{ maxWidth: 520, margin: "0 auto 32px" }}><HeartDivider /></div>
+          <FadeIn>
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: AMOR.mintDeep, textAlign: "center", marginBottom: 10 }}>everything you need to know</p>
+            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", marginBottom: 40 }}>
+              questions
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div style={{ background: "#fff", borderRadius: 24, padding: "4px 28px", boxShadow: "0 14px 34px rgba(62,143,120,0.10)" }}>
+              <FaqJsonLd faqs={faqs} />
+              {faqs.map((faq, i) => (
+                <FAQItem key={i} question={faq.question} answer={faq.answer} />
+              ))}
+            </div>
+          </FadeIn>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", textAlign: "center", marginTop: 36 }}>
+            still wondering about something?{" "}
+            <Link href="/contact?retreat=Casa%20Amor#send" style={{ color: AMOR.pink, fontWeight: 700, textDecoration: "none" }}>ask us here →</Link>
+          </p>
+        </div>
+      </section>
+
+      {/* CLOSING */}
+      <ClosingBand />
+      <StickyBookBar />
+    </main>
+  );
+}

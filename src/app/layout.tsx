@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, DM_Serif_Display } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, DM_Serif_Display, Sacramento } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Nav from "@/components/Nav";
@@ -29,6 +29,15 @@ const headingFont = DM_Serif_Display({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
+});
+
+// Monoline neon-style script, used only for the Casa Amor (Spain) title.
+// preload: false so other pages never download it.
+const scriptFont = Sacramento({
+  variable: "--font-script",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -158,7 +167,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable} ${headingFont.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${dmSans.variable} ${headingFont.variable} ${scriptFont.variable}`}>
       <body className="min-h-full flex flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <PostHogProvider>
