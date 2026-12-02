@@ -50,7 +50,7 @@ const spainCta = `
 <hr />
 
 <h2>Casa Amor: Andalusia, June 2027</h2>
-<p>Casa Amor is planned for <strong>June 15 to 20, 2027</strong>. It isn't open for booking yet, so the best way to get a spot is to be on the list. <a href="/retreats/spain-waitlist">Join the waitlist</a> and you'll hear first when it opens.</p>
+<p>Casa Amor is <strong>June 15 to 20, 2027</strong>, and it's open for booking. Rooms run from <strong>$2,000 to $3,200</strong>, and a <strong>$1,000 deposit</strong> holds your spot. <a href="/retreats/spain">See the week and choose your room</a>.</p>
 <p>Want to talk it through first? <a href="${CALENDAR_URL}" target="_blank" rel="noopener noreferrer">Book a call with us</a>.</p>
 `;
 
@@ -191,7 +191,7 @@ const allPosts: Post[] = [
 <h2>ASHA women's retreats in 2027</h2>
 <p>We run small, intentional retreats for women. Here's what's coming up:</p>
 <ul>
-<li><strong><a href="/retreats/spain-waitlist">Casa Amor, Spain</a></strong>: five nights in Andalusia, between the countryside of Vejer de la Frontera and the beaches of the Costa de la Luz. Planned for June 15 to 20, 2027. The waitlist is open now.</li>
+<li><strong><a href="/retreats/spain">Casa Amor, Spain</a></strong>: five nights in Andalusia, between the countryside of Vejer de la Frontera and the beaches of the Costa de la Luz, June 15 to 20, 2027. No more than ten women. Booking now.</li>
 <li><strong><a href="/retreats/kenya">Into the Wild, Kenya</a></strong>: seven days on safari at Ol Pejeta Conservancy, November 28 to December 4, 2027. No more than ten women. Booking now.</li>
 <li><strong><a href="/retreats/morocco">Sacred Sands, Morocco</a></strong>: dates for the next one aren't set yet. Leave your name on the page and we'll tell you first.</li>
 <li><strong><a href="/retreats/custom">A custom retreat</a></strong>: designed around you and your group.</li>
