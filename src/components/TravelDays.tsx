@@ -17,7 +17,7 @@ export default function TravelDays({
   accent = "var(--color-accent)",
   background = "var(--color-bg-page)",
   compact = false,
-  note = <>included transfers run on these days only. coming early or staying on? that travel is on you, and we&apos;re happy to help you plan it.</>,
+  note = <>group transfers run on these days. coming early or staying on? those days are your own adventure, and we&apos;re happy to help you plan them.</>,
 }: {
   rows: TravelRow[];
   accent?: string;

@@ -268,9 +268,8 @@ const faqs: { question: string; answer: ReactNode }[] = [
           ]}
         />
         <p style={faqPara}><strong>coming in the night before is optional.</strong> if you&apos;d like a slower start, we&apos;ll recommend a hotel in Nairobi where we stay together.</p>
-        <p style={faqPara}><strong>included transport runs on Sunday, November 28 and Saturday, December 4 only</strong>, from NBO airport or our Nairobi hotel. the ride from the airport to the hotel, if you come early, and any extra days you add are on you.</p>
+        <p style={faqPara}><strong>group transfers run on Sunday, November 28 and Saturday, December 4</strong>, from NBO airport or our Nairobi hotel. coming early or staying on? those days are your own adventure, and we&apos;re happy to help you plan them.</p>
         <p style={faqPara}><strong>flight late?</strong> if you miss the morning departure, another safe, secure shuttle will bring you to Ol Pejeta, <strong>at no extra cost</strong>.</p>
-        <p><em>want to come early or stay on? tell us and we&apos;ll help you plan it.</em></p>
       </div>
     ),
   },
@@ -315,7 +314,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
     answer: (
       <div>
         <p style={faqPara}><strong>yes. once we leave Nairobi together on November 28, you won&apos;t open your wallet.</strong> your cottage, all your meals and beverages, transport to and from Nairobi, daily safari drives, conservancy fees, the rhino sanctuary, Spinners and Weavers, the cooking class, and every workshop, ceremony and circle are covered.</p>
-        <p style={faqLead}><strong>the few things on you:</strong></p>
+        <p style={faqLead}><strong>not included:</strong></p>
         <ul style={{ ...faqList, marginBottom: 0 }}>
           <li>your flight to and from Nairobi</li>
           <li>a hotel night in Nairobi, if you choose to come in early <em>(we&apos;ll recommend one)</em></li>
@@ -754,7 +753,7 @@ export default function KenyaPage() {
             </FadeIn>
             <FadeIn delay={0.15}>
               <div>
-                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "#9C8E7E", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 24, fontWeight: 700 }}>the few things on you</p>
+                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "#9C8E7E", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 24, fontWeight: 700 }}>not included</p>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
                   {([
                     <><strong>flights</strong> to/from Nairobi, Kenya</>,

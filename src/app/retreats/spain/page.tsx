@@ -423,9 +423,9 @@ const faqs: { question: string; answer: ReactNode }[] = [
           <li><strong>Tuesday, June 15:</strong> we pick everyone up at Málaga airport and drive to Casa Amor together</li>
           <li><strong>Sunday, June 20:</strong> group transfer back to Málaga airport (AGP)</li>
         </ul>
-        <p style={faqPara}><strong>included transfers run on June 15 and June 20 only.</strong> if you arrive early or stay on, getting to and from the airport on other days is on you.</p>
+        <p style={faqPara}><strong>group transfers run on June 15 and June 20.</strong> coming early or staying on? those days are your own adventure, and we&apos;re happy to help you plan them.</p>
         <p style={faqPara}><strong>flight late on the 15th?</strong> don&apos;t stress. just tell us, and <em>your ride to the house is covered</em>, whatever time you land that day.</p>
-        <p><em style={pinkEm}>want to come early or stay on? Seville, Cádiz and Tarifa are all close. tell us and we&apos;ll help you plan it.</em></p>
+        <p><em style={pinkEm}>Seville, Cádiz and Tarifa are all close, if you want to make a longer trip of it.</em></p>
       </div>
     ),
   },
@@ -455,7 +455,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
     answer: (
       <div>
         <p style={faqPara}><strong>yes. from airport pickup to the last goodbye, you won&apos;t need your wallet.</strong> the villa, all meals, all transport including airport transfers, the beach picnics, the flamenco class and show, the horseback ride, the pool club, and every yoga, somatic and sound session are covered.</p>
-        <p style={faqLead}><strong>the few things on you:</strong></p>
+        <p style={faqLead}><strong>not included:</strong></p>
         <ul style={{ ...faqList, marginBottom: 0 }}>
           <li>your flight to and from Málaga (AGP)</li>
           <li>personal spending and souvenirs</li>
@@ -918,7 +918,7 @@ export default function SpainPage() {
             ))}
           </ul>
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", textAlign: "center", marginTop: 48, lineHeight: 1.8 }}>
-            <strong style={{ color: AMOR.mintDeep, letterSpacing: "0.06em", textTransform: "uppercase", fontSize: 12 }}>the few things on you:</strong>{" "}
+            <strong style={{ color: AMOR.mintDeep, letterSpacing: "0.06em", textTransform: "uppercase", fontSize: 12 }}>not included:</strong>{" "}
             flights to/from Málaga airport (AGP) · personal spending and souvenirs · travel insurance <em>(recommended but not required)</em>
           </p>
           <TravelDays
