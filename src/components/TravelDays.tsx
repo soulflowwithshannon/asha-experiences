@@ -16,25 +16,35 @@ export default function TravelDays({
   rows,
   accent = "var(--color-accent)",
   background = "var(--color-bg-page)",
+  compact = false,
+  note = <>included transfers run on these days only. coming early or staying on? that travel is on you, and we&apos;re happy to help you plan it.</>,
 }: {
   rows: TravelRow[];
   accent?: string;
   background?: string;
+  /** inside an FAQ answer: no box, no heading, no outer margin */
+  compact?: boolean;
+  /** small italic line under the rows; null hides it */
+  note?: ReactNode;
 }) {
   return (
     <div
-      style={{
-        background,
-        border: "0.5px solid var(--color-border)",
-        borderRadius: 4,
-        padding: "32px 32px 28px",
-        maxWidth: 760,
-        margin: "56px auto 0",
-      }}
+      style={
+        compact
+          ? { margin: "0 0 16px" }
+          : {
+              background,
+              border: "0.5px solid var(--color-border)",
+              borderRadius: 4,
+              padding: "32px 32px 28px",
+              maxWidth: 760,
+              margin: "56px auto 0",
+            }
+      }
     >
-      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: accent, textAlign: "center", marginBottom: 24 }}>
+      {!compact && <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: accent, textAlign: "center", marginBottom: 24 }}>
         arrival &amp; departure
-      </p>
+      </p>}
       <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
         {rows.map((r, i) => {
           const Glyph = icons[r.kind];
@@ -44,7 +54,7 @@ export default function TravelDays({
               className="travel-row"
               style={{
                 display: "grid",
-                gridTemplateColumns: "28px 150px 1fr",
+                gridTemplateColumns: compact ? "24px 130px 1fr" : "28px 150px 1fr",
                 gap: 16,
                 alignItems: "start",
                 padding: "14px 0",
@@ -61,9 +71,11 @@ export default function TravelDays({
           );
         })}
       </ul>
-      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", lineHeight: 1.7, color: "var(--color-text-body)", textAlign: "center", marginTop: 20 }}>
-        included transfers run on these days only, to and from this airport. coming early or staying on? that travel is on you, and we&apos;re happy to help you plan it.
-      </p>
+      {note && (
+        <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", lineHeight: 1.7, color: "var(--color-text-body)", textAlign: "center", maxWidth: 520, margin: "20px auto 0", textWrap: "balance" }}>
+          {note}
+        </p>
+      )}
       <style>{`@media(max-width:600px){.travel-row{grid-template-columns:28px 1fr!important}.travel-row>p{grid-column:2}}`}</style>
     </div>
   );

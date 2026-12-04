@@ -259,13 +259,16 @@ const faqs: { question: string; answer: ReactNode }[] = [
     question: "how do I get there, and what if my flight is late?",
     answer: (
       <div>
-        <ul style={faqList}>
-          <li><strong>fly into:</strong> Jomo Kenyatta International Airport (NBO) in Nairobi, and land by <strong>Saturday, November 27</strong></li>
-          <li><strong>the night before:</strong> we&apos;ll recommend a hotel where we all stay together</li>
-          <li><strong>Sunday, November 28:</strong> group transport to Ol Pejeta leaves in the morning, picking up from our Nairobi hotel or from NBO airport</li>
-          <li><strong>Saturday, December 4:</strong> group transport back to NBO airport for your flight home</li>
-        </ul>
-        <p style={faqPara}><strong>included transport runs on November 28 and December 4 only.</strong> getting from the airport to the hotel the night before, or any extra days you add, is on you.</p>
+        <TravelDays
+          compact
+          note={null}
+          rows={[
+            { kind: "arrive", label: "arrive", when: "Sun, Nov 28 · morning", detail: <>fly into <strong>Jomo Kenyatta International Airport (NBO)</strong>, Nairobi. group transport to Ol Pejeta picks you up at the airport, or at our Nairobi hotel if you come in the night before.</> },
+            { kind: "leave", label: "leave", when: "Sat, Dec 4", detail: <>group transport back to <strong>NBO airport</strong> for your flight home.</> },
+          ]}
+        />
+        <p style={faqPara}><strong>coming in the night before is optional.</strong> if you&apos;d like a slower start, we&apos;ll recommend a hotel in Nairobi where we stay together.</p>
+        <p style={faqPara}><strong>included transport runs on Sunday, November 28 and Saturday, December 4 only</strong>, from NBO airport or our Nairobi hotel. the ride from the airport to the hotel, if you come early, and any extra days you add are on you.</p>
         <p style={faqPara}><strong>flight late?</strong> if you miss the morning departure, another safe, secure shuttle will bring you to Ol Pejeta, <strong>at no extra cost</strong>.</p>
         <p><em>want to come early or stay on? tell us and we&apos;ll help you plan it.</em></p>
       </div>
@@ -315,7 +318,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
         <p style={faqLead}><strong>the few things on you:</strong></p>
         <ul style={{ ...faqList, marginBottom: 0 }}>
           <li>your flight to and from Nairobi</li>
-          <li>the hotel night in Nairobi before we leave together <em>(we&apos;ll recommend one)</em></li>
+          <li>a hotel night in Nairobi, if you choose to come in early <em>(we&apos;ll recommend one)</em></li>
           <li>your Kenya visa <em>(around $50 USD)</em> and travel insurance</li>
           <li>tips for the local team, and souvenirs</li>
         </ul>
@@ -355,7 +358,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
 const bookingSteps = [
   { title: "reserve your spot", body: "pay in full, or hold your spot with a $1,000 deposit." },
   { title: "you hear from us", body: "Ashley and Shannon reach out personally, ask about dietary needs, send your pre-travel guide, and invite you to the zoom where you'll meet the group." },
-  { title: "we meet you in Nairobi", body: "on Nov 28, group transport to Ol Pejeta picks you up at our Nairobi hotel or NBO airport. everything after that is included, and we're with you all week." },
+  { title: "we meet you in Nairobi", body: "on the morning of Nov 28, group transport to Ol Pejeta picks you up at NBO airport or our Nairobi hotel. everything after that is included, and we're with you all week." },
   { title: "after you're home", body: "your retreat gets its own group chat, and we hold a follow-up zoom once everyone's back." },
 ];
 
@@ -755,7 +758,7 @@ export default function KenyaPage() {
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
                   {([
                     <><strong>flights</strong> to/from Nairobi, Kenya</>,
-                    <>hotel stay in Nairobi the night before, and your ride there from the airport <em>(we&apos;ll recommend one, and we all stay there together)</em></>,
+                    <>a hotel night in Nairobi if you come in early, and your ride there from the airport <em>(optional. we&apos;ll recommend one where we stay together)</em></>,
                     <><strong>travel insurance</strong> <em>(recommended)</em></>,
                     <>souvenirs</>,
                     <><strong>Kenya visa</strong> <em>(around $50 USD)</em></>,
@@ -767,13 +770,6 @@ export default function KenyaPage() {
               </div>
             </FadeIn>
           </div>
-          <TravelDays
-            rows={[
-              { kind: "arrive", label: "arrive", when: "by Sat, Nov 27", detail: <>fly into <strong>Jomo Kenyatta International Airport (NBO)</strong>, Nairobi, and stay the night at the hotel we recommend. we all stay there together.</> },
-              { kind: "together", label: "we leave together", when: "Sun, Nov 28 · morning", detail: <>group transport to Ol Pejeta, picking you up at <strong>our Nairobi hotel or NBO airport</strong>.</> },
-              { kind: "leave", label: "leave", when: "Sat, Dec 4", detail: <>group transport back to <strong>NBO airport</strong> for your flight home.</> },
-            ]}
-          />
         </div>
         <style>{`@media(max-width:640px){.included-grid{grid-template-columns:1fr!important}}`}</style>
       </section>
