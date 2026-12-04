@@ -316,11 +316,14 @@ export default function CustomRetreatPage() {
                 fontWeight: 700,
                 lineHeight: 1.2,
                 textAlign: "center",
-                marginBottom: 56,
+                marginBottom: 14,
               }}
             >
               the ASHA experience
             </h2>
+            <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(20px,2.4vw,24px)", color: "#C5AA9B", textAlign: "center", marginBottom: 56 }}>
+              all-inclusive, start to finish
+            </p>
           </FadeIn>
 
           <div>

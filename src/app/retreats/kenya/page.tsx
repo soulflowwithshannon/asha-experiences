@@ -1,5 +1,6 @@
 "use client";
 import ListIcon from "@/components/ListIcon";
+import TravelDays from "@/components/TravelDays";
 import { Shower, Drop, Sparkle, Jar, PlugCharging, WifiMedium, Binoculars } from "@phosphor-icons/react";
 
 import Link from "next/link";
@@ -22,13 +23,13 @@ const HAIRLINE = "0.5px solid color-mix(in srgb, var(--color-accent) 35%, transp
 
 // one line per day, taken from the confirmed itinerary
 const weekDays = [
-  { day: "01", title: "arrive & exhale", line: "private transport in from Nairobi, a welcome dinner and our first circle" },
+  { day: "01", title: "arrive & exhale", line: "private transport in from Nairobi on Nov 28, a welcome dinner and our first circle" },
   { day: "02", title: "roots", line: "yoga and journaling over the plains, a grounding workshop, a sunset drive" },
   { day: "03", title: "open plains", line: "a full day in Ol Pejeta, including the Northern White Rhino Sanctuary" },
   { day: "04", title: "into the wild", line: "the deep end: a ceremony, a women's circle, and the fire" },
   { day: "05", title: "still water", line: "a slower morning and a visit to Spinners and Weavers. rest, on purpose" },
   { day: "06", title: "the fire", line: "a picnic in the wild, a Kenyan cooking class, the closing ceremony" },
-  { day: "07", title: "carry it home", line: "a sunrise farewell, then private transport back to Nairobi" },
+  { day: "07", title: "carry it home", line: "a sunrise farewell, then private transport back to NBO airport on Dec 4" },
 ];
 
 /** Seven sand cards in a row on desktop, stacked on narrower screens.
@@ -151,7 +152,7 @@ function KenyaHero() {
           className="hero-rise"
           style={{ animationDuration: "1s", animationDelay: "0.25s", fontFamily: "var(--font-dm-sans)", fontSize: 14, letterSpacing: "0.04em", color: "#E8D5BC", marginTop: 28 }}
         >
-          $6,900 · shared cottage{SPOTS_LEFT ? ` · ${SPOTS_LEFT} of 10 spots left` : ""}
+          $6,900 · shared cottage · all-inclusive{SPOTS_LEFT ? ` · ${SPOTS_LEFT} of 10 spots left` : ""}
         </p>
         <div className="hero-rise kenya-hero-btns" style={{ animationDuration: "1s", animationDelay: "0.3s", marginTop: 40, display: "flex", gap: 14, justifyContent: "center", alignItems: "center" }}>
           <a
@@ -259,11 +260,12 @@ const faqs: { question: string; answer: ReactNode }[] = [
     answer: (
       <div>
         <ul style={faqList}>
-          <li><strong>fly into:</strong> Jomo Kenyatta International Airport (NBO) in Nairobi, and land at least a day early</li>
+          <li><strong>fly into:</strong> Jomo Kenyatta International Airport (NBO) in Nairobi, and land by <strong>Saturday, November 27</strong></li>
           <li><strong>the night before:</strong> we&apos;ll recommend a hotel where we all stay together</li>
-          <li><strong>November 28th:</strong> group transport to Ol Pejeta leaves in the morning</li>
-          <li><strong>December 4th:</strong> group transport back to Nairobi</li>
+          <li><strong>Sunday, November 28:</strong> group transport to Ol Pejeta leaves in the morning, picking up from our Nairobi hotel or from NBO airport</li>
+          <li><strong>Saturday, December 4:</strong> group transport back to NBO airport for your flight home</li>
         </ul>
+        <p style={faqPara}><strong>included transport runs on November 28 and December 4 only.</strong> getting from the airport to the hotel the night before, or any extra days you add, is on you.</p>
         <p style={faqPara}><strong>flight late?</strong> if you miss the morning departure, another safe, secure shuttle will bring you to Ol Pejeta, <strong>at no extra cost</strong>.</p>
         <p><em>want to come early or stay on? tell us and we&apos;ll help you plan it.</em></p>
       </div>
@@ -306,6 +308,21 @@ const faqs: { question: string; answer: ReactNode }[] = [
     ),
   },
   {
+    question: "is it really all-inclusive?",
+    answer: (
+      <div>
+        <p style={faqPara}><strong>yes. once we leave Nairobi together on November 28, you won&apos;t open your wallet.</strong> your cottage, all your meals and beverages, transport to and from Nairobi, daily safari drives, conservancy fees, the rhino sanctuary, Spinners and Weavers, the cooking class, and every workshop, ceremony and circle are covered.</p>
+        <p style={faqLead}><strong>the few things on you:</strong></p>
+        <ul style={{ ...faqList, marginBottom: 0 }}>
+          <li>your flight to and from Nairobi</li>
+          <li>the hotel night in Nairobi before we leave together <em>(we&apos;ll recommend one)</em></li>
+          <li>your Kenya visa <em>(around $50 USD)</em> and travel insurance</li>
+          <li>tips for the local team, and souvenirs</li>
+        </ul>
+      </div>
+    ),
+  },
+  {
     question: "I'm in the middle of something hard right now. is this the right time?",
     answer: (
       <div>
@@ -338,7 +355,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
 const bookingSteps = [
   { title: "reserve your spot", body: "pay in full, or hold your spot with a $1,000 deposit." },
   { title: "you hear from us", body: "Ashley and Shannon reach out personally, ask about dietary needs, send your pre-travel guide, and invite you to the zoom where you'll meet the group." },
-  { title: "we meet you in Nairobi", body: "group transport to Ol Pejeta is included, and we're with you all week." },
+  { title: "we meet you in Nairobi", body: "on Nov 28, group transport to Ol Pejeta picks you up at our Nairobi hotel or NBO airport. everything after that is included, and we're with you all week." },
   { title: "after you're home", body: "your retreat gets its own group chat, and we hold a follow-up zoom once everyone's back." },
 ];
 
@@ -704,8 +721,11 @@ export default function KenyaPage() {
           <SplitHeadline
             text="what's taken care of"
             as="h2"
-            style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 64 }}
+            style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 16 }}
           />
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7, textAlign: "center", maxWidth: 560, margin: "0 auto 56px" }}>
+            this is an <strong>all-inclusive</strong> week. once we leave Nairobi together on Nov 28, there&apos;s nothing to book, pay for or plan.
+          </p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64 }} className="included-grid">
             <FadeIn>
               <div>
@@ -714,7 +734,7 @@ export default function KenyaPage() {
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
                   {([
                     <><strong>7 days / 6 nights</strong> at <strong>Ol Pejeta Safari Cottages</strong>, inside <em>Ol Pejeta Conservancy</em></>,
-                    <>private ground transport <strong>to/from Nairobi</strong></>,
+                    <>private ground transport <strong>from Nairobi on Nov 28</strong> and <strong>back to NBO airport on Dec 4</strong></>,
                     <>all <strong>fresh, locally sourced</strong> chef-prepared meals and beverages</>,
                     <><strong>daily sunrise and sunset safari drives</strong> with expert guides</>,
                     <>yoga, meditation, and journaling <em>overlooking the safari plains</em></>,
@@ -731,11 +751,11 @@ export default function KenyaPage() {
             </FadeIn>
             <FadeIn delay={0.15}>
               <div>
-                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "#9C8E7E", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 24, fontWeight: 700 }}>not included</p>
+                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "#9C8E7E", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 24, fontWeight: 700 }}>the few things on you</p>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
                   {([
                     <><strong>flights</strong> to/from Nairobi, Kenya</>,
-                    <>hotel stay in Nairobi the night before <em>(we&apos;ll recommend one, and we all stay there together)</em></>,
+                    <>hotel stay in Nairobi the night before, and your ride there from the airport <em>(we&apos;ll recommend one, and we all stay there together)</em></>,
                     <><strong>travel insurance</strong> <em>(recommended)</em></>,
                     <>souvenirs</>,
                     <><strong>Kenya visa</strong> <em>(around $50 USD)</em></>,
@@ -747,6 +767,13 @@ export default function KenyaPage() {
               </div>
             </FadeIn>
           </div>
+          <TravelDays
+            rows={[
+              { kind: "arrive", label: "arrive", when: "by Sat, Nov 27", detail: <>fly into <strong>Jomo Kenyatta International Airport (NBO)</strong>, Nairobi, and stay the night at the hotel we recommend. we all stay there together.</> },
+              { kind: "together", label: "we leave together", when: "Sun, Nov 28 · morning", detail: <>group transport to Ol Pejeta, picking you up at <strong>our Nairobi hotel or NBO airport</strong>.</> },
+              { kind: "leave", label: "leave", when: "Sat, Dec 4", detail: <>group transport back to <strong>NBO airport</strong> for your flight home.</> },
+            ]}
+          />
         </div>
         <style>{`@media(max-width:640px){.included-grid{grid-template-columns:1fr!important}}`}</style>
       </section>
@@ -862,9 +889,10 @@ export default function KenyaPage() {
                   <div style={{ marginTop: "auto", paddingTop: 20, borderTop: "0.5px solid var(--color-border)" }}>
                     <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 20, flexWrap: "wrap" }}>
                       <p style={{ fontFamily: "var(--font-cormorant)", fontSize: 40, color: "var(--color-accent)", fontWeight: 400 }}>$6,900</p>
-                      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)" }}>per person · shared room</p>
+                      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)" }}>per person · shared room · all-inclusive</p>
                     </div>
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginTop: -12, marginBottom: 20 }}>or $1,000 today + 11 monthly payments of $537</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginTop: -12, marginBottom: 8 }}>or $1,000 today + 11 monthly payments of $537</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12.5, fontStyle: "italic", color: "var(--color-text-body)", marginBottom: 20 }}>everything but your flight and a few small extras</p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 10 }} className="cottage-buttons">
                       {/* STRIPE LINK: cottage - pay in full */}
                       <a href="https://buy.stripe.com/3cIaEY03mfc9d5o4mW0sU02" target="_blank" rel="noopener noreferrer" style={{ display: "block", width: "100%", boxSizing: "border-box", padding: "14px 20px", background: "var(--color-accent)", border: "1px solid var(--color-accent)", color: "#FFFCF5", fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: "0.04em", textDecoration: "none", textAlign: "center", transition: "opacity 0.3s ease" }} onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.85")} onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}>

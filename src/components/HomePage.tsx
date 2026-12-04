@@ -7,6 +7,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import AllInclusive from "@/components/AllInclusive";
 import { useSyncExternalStore } from "react";
 import FadeIn, { SafeReveal } from "@/components/FadeIn";
 import RetreatMoments from "@/components/RetreatMoments";
@@ -133,7 +134,7 @@ function Hero() {
             textWrap: "balance",
           }}
         >
-          small-group retreats for women around the world, hosted start to finish by Ashley and Shannon.
+          small-group, all-inclusive retreats for women around the world, hosted start to finish by Ashley and Shannon.
         </p>
 
         <div className="hero-rise home-hero-btns" style={{ animationDuration: "1s", animationDelay: "0.3s", display: "flex", gap: 14, justifyContent: "center", alignItems: "center" }}>
@@ -160,7 +161,7 @@ function Hero() {
 }
 
 function ProofStrip() {
-  const items = ["ten women, no more", "both of us on the ground all week", "most women come solo"];
+  const items = ["ten women, no more", "both of us on the ground all week", "all-inclusive, minus your flight", "most women come solo"];
   return (
     <section style={{ background: "var(--color-bg-page)", borderBottom: "0.5px solid var(--color-border)", padding: "18px 24px" }}>
       <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: "0.04em", color: "var(--color-text-body)", textAlign: "center", lineHeight: 1.8, maxWidth: 900, margin: "0 auto" }}>
@@ -215,7 +216,10 @@ function KenyaCard() {
               sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.
             </p>
             <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, fontWeight: 600, color: "var(--color-text-headline)", marginBottom: 6 }}>
-              $6,900{SPOTS_LEFT ? ` · ${SPOTS_LEFT} of 10 spots left` : ""}
+              $6,900 · all-inclusive{SPOTS_LEFT ? ` · ${SPOTS_LEFT} of 10 spots left` : ""}
+            </p>
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", lineHeight: 1.6, maxWidth: 380, marginBottom: 6 }}>
+              your room, every meal, transport and every activity. you just book the flight.
             </p>
             {planOpen && (
               <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, fontStyle: "italic", color: "var(--color-text-body)", marginBottom: 0 }}>
@@ -433,6 +437,8 @@ export default function HomePage() {
         <RetreatMoments />
         {/* 5 — what every retreat holds */}
         <Pillars />
+        {/* all-inclusive: you book the flight, we handle the rest */}
+        <AllInclusive />
         {/* 6 — the two of us */}
         <TwoOfUs />
         {/* 8 — what's next */}

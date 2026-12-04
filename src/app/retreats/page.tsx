@@ -11,12 +11,13 @@ import { CALENDAR_URL } from "@/components/MeetUs";
 export const metadata: Metadata = {
   title: "Women's Retreats Abroad — Kenya, Morocco, Spain & Custom",
   description:
-    "Small-group international retreats for women. Choose your journey: a safari retreat in Kenya, the desert in Morocco, Casa Amor in Andalusia, or a retreat designed just for you.",
+    "Small-group, all-inclusive international retreats for women. Choose your journey: a safari retreat in Kenya, the desert in Morocco, Casa Amor in Andalusia, or a retreat designed just for you.",
   keywords: [
     "international retreats for women",
     "women's retreats abroad",
     "women's retreat 2027",
     "small group women's retreat",
+    "all-inclusive women's retreat",
     "women's safari retreat Kenya",
     "women's retreat Morocco",
     "women's retreat Spain",
@@ -55,7 +56,7 @@ const retreats: Retreat[] = [
   {
     name: "Casa Amor",
     place: "Andalusia, Spain",
-    dates: "June 15 – 20, 2027",
+    dates: "June 15 – 20, 2027 · all-inclusive",
     line: "five nights between the countryside of Vejer and the beaches of the Costa de la Luz.",
     status: "now booking",
     href: "/retreats/spain",
@@ -67,7 +68,7 @@ const retreats: Retreat[] = [
   {
     name: "Into the Wild",
     place: "Ol Pejeta, Kenya",
-    dates: "Nov 28 – Dec 4, 2027",
+    dates: "Nov 28 – Dec 4, 2027 · all-inclusive",
     line: "six nights between the open plains of Ol Pejeta and the base of Mount Kenya.",
     status: "now booking",
     href: "/retreats/kenya",

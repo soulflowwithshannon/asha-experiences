@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const description = "Casa Amor: a 5-night women's retreat in Andalusia, Spain, between the countryside of Vejer de la Frontera and the beaches of the Costa de la Luz. June 15–20, 2027.";
+const description = "Casa Amor: a 5-night all-inclusive women's retreat in Andalusia, Spain, between the countryside of Vejer de la Frontera and the beaches of the Costa de la Luz. June 15–20, 2027.";
 
 export const metadata: Metadata = {
   title: "Casa Amor — Women's Retreat Spain 2027",

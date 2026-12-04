@@ -7,6 +7,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useEffect, useState, ReactNode } from "react";
 import FadeIn from "@/components/FadeIn";
+import TravelDays from "@/components/TravelDays";
 import { retreatQuotes } from "@/components/Testimonials";
 import VideoPair from "@/components/VideoPair";
 import FaqJsonLd from "@/components/FaqJsonLd";
@@ -101,7 +102,7 @@ function SpainHero() {
 
       <div style={{ position: "relative", zIndex: 2, textAlign: "center", padding: "0 24px" }}>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: "0.22em", textTransform: "uppercase", color: AMOR.mint, fontWeight: 500, marginBottom: 18 }}>
-          June 15 – 20, 2027
+          June 15 – 20, 2027 · all-inclusive
         </p>
         <div style={{ display: "flex", justifyContent: "center" }}><NeonHeart size={56} className="amor-flicker" /></div>
         <h1 className="amor-flicker" style={{ fontFamily: "var(--font-script)", fontSize: "clamp(72px,14vw,150px)", color: "#FFF4FA", fontWeight: 400, lineHeight: 1, margin: "0 0 8px", textShadow: neonGlow }}>
@@ -418,11 +419,12 @@ const faqs: { question: string; answer: ReactNode }[] = [
     answer: (
       <div>
         <ul style={faqList}>
-          <li><strong>fly into:</strong> Málaga airport (AGP), and plan to land <strong>by 3pm</strong></li>
-          <li><strong>June 15th:</strong> we pick everyone up at the airport and drive to Casa Amor together</li>
-          <li><strong>June 20th:</strong> group transfer back to the airport</li>
+          <li><strong>fly into:</strong> Málaga airport (AGP), and plan to land <strong>by 3pm on Tuesday, June 15</strong></li>
+          <li><strong>Tuesday, June 15:</strong> we pick everyone up at Málaga airport and drive to Casa Amor together</li>
+          <li><strong>Sunday, June 20:</strong> group transfer back to Málaga airport (AGP)</li>
         </ul>
-        <p style={faqPara}><strong>flight late?</strong> don&apos;t stress. just tell us, and <em>your ride to the house is always covered</em>, whatever time you land.</p>
+        <p style={faqPara}><strong>included transfers run on June 15 and June 20 only.</strong> if you arrive early or stay on, getting to and from the airport on other days is on you.</p>
+        <p style={faqPara}><strong>flight late on the 15th?</strong> don&apos;t stress. just tell us, and <em>your ride to the house is covered</em>, whatever time you land that day.</p>
         <p><em style={pinkEm}>want to come early or stay on? Seville, Cádiz and Tarifa are all close. tell us and we&apos;ll help you plan it.</em></p>
       </div>
     ),
@@ -445,6 +447,20 @@ const faqs: { question: string; answer: ReactNode }[] = [
         </ul>
         <p style={faqPara}>up to <strong>4 months before the retreat starts</strong>. just email us.</p>
         <p><em style={pinkEm}>we strongly recommend travel insurance to protect your trip.</em></p>
+      </div>
+    ),
+  },
+  {
+    question: "is it really all-inclusive?",
+    answer: (
+      <div>
+        <p style={faqPara}><strong>yes. from airport pickup to the last goodbye, you won&apos;t need your wallet.</strong> the villa, all meals, all transport including airport transfers, the beach picnics, the flamenco class and show, the horseback ride, the pool club, and every yoga, somatic and sound session are covered.</p>
+        <p style={faqLead}><strong>the few things on you:</strong></p>
+        <ul style={{ ...faqList, marginBottom: 0 }}>
+          <li>your flight to and from Málaga (AGP)</li>
+          <li>personal spending and souvenirs</li>
+          <li>travel insurance <em>(recommended but not required)</em></li>
+        </ul>
       </div>
     ),
   },
@@ -576,7 +592,7 @@ function ProofSection() {
 const steps = [
   { title: "reserve your spot", body: "pick your room, then pay in full or hold your spot with a $1,000 deposit." },
   { title: "you hear from us", body: "Ashley and Shannon reach out personally, ask about dietary needs and send your pre-travel guide." },
-  { title: "we meet you there", body: "airport transfers are included, and we're with you all week." },
+  { title: "we meet you there", body: "we pick you up at Málaga airport (AGP) on June 15 and take you back on June 20. everything in between is included, and we're with you all week." },
 ];
 
 function BookingSteps() {
@@ -662,7 +678,7 @@ function ClosingBand() {
       </p>
       <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "#F6DDEA", marginBottom: 32 }}>
         <span style={{ display: "block", fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, lineHeight: 1.25, textWrap: "balance", color: "#FFF4FA", marginBottom: 10 }}>come for the sunshine. <br className="amor-phone-br" />stay for the sisterhood. <br className="amor-phone-br" />this summer, you&apos;re the one. <span aria-hidden="true" style={{ fontStyle: "normal" }}>🍒</span></span>
-        June 15 – 20, 2027 · only 10 spots
+        June 15 – 20, 2027 · all-inclusive · only 10 spots
       </p>
       <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
         <a href="#rooms" className="amor-btn" style={pillStyle("pink")}>reserve your spot</a>
@@ -876,8 +892,11 @@ export default function SpainPage() {
           <SplitHeadline
             text="what's taken care of"
             as="h2"
-            style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 40 }}
+            style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 14 }}
           />
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7, textAlign: "center", maxWidth: 560, margin: "0 auto 40px" }}>
+            this is an <strong>all-inclusive</strong> week. once we pick you up at Málaga airport on June 15, there&apos;s nothing to book, pay for or plan.
+          </p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 18 }}>
             {([
               <><strong>five nights in a private villa</strong> with a saltwater pool, garden and yoga shala</>,
@@ -888,7 +907,7 @@ export default function SpainPage() {
               <><strong>daily yoga, somatic work, journaling and sound baths</strong> with Shannon and Ashley</>,
               <><strong>the Casa Amor pool club</strong>: music, mocktails and lazy afternoons</>,
               <>a <strong>villa watch party</strong> for the Love Island girlies. <em>nobody&apos;s getting dumped.</em></>,
-              <><strong>all transportation</strong> during the week, <em>including airport transfers</em></>,
+              <><strong>all transportation</strong> during the week, <em>including airport transfers from Málaga (AGP) on June 15 and back on June 20</em></>,
               <>a <strong>welcome bag</strong> <em>and a few surprises along the way</em></>,
               <>a house full of women who&apos;ll feel like <em>old friends by day two</em></>,
             ] as ReactNode[]).map((item, i) => (
@@ -899,9 +918,17 @@ export default function SpainPage() {
             ))}
           </ul>
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", textAlign: "center", marginTop: 48, lineHeight: 1.8 }}>
-            <strong style={{ color: AMOR.mintDeep, letterSpacing: "0.06em", textTransform: "uppercase", fontSize: 12 }}>not included:</strong>{" "}
+            <strong style={{ color: AMOR.mintDeep, letterSpacing: "0.06em", textTransform: "uppercase", fontSize: 12 }}>the few things on you:</strong>{" "}
             flights to/from Málaga airport (AGP) · personal spending and souvenirs · travel insurance <em>(recommended but not required)</em>
           </p>
+          <TravelDays
+            accent={AMOR.mintDeep}
+            background="#FFFFFF"
+            rows={[
+              { kind: "arrive", label: "arrive", when: "Tue, June 15 · by 3pm", detail: <>land at <strong>Málaga airport (AGP)</strong>. we pick everyone up there and drive to Casa Amor together.</> },
+              { kind: "leave", label: "leave", when: "Sun, June 20", detail: <>group transfer back to <strong>Málaga airport (AGP)</strong> for your flight home.</> },
+            ]}
+          />
         </div>
       </section>
 
@@ -951,7 +978,7 @@ export default function SpainPage() {
                   </ul>
                   <div style={{ marginTop: "auto" }}>
                     <p style={{ fontFamily: "var(--font-heading)", fontSize: 34, color: AMOR.pink, marginBottom: 4 }}>{room.price}</p>
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginBottom: 8 }}>per person · {room.occupancy}</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginBottom: 8 }}>per person · {room.occupancy} · all-inclusive</p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 8 }}>
                       <BookButton href={room.payInFullUrl} kind="pink">pay in full</BookButton>
                       <BookButton href={room.depositUrl} kind="outline">reserve with a {DEPOSIT} deposit</BookButton>

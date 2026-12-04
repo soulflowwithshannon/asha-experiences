@@ -6,7 +6,7 @@ import HomePage from "@/components/HomePage";
 export const metadata: Metadata = {
   title: { absolute: "ASHA Experiences — Small-Group Retreats for Women in Kenya & Morocco" },
   description:
-    "seven-day retreats for women in Kenya and Morocco. ten women, two hosts on the ground all week, most women come solo.",
+    "all-inclusive seven-day retreats for women in Kenya and Morocco. ten women, two hosts on the ground all week, most women come solo.",
   alternates: { canonical: "/" },
 };
 

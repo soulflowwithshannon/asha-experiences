@@ -27,7 +27,7 @@ export default function HowItWorks({
     },
     {
       title: "we meet you there",
-      body: `group transport ${arrival} is included, and the two of us are on the ground with you for the whole week.`,
+      body: `group transport ${arrival} is included, and so is everything after it: meals, activities, all of it. the two of us are on the ground with you for the whole week.`,
     },
   ];
 
