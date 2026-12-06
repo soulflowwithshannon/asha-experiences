@@ -16,7 +16,6 @@ import StillDeciding from "@/components/StillDeciding";
 import InTheirWords from "@/components/InTheirWords";
 import { SplitHeadline, StaggerBlock, StaggerChild } from "@/components/AnimatedText";
 
-import { SPOTS_LEFT } from "@/lib/kenya";
 
 // one hairline style for both week sections: the clay accent at low opacity
 const HAIRLINE = "0.5px solid color-mix(in srgb, var(--color-accent) 35%, transparent)";
@@ -146,13 +145,13 @@ function KenyaHero() {
           className="hero-rise"
           style={{ animationDuration: "1s", animationDelay: "0.2s", fontFamily: "var(--font-dm-sans)", fontSize: "clamp(15px,1.5vw,18px)", color: "#F1F0E5", maxWidth: 760, margin: "48px auto 0", lineHeight: 1.6, fontWeight: 700, textAlign: "center", textWrap: "balance" }}
         >
-          seven days on the savannah, somewhere wild enough to put it all down.
+          seven days on the savannah, the place on your bucket list you&apos;ll never forget.
         </p>
         <p
           className="hero-rise"
           style={{ animationDuration: "1s", animationDelay: "0.25s", fontFamily: "var(--font-dm-sans)", fontSize: 14, letterSpacing: "0.04em", color: "#E8D5BC", marginTop: 28 }}
         >
-          $6,900 · shared cottage · all-inclusive{SPOTS_LEFT ? ` · ${SPOTS_LEFT} of 10 spots left` : ""}
+          $6,900 · all-inclusive
         </p>
         <div className="hero-rise kenya-hero-btns" style={{ animationDuration: "1s", animationDelay: "0.3s", marginTop: 40, display: "flex", gap: 14, justifyContent: "center", alignItems: "center" }}>
           <a
