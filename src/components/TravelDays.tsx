@@ -17,7 +17,12 @@ export default function TravelDays({
   accent = "var(--color-accent)",
   background = "var(--color-bg-page)",
   compact = false,
-  note = <>group transfers run on these days. coming early or staying on? those days are your own adventure, and we&apos;re happy to help you plan them.</>,
+  note = (
+    <>
+      <span className="travel-note-lead">group transfers run on these days.</span>{" "}
+      coming early or staying on? those days are your own adventure, and we&apos;re happy to help you plan them.
+    </>
+  ),
 }: {
   rows: TravelRow[];
   accent?: string;
@@ -29,6 +34,7 @@ export default function TravelDays({
 }) {
   return (
     <div
+      className={compact ? undefined : "travel-box"}
       style={
         compact
           ? { margin: "0 0 16px" }
@@ -72,11 +78,11 @@ export default function TravelDays({
         })}
       </ul>
       {note && (
-        <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", lineHeight: 1.7, color: "var(--color-text-body)", textAlign: "center", maxWidth: 520, margin: "20px auto 0", textWrap: "balance" }}>
+        <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", lineHeight: 1.7, color: "var(--color-text-body)", textAlign: "center", margin: "20px auto 0", textWrap: "balance" }} className="travel-note">
           {note}
         </p>
       )}
-      <style>{`@media(max-width:600px){.travel-row{grid-template-columns:28px 1fr!important}.travel-row>p{grid-column:2}}`}</style>
+      <style>{`.travel-note-lead{display:block;margin-bottom:8px}@media(max-width:600px){.travel-row{grid-template-columns:28px 1fr!important}.travel-row>p{grid-column:2}.travel-box{padding:28px 14px 24px!important}.travel-note{font-size:12px!important;text-wrap:wrap!important}}`}</style>
     </div>
   );
 }

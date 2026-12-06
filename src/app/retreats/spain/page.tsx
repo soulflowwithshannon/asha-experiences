@@ -673,17 +673,19 @@ function ClosingBand() {
   return (
     <section style={{ position: "relative", overflow: "hidden", padding: "72px 24px", textAlign: "center", background: `radial-gradient(ellipse at 15% 20%, rgba(189,235,218,0.25), transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(255,79,174,0.3), transparent 55%), ${AMOR.night}` }}>
       <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><NeonHeart size={48} className="amor-flicker" /></div>
-      <p className="amor-flicker" style={{ fontFamily: "var(--font-script)", fontSize: "clamp(48px,8vw,88px)", color: "#FFF4FA", lineHeight: 1.05, textShadow: neonGlow, marginBottom: 16 }}>
-        your seat <br className="amor-phone-br" />at the table <br className="amor-phone-br" />is waiting
+      <p className="amor-flicker amor-seat" style={{ fontFamily: "var(--font-script)", fontSize: "clamp(48px,8vw,88px)", color: "#FFF4FA", lineHeight: 1.05, textShadow: neonGlow, marginBottom: 16 }}>
+        <span className="amor-seat-line">your seat at the table</span>{" "}<span className="amor-seat-line">is waiting</span>
       </p>
       <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "#F6DDEA", marginBottom: 32 }}>
-        <span style={{ display: "block", fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, lineHeight: 1.25, textWrap: "balance", color: "#FFF4FA", marginBottom: 10 }}>come for the sunshine. <br className="amor-phone-br" />stay for the sisterhood. <br className="amor-phone-br" />this summer, you&apos;re the one. <span aria-hidden="true" style={{ fontStyle: "normal" }}>🍒</span></span>
+        <span className="amor-close-tag" style={{ display: "block", fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, lineHeight: 1.25, textWrap: "balance", color: "#FFF4FA", marginBottom: 10 }}>come for the sunshine. <br className="amor-phone-br" />stay for the sisterhood. <br className="amor-phone-br" />this summer, you&apos;re the one. <span aria-hidden="true" style={{ fontStyle: "normal" }}>🍒</span></span>
         June 15 – 20, 2027 · all-inclusive · only 10 spots
       </p>
       <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
         <a href="#rooms" className="amor-btn" style={pillStyle("pink")}>reserve your spot</a>
         <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="amor-btn" style={pillStyle("outlineLight")}>book a call first</a>
       </div>
+      {/* phones: the headline sits on two even lines, with more air around the tagline */}
+      <style>{`@media(max-width:560px){.amor-seat{font-size:44px!important;line-height:1.15!important;margin-bottom:28px!important}.amor-seat-line{display:block;white-space:nowrap}.amor-close-tag{margin-bottom:20px!important}}`}</style>
     </section>
   );
 }
