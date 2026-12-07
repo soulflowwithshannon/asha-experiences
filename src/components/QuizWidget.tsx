@@ -205,7 +205,12 @@ export default function QuizWidget() {
               </h2>
               {r.body.map((para, i) => (
                 <p key={i} style={{
-                  fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(19px,2.6vw,22px)", lineHeight: 1.2,
+                  /* first line: upright, bolder, a step below the title; second: the softer italic */
+                  fontFamily: "var(--font-cormorant)",
+                  fontStyle: i === 0 ? "normal" : "italic",
+                  fontWeight: i === 0 ? 600 : 400,
+                  fontSize: i === 0 ? "clamp(23px,3vw,27px)" : "clamp(19px,2.6vw,22px)",
+                  lineHeight: i === 0 ? 1.15 : 1.2,
                   color: "var(--color-text-headline)", maxWidth: 520, margin: i === 0 ? "0 auto 14px" : "0 auto", textWrap: "balance",
                 }}>
                   {para}
