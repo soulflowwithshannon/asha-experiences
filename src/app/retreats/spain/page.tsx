@@ -551,7 +551,7 @@ function ProofSection() {
     <section id="their-words" style={{ background: "var(--color-bg-page)", padding: "64px 0 56px" }}>
       <FadeIn>
         <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,58px)", color: AMOR.pink, textAlign: "center", lineHeight: 1, marginBottom: 4 }}>in their words</p>
-        <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", marginBottom: 40, padding: "0 24px" }}>
+        <h2 className="amor-words-heading" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", marginBottom: 40, padding: "0 24px" }}>
           women who came back different
         </h2>
       </FadeIn>
@@ -587,6 +587,9 @@ function ProofSection() {
           </button>
         )}
       </div>
+
+      {/* phones: heading on one line (sized to the 24px side paddings), less air under it */}
+      <style>{`@media (max-width: 640px) { .amor-words-heading { white-space: nowrap; font-size: min(28px, calc((100vw - 48px) / 15.4)) !important; margin-bottom: 20px !important; } }`}</style>
 
       {/* one woman at a time: three past guests, just before the rooms */}
       <div style={{ padding: "0 32px" }}>

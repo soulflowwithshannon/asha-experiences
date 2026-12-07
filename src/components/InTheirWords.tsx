@@ -36,6 +36,7 @@ export default function InTheirWords({
   compact = false,
   id,
   clips,
+  oneLineOnPhones = false,
 }: {
   heading: ReactNode;
   /** small caps line above the heading; pass "" to hide it */
@@ -46,6 +47,8 @@ export default function InTheirWords({
   id?: string;
   /** one-woman clips under the mashup (TestimonialClips); omit for none */
   clips?: TestimonialClipId[];
+  /** phones: shrink the heading so it never wraps (Kenya's longer heading) */
+  oneLineOnPhones?: boolean;
 }) {
   return (
     /* dark band so it reads as its own moment */
@@ -57,7 +60,7 @@ export default function InTheirWords({
           {eyebrow && (
             <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "#C5AA9B", textAlign: "center", marginBottom: 18 }}>{eyebrow}</p>
           )}
-          <h2 style={{ fontFamily: "var(--font-heading)", fontSize: compact ? "clamp(30px,3.2vw,38px)" : "clamp(30px,4.5vw,48px)", color: "#F1F0E5", textAlign: "center", fontWeight: 700, marginBottom: 40 }}>
+          <h2 className={oneLineOnPhones ? "itw-heading itw-one-line" : "itw-heading"} style={{ fontFamily: "var(--font-heading)", fontSize: compact ? "clamp(30px,3.2vw,38px)" : "clamp(30px,4.5vw,48px)", color: "#F1F0E5", textAlign: "center", fontWeight: 700, marginBottom: 40 }}>
             {heading}
           </h2>
         </FadeIn>
@@ -77,6 +80,14 @@ export default function InTheirWords({
         </FadeIn>
         {clips && clips.length > 0 && <TestimonialClips ids={clips} tone="dark" style={{ marginTop: 72 }} />}
       </div>
+      <style>{`
+        @media (max-width: 640px) {
+          /* phones: less air between the heading and the quote */
+          .itw-heading { margin-bottom: 20px !important; }
+          /* sized to the space between the section's 32px side paddings */
+          .itw-one-line { white-space: nowrap; font-size: min(30px, calc((100vw - 64px) / 15.4)) !important; }
+        }
+      `}</style>
     </section>
   );
 }
