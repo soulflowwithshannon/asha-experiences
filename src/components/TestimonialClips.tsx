@@ -3,7 +3,7 @@
 // One-woman testimonial clips: a row of vertical videos, each a still frame
 // until tapped. Tapping plays it with sound and pauses whichever was playing.
 // Home shows all three under the mashup (via InTheirWords); Kenya and Spain
-// show two, just before their rooms/booking sections.
+// show all three too (rebecca, kimberley, christina), before their rooms.
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";

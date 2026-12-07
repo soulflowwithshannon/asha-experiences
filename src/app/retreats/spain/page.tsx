@@ -588,9 +588,9 @@ function ProofSection() {
         )}
       </div>
 
-      {/* one woman at a time: two past guests, just before the rooms */}
+      {/* one woman at a time: three past guests, just before the rooms */}
       <div style={{ padding: "0 32px" }}>
-        <TestimonialClips ids={["rebecca", "christina"]} tone="light" nameColor={AMOR.pink} style={{ marginTop: 56 }} />
+        <TestimonialClips ids={["rebecca", "kimberley", "christina"]} tone="light" nameColor={AMOR.pink} style={{ marginTop: 56 }} />
       </div>
     </section>
   );
