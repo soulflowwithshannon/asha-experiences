@@ -213,7 +213,7 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
 
 function DayTimeline() {
   return (
-    <section style={{ position: "relative", padding: "72px 24px 52px", background: `linear-gradient(to bottom, ${AMOR.mintSoft} 0%, #FFF8F2 20%, ${AMOR.pinkSoft} 42%, #F39BC9 58%, #7A3468 76%, ${AMOR.night} 92%)` }}>
+    <section id="day" style={{ position: "relative", padding: "72px 24px 52px", background: `linear-gradient(to bottom, ${AMOR.mintSoft} 0%, #FFF8F2 20%, ${AMOR.pinkSoft} 42%, #F39BC9 58%, #7A3468 76%, ${AMOR.night} 92%)` }}>
       <div style={{ maxWidth: 1000, margin: "0 auto", position: "relative" }}>
         <FadeIn>
           <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,60px)", color: AMOR.pink, textAlign: "center", lineHeight: 1, marginBottom: 4 }}>a day (or five)</p>
@@ -270,7 +270,7 @@ function DayTimeline() {
         {/* sisterhood close, on the night sky */}
         <FadeIn delay={0.1}>
           <div style={{ marginTop: 72, textAlign: "center" }}>
-            <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(44px,7vw,72px)", color: "#FFF4FA", lineHeight: 1.1, textShadow: neonGlow, marginBottom: 20 }}>and through it all, sisterhood</p>
+            <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(44px,7vw,72px)", color: "#FFF4FA", lineHeight: 1.1, textShadow: neonGlow, marginBottom: 32 }}>and through it all, sisterhood</p>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 auto", display: "inline-block", textAlign: "left", fontFamily: "var(--font-dm-sans)", fontSize: "clamp(14.5px,1.6vw,16px)", color: "#F6DDEA", lineHeight: 1.3 }}>
               {([["👯‍♀️", "women beside you."], ["🕯️", "truth in the room."], ["😂", "laughter that opens the body."], ["🫶", "the relief of not having to explain yourself."], ["💗", "the relief of being met."]] as const).map(([e, t], i) => (
                 <li key={t} style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: i ? 8 : 0 }}>
@@ -478,10 +478,8 @@ function AmorStillDeciding() {
     <FadeIn>
       <div style={{ maxWidth: 520, margin: "64px auto 0", textAlign: "center", background: "#fff", borderRadius: 24, padding: "32px 28px 20px", boxShadow: `0 0 0 1.5px ${AMOR.pinkSoft}, 0 14px 34px rgba(255,79,174,0.12)` }}>
         <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(38px,5vw,50px)", color: AMOR.pink, lineHeight: 1, marginBottom: 8 }}>still deciding?</p>
-        <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 21, color: "var(--color-text-headline)", marginBottom: 18 }}>that&apos;s fair, it&apos;s a big yes.</p>
-        <p style={row}><strong>look back</strong> through <em>a day (or five)</em> and what the women said</p>
-        <p style={row}><strong>hear it from someone who&apos;s been</strong><br /><Link href="/contact?about=past-guest&retreat=Casa%20Amor#send" style={link}>talk to a past guest →</Link></p>
-        <p style={row}><strong>one thing we haven&apos;t answered?</strong><br /><Link href="/contact?retreat=Casa%20Amor#send" style={link}>ask us here →</Link> <em>we write back within a day</em></p>
+        <p style={{ ...row, marginTop: 10 }}><strong>look back</strong> through <a href="#day" style={link}>a day (or five)</a> and <a href="#their-words" style={link}>what the women said</a></p>
+        <p style={row}><strong>book a call, ask us anything, or hear it from someone who&apos;s been</strong><br /><a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" style={link}>book a call →</a> <span aria-hidden="true">·</span> <Link href="/contact?retreat=Casa%20Amor#send" style={link}>email us →</Link></p>
       </div>
     </FadeIn>
   );
@@ -549,7 +547,7 @@ function QuoteText({ text, emphasis }: { text: string; emphasis?: string }) {
 function ProofSection() {
   const [playing, setPlaying] = useState(false);
   return (
-    <section style={{ background: "var(--color-bg-page)", padding: "64px 0 56px" }}>
+    <section id="their-words" style={{ background: "var(--color-bg-page)", padding: "64px 0 56px" }}>
       <FadeIn>
         <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,58px)", color: AMOR.pink, textAlign: "center", lineHeight: 1, marginBottom: 4 }}>in their words</p>
         <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", marginBottom: 40, padding: "0 24px" }}>
