@@ -356,52 +356,56 @@ function TwoOfUs() {
   );
 }
 
+// photos match the cards on /retreats
+const nextUp = [
+  { href: "/retreats/spain", label: "Spain, June 2027", title: "Casa Amor", cta: "see the retreat", img: "/images/Vejer de la Frontera.jpeg", alt: "the white town of Vejer de la Frontera", position: "center 60%" },
+  { href: "/retreats/kenya", label: "Kenya, November 2027", title: "Into the Wild", cta: "see the retreat", img: "/images/Into the Wild Hero.jpg", alt: "the savannah at Ol Pejeta, Kenya" },
+  { href: "/retreats/custom", title: "your own retreat", line: "for your friends, your team or your community.", cta: "design yours", img: "/images/Mexican jungle.jpeg", alt: "sunlight through tall palms on a jungle path" },
+];
+
 function WhatsNext() {
   const card: React.CSSProperties = {
-    display: "block",
+    display: "flex",
+    alignItems: "center",
+    gap: 18,
     height: "100%",
     boxSizing: "border-box",
-    padding: "24px 26px",
+    padding: 14,
     border: "0.5px solid var(--color-bg-card)",
     borderRadius: 4,
     background: "var(--color-bg-page)",
     textDecoration: "none",
   };
-  const label: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 8 };
-  const title: React.CSSProperties = { fontFamily: "var(--font-heading)", fontSize: 22, color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 8 };
-  const line: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.6, color: "var(--color-text-body)", marginBottom: 14 };
+  const thumb: React.CSSProperties = { position: "relative", width: 92, height: 92, flexShrink: 0, borderRadius: 4, overflow: "hidden", background: "var(--color-bg-card)" };
+  const label: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 6 };
+  const title: React.CSSProperties = { fontFamily: "var(--font-heading)", fontSize: 22, color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 6, lineHeight: 1.15 };
+  const line: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 13.5, lineHeight: 1.5, color: "var(--color-text-body)", marginBottom: 8 };
   const cta: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 13, fontWeight: 600, color: "var(--color-accent)" };
   return (
     <section style={{ background: "var(--color-bg-surface)", padding: "56px 24px 64px" }}>
-      <div style={{ maxWidth: 980, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1040, margin: "0 auto" }}>
         <FadeIn>
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--color-text-body)", textAlign: "center", marginBottom: 24 }}>what&apos;s next</p>
         </FadeIn>
         <div className="next-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
-          <FadeIn>
-            <Link href="/retreats/spain" style={card}>
-              <p style={label}>Spain, June 2027</p>
-              <p style={title}>Casa Amor</p>
-              <span style={cta}>see the retreat →</span>
-            </Link>
-          </FadeIn>
-          <FadeIn delay={0.08}>
-            <Link href="/retreats/kenya" style={card}>
-              <p style={label}>Kenya, November 2027</p>
-              <p style={title}>Into the Wild</p>
-              <span style={cta}>see the retreat →</span>
-            </Link>
-          </FadeIn>
-          <FadeIn delay={0.16}>
-            <Link href="/retreats/custom" style={card}>
-              <p style={title}>your own retreat</p>
-              <p style={line}>for your friends, your team or your community.</p>
-              <span style={cta}>design yours →</span>
-            </Link>
-          </FadeIn>
+          {nextUp.map((r, i) => (
+            <FadeIn key={r.href} delay={i * 0.08}>
+              <Link href={r.href} style={card} className="next-card">
+                <span style={thumb}>
+                  <Image src={r.img} alt={r.alt} fill sizes="92px" style={{ objectFit: "cover", objectPosition: r.position ?? "center" }} />
+                </span>
+                <span style={{ display: "block", minWidth: 0 }}>
+                  {r.label && <p style={label}>{r.label}</p>}
+                  <p style={title}>{r.title}</p>
+                  {r.line && <p style={line}>{r.line}</p>}
+                  <span style={cta}>{r.cta} →</span>
+                </span>
+              </Link>
+            </FadeIn>
+          ))}
         </div>
       </div>
-      <style>{`@media(max-width:760px){.next-grid{grid-template-columns:1fr!important}}`}</style>
+      <style>{`.next-card{transition:border-color .3s ease}.next-card:hover{border-color:var(--color-accent)!important}@media(max-width:760px){.next-grid{grid-template-columns:1fr!important;max-width:460px;margin:0 auto}}`}</style>
     </section>
   );
 }
