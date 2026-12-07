@@ -302,7 +302,7 @@ const hosts = [
 
 function TwoOfUs() {
   return (
-    <section style={{ background: "var(--color-bg-page)", padding: "24px 32px 56px" }}>
+    <section style={{ background: "var(--color-bg-page)", borderTop: "0.5px solid var(--color-border)", padding: "44px 32px 56px" }}>
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
         <FadeIn>
           <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 48 }}>
