@@ -142,7 +142,7 @@ export default function RetreatsPage() {
           take the two-minute quiz to see what you need right now or talk it through with us.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <Link href="/find-your-retreat" className="rc-btn rc-btn-fill">what do you need right now?</Link>
+          <Link href="/find-your-retreat" className="rc-btn rc-btn-fill">take the quiz →</Link>
           <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="rc-btn rc-btn-line">book a call with us</a>
         </div>
       </section>
