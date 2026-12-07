@@ -138,8 +138,8 @@ export default function RetreatsPage() {
         <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(24px,3vw,32px)", color: "var(--color-text-headline)", marginBottom: 10 }}>
           not sure which one is calling you?
         </p>
-        <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", maxWidth: 460, margin: "0 auto 28px", lineHeight: 1.45 }}>
-          take the two-minute check-in to see what you need right now, or talk it through with us. no pressure, just an honest conversation.
+        <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", maxWidth: 460, margin: "0 auto 28px", lineHeight: 1.45, textWrap: "balance" }}>
+          take the two-minute quiz to see what you need right now or talk it through with us.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <Link href="/find-your-retreat" className="rc-btn rc-btn-fill">what do you need right now?</Link>
