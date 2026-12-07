@@ -10,6 +10,7 @@ import FadeIn from "@/components/FadeIn";
 import TravelDays from "@/components/TravelDays";
 import { retreatQuotes } from "@/components/Testimonials";
 import { ClipPlayer } from "@/components/VideoPair";
+import TestimonialClips from "@/components/TestimonialClips";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import Link from "next/link";
 import { CALENDAR_URL } from "@/components/MeetUs";
@@ -585,6 +586,11 @@ function ProofSection() {
             </span>
           </button>
         )}
+      </div>
+
+      {/* one woman at a time: two past guests, just before the rooms */}
+      <div style={{ padding: "0 32px" }}>
+        <TestimonialClips ids={["rebecca", "christina"]} tone="light" nameColor={AMOR.pink} style={{ marginTop: 56 }} />
       </div>
     </section>
   );

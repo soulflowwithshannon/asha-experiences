@@ -432,7 +432,7 @@ export default function HomePage() {
         {/* 3 — Kenya */}
         <KenyaCard />
         {/* 4 — in their words (same band as /retreats/kenya) */}
-        <InTheirWords heading="in their words" eyebrow="" compact />
+        <InTheirWords heading="in their words" eyebrow="" compact clips={["rebecca", "christina", "kimberley"]} />
         {/* from our retreats: both clips + four photos in one section */}
         <RetreatMoments />
         {/* 5 — what every retreat holds */}

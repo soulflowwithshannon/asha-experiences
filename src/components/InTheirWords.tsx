@@ -5,6 +5,7 @@
 import { ReactNode, useState } from "react";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
+import TestimonialClips, { TestimonialClipId } from "@/components/TestimonialClips";
 
 const TESTIMONIAL_VIDEO = "https://pub-2741403aca194491b445876d4a738ef8.r2.dev/videos/Testimonials.mp4";
 
@@ -34,6 +35,7 @@ export default function InTheirWords({
   eyebrow = "in their words",
   compact = false,
   id,
+  clips,
 }: {
   heading: ReactNode;
   /** small caps line above the heading; pass "" to hide it */
@@ -42,6 +44,8 @@ export default function InTheirWords({
   compact?: boolean;
   /** anchor so other sections can link here */
   id?: string;
+  /** one-woman clips under the mashup (TestimonialClips); omit for none */
+  clips?: TestimonialClipId[];
 }) {
   return (
     /* dark band so it reads as its own moment */
@@ -71,6 +75,7 @@ export default function InTheirWords({
         <FadeIn delay={0.1}>
           <TestimonialVideo />
         </FadeIn>
+        {clips && clips.length > 0 && <TestimonialClips ids={clips} tone="dark" style={{ marginTop: 72 }} />}
       </div>
     </section>
   );
