@@ -154,12 +154,12 @@ export default function RetreatsPage() {
         .rc:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
         .rc-img { position: absolute; inset: 0; transition: transform 0.9s ease; }
         .rc:hover .rc-img { transform: scale(1.06); }
-        .rc-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(45,37,33,0.05) 35%, rgba(45,37,33,0.82) 100%); }
+        .rc-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(45,37,33,0.05) 30%, rgba(45,37,33,0.9) 100%); }
         .rc-status { position: absolute; top: 14px; left: 14px; font-family: var(--font-dm-sans); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #2D2521; background: rgba(255,252,245,0.92); padding: 6px 12px; border-radius: 999px; }
         .rc-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; color: #F1F0E5; }
-        .rc-place { font-family: var(--font-dm-sans); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #E8D5BC; margin-bottom: 6px; }
+        .rc-place { font-family: var(--font-dm-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #FFFCF5; text-shadow: 0 1px 6px rgba(0,0,0,0.45); margin-bottom: 6px; }
         .rc-name { font-family: var(--font-heading); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.05; color: #F1F0E5; margin-bottom: 6px; }
-        .rc-dates { font-family: var(--font-cormorant); font-style: italic; font-size: 18px; color: #E8D5BC; margin-bottom: 10px; }
+        .rc-dates { font-family: var(--font-dm-sans); font-size: 14px; font-weight: 500; color: #FFFCF5; text-shadow: 0 1px 6px rgba(0,0,0,0.45); margin-bottom: 12px; }
         .rc-line { font-family: var(--font-dm-sans); font-size: 13px; line-height: 1.55; color: #EFE6D3; margin-bottom: 16px; }
         .rc-cta { display: inline-block; font-family: var(--font-dm-sans); font-size: 12px; letter-spacing: 0.04em; color: #2D2521; background: #C39E88; padding: 9px 16px; transition: background 0.3s ease; }
         .rc:hover .rc-cta { background: #E8D5BC; }
