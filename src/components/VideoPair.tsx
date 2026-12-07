@@ -26,7 +26,7 @@ const labelTones = {
   brown: { color: "var(--color-logo-brown)", fontSize: 14 },
 } as const;
 
-function ClipPlayer({
+export function ClipPlayer({
   clip,
   isVertical,
   labelTone,

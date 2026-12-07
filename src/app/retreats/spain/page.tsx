@@ -9,7 +9,7 @@ import { useEffect, useState, ReactNode } from "react";
 import FadeIn from "@/components/FadeIn";
 import TravelDays from "@/components/TravelDays";
 import { retreatQuotes } from "@/components/Testimonials";
-import VideoPair from "@/components/VideoPair";
+import { ClipPlayer } from "@/components/VideoPair";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import Link from "next/link";
 import { CALENDAR_URL } from "@/components/MeetUs";
@@ -420,7 +420,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
       <div>
         <ul style={faqList}>
           <li><strong>fly into:</strong> Málaga airport (AGP), and plan to land <strong>by 3pm on Tuesday, June 15</strong></li>
-          <li><strong>Tuesday, June 15:</strong> we pick everyone up at Málaga airport and drive to Casa Amor together</li>
+          <li><strong>Tuesday, June 15:</strong>{" "}we pick everyone up at Málaga airport and drive to Casa Amor together</li>
           <li><strong>Sunday, June 20:</strong> group transfer back to Málaga airport (AGP)</li>
         </ul>
         <p style={faqPara}><strong>group transfers run on June 15 and June 20.</strong> coming early or staying on? those days are your own adventure, and we&apos;re happy to help you plan them.</p>
@@ -612,8 +612,8 @@ function BookingSteps() {
 }
 
 const guides = [
-  { name: "Ashley", photo: "/images/Ashley (new).JPG", role: "sound healer, reiki practitioner & dj", line: "she helps your body do what it's been holding off on: exhale." },
-  { name: "Shannon", photo: "/images/Shannon (new).JPG", role: "somatic guide & circle facilitator", line: "she holds space for women to come back to themselves, with softness, strength and soul." },
+  { name: "Ashley", photo: "/images/Ashley (new).JPG", role: "sound healer, reiki practitioner & dj", line: "she helps your body do what it's been holding off on: exhale.", clip: "Ashley women on the fence.MOV" },
+  { name: "Shannon", photo: "/images/Shannon (new).JPG", role: "somatic guide & circle facilitator", line: "she holds space for women to come back to themselves, with softness, strength and soul.", clip: "Shannon to the women.MOV" },
 ];
 
 function MeetSection() {
@@ -622,49 +622,33 @@ function MeetSection() {
       <div style={{ maxWidth: 900, margin: "0 auto", textAlign: "center" }}>
         <FadeIn>
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: AMOR.mintDeep, marginBottom: 10 }}>who&apos;s holding the space</p>
-          <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,58px)", color: AMOR.pink, lineHeight: 1, marginBottom: 4 }}>hi, it&apos;s us</p>
-          <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", marginBottom: 40 }}>
+          <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,58px)", color: AMOR.pink, lineHeight: 1, marginBottom: 0 }}>hi, it&apos;s us</p>
+          <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", lineHeight: 1.1, marginTop: -4, marginBottom: 40 }}>
             meet Shannon &amp; Ashley
           </h2>
         </FadeIn>
 
         <div className="amor-guides" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, marginBottom: 44 }}>
-          {guides.map((g) => (
-            <FadeIn key={g.name}>
-              <div style={{ display: "flex", alignItems: "center", gap: 18, textAlign: "left" }}>
-                <div style={{ position: "relative", width: 96, height: 96, flexShrink: 0, borderRadius: "50%", overflow: "hidden", boxShadow: `0 0 0 4px #fff, 0 0 0 6px ${AMOR.pink}` }}>
-                  <Image src={g.photo} alt={g.name} fill sizes="96px" style={{ objectFit: "cover", objectPosition: "center 25%" }} />
+          {guides.map((g, i) => (
+            <FadeIn key={g.name} delay={i * 0.1}>
+              <div style={{ display: "flex", alignItems: "center", gap: 22, textAlign: "left" }}>
+                <div className="amor-guide-video" style={{ width: 190, flexShrink: 0, borderRadius: 14, boxShadow: `0 0 0 4px #fff, 0 0 0 6px ${AMOR.pink}` }}>
+                  <ClipPlayer clip={{ file: g.clip }} isVertical labelTone="dark" />
                 </div>
                 <div>
-                  <p style={{ fontFamily: "var(--font-heading)", fontSize: 22, color: "var(--color-text-headline)" }}>{g.name}</p>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: AMOR.mintDeep, fontWeight: 700, marginBottom: 6 }}>{g.role}</p>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.6, color: "var(--color-text-body)" }}>{g.line}</p>
+                  <p style={{ fontFamily: "var(--font-heading)", fontSize: 24, color: "var(--color-text-headline)" }}>{g.name}</p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: AMOR.mintDeep, fontWeight: 700, marginBottom: 8, lineHeight: 1.5 }}>{g.role}</p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.6, color: "var(--color-text-body)", marginBottom: 14 }}>{g.line}</p>
+                  <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: 18, lineHeight: 1.3, color: AMOR.pink }}>press play: her note to the woman on the fence</p>
                 </div>
               </div>
             </FadeIn>
           ))}
         </div>
-
-        <FadeIn>
-          <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(22px,3vw,28px)", color: "var(--color-text-headline)", marginBottom: 24 }}>
-            to the woman on the fence
-          </p>
-        </FadeIn>
       </div>
 
-      <VideoPair
-        orientation="vertical"
-        labelTone="dark"
-        background="transparent"
-        padding="0"
-        clips={[
-          { file: "Ashley women on the fence.MOV", label: "ashley" },
-          { file: "Shannon to the women.MOV", label: "shannon" },
-        ]}
-      />
-
       <AmorStillDeciding />
-      <style>{`@media (max-width: 700px) { .amor-guides { grid-template-columns: 1fr !important; gap: 24px !important; max-width: 420px; margin-left: auto; margin-right: auto; } }`}</style>
+      <style>{`@media (max-width: 860px) { .amor-guides { grid-template-columns: 1fr !important; gap: 36px !important; max-width: 480px; margin-left: auto; margin-right: auto; } } @media (max-width: 420px) { .amor-guide-video { width: 140px !important; } }`}</style>
     </section>
   );
 }
@@ -757,7 +741,6 @@ const roomHolds: { name: string; price: string; tagline: string; occupancy: stri
       <><strong>your room:</strong> our wooden cabin, <em>with its own little terrace</em></>,
       <><strong>your roommates:</strong> it sleeps up to three, but it&apos;s not always full</>,
       <><strong>your bathroom:</strong> the cabin has its own, <em>shared only with whoever&apos;s in the cabin</em></>,
-      <><strong>for you if:</strong> you want the most budget-friendly way in, and easily the most fun room on the property</>,
       <><em>late-night talks and borrowed clothes included. same week as everyone else.</em></>,
     ],
     payInFullUrl: "https://buy.stripe.com/fZudRa17q6FD3uO3iS0sU0n", depositUrl: DEPOSIT_URL,
@@ -896,8 +879,8 @@ export default function SpainPage() {
             as="h2"
             style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 14 }}
           />
-          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7, textAlign: "center", maxWidth: 560, margin: "0 auto 40px" }}>
-            this is an <strong>all-inclusive</strong> week. once we pick you up at Málaga airport on June 15, there&apos;s nothing to book, pay for or plan.
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7, textAlign: "center", maxWidth: 900, margin: "0 auto 40px", textWrap: "balance" }}>
+            this is an <strong>all-inclusive</strong>{" "}week. once we pick you up at Málaga airport on June 15, there&apos;s nothing to book, pay for or plan.
           </p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 18 }}>
             {([
@@ -913,7 +896,7 @@ export default function SpainPage() {
               <>a <strong>welcome bag</strong> <em>and a few surprises along the way</em></>,
               <>a house full of women who&apos;ll feel like <em>old friends by day two</em></>,
             ] as ReactNode[]).map((item, i) => (
-              <li key={i} className="amor-card" style={{ background: i % 3 === 1 ? AMOR.pinkSoft : "#FFFFFF", borderRadius: 18, padding: "22px 22px 20px", transform: `rotate(${[-1.5, 1, -0.5, 1.5, -1][i % 5]}deg)`, boxShadow: "0 4px 14px rgba(36,23,42,0.06)", fontFamily: "var(--font-dm-sans)", fontSize: 14.5, color: "var(--color-text-body)", lineHeight: 1.65 }}>
+              <li key={i} className="amor-card" style={{ background: i % 3 === 1 ? AMOR.pinkSoft : "#FFFFFF", borderRadius: 18, padding: "22px 22px 20px", transform: `rotate(${[-1.5, 1, -0.5, 1.5, -1][i % 5]}deg)`, boxShadow: "0 4px 14px rgba(36,23,42,0.06)", fontFamily: "var(--font-dm-sans)", fontSize: 14.5, color: "var(--color-text-body)", lineHeight: 1.45 }}>
                 <span style={{ display: "block", color: AMOR.pink, fontSize: 18, marginBottom: 8 }}>♥</span>
                 {item}
               </li>
@@ -986,7 +969,7 @@ export default function SpainPage() {
                       <BookButton href={room.depositUrl} kind="outline">reserve with a {DEPOSIT} deposit</BookButton>
                     </div>
                     <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "var(--color-text-body)", textAlign: "center", marginTop: 10, lineHeight: 1.6, textWrap: "balance" }}>
-                      with the deposit, the balance is due 30 days before the retreat
+                      deposit now, balance due 30 days before the retreat
                     </p>
                     <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, color: "var(--color-text-body)", textAlign: "center", marginTop: 14, marginBottom: 0, fontStyle: "italic" }}>all payments, including deposits, are non-refundable</p>
                   </div>

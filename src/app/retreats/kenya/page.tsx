@@ -725,7 +725,7 @@ export default function KenyaPage() {
             style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 16 }}
           />
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7, textAlign: "center", maxWidth: 560, margin: "0 auto 56px" }}>
-            this is an <strong>all-inclusive</strong> week. once we leave Nairobi together on Nov 28, there&apos;s nothing to book, pay for or plan.
+            this is an <strong>all-inclusive</strong>{" "}week. once we leave Nairobi together on Nov 28, there&apos;s nothing to book, pay for or plan.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64 }} className="included-grid">
             <FadeIn>
