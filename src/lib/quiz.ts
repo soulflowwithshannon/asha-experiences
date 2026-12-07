@@ -86,7 +86,8 @@ export type Thing = { kind: string; text: string; href?: string };
 
 export type Result = Retreat & {
   title: string;
-  body: string;
+  /** two short paragraphs, shown with space between them */
+  body: [string, string];
   /** why this retreat holds this need; shown on the retreat card */
   why: string;
   things: [Thing, Thing, Thing];
@@ -96,7 +97,7 @@ export const RESULTS: Record<Need, Result> = {
   rest: {
     ...SPAIN,
     title: "you need rest.",
-    body: "not a nap. real rest, the kind where nobody needs anything from you. you've been holding it together for a long time, and your body has been keeping count.",
+    body: ["not a nap. real rest, the kind where nobody needs anything from you.", "you've been holding it together for a long time, and your body has been keeping count."],
     why: "slow summer-house mornings, a saltwater pool, and a week where every meal and plan is already taken care of.",
     things: [
       { kind: "a small practice", text: "keep your phone in another room for the first 20 minutes tomorrow. coffee, a window, nothing else." },
@@ -107,7 +108,7 @@ export const RESULTS: Record<Need, Result> = {
   alive: {
     ...KENYA,
     title: "you need to come alive.",
-    body: "you're not broken, you're under-stimulated. you've been managing everything so well that you forgot what it feels like to be fully in your body.",
+    body: ["you're not broken, you're under-stimulated.", "you've been managing everything so well that you forgot what it feels like to be fully in your body."],
     why: "sunrise game drives, the open savannah, and a week big enough to remind you how alive you can feel.",
     things: [
       { kind: "a small practice", text: "do one thing this week you've never done before, however small. a new route, a new class, a new table." },
@@ -118,7 +119,7 @@ export const RESULTS: Record<Need, Result> = {
   release: {
     ...KENYA,
     title: "you need to let something go.",
-    body: "a chapter has closed, and part of you is still standing in the doorway. you don't need to rush it. you need a place to put it down.",
+    body: ["a chapter has closed, and part of you is still standing in the doorway.", "you don't need to rush it. you just need a place to put it down."],
     why: "seven days far enough from your routine that the old story can't follow you, with circles and ceremony to help you close it.",
     things: [
       { kind: "a small practice", text: "write a letter to what ended. you don't have to send it. read it once out loud, then fold it away." },
@@ -129,7 +130,7 @@ export const RESULTS: Record<Need, Result> = {
   people: {
     ...SPAIN,
     title: "you need your people.",
-    body: "you've been the one everyone leans on. what you're missing is a circle that holds you back: women who get where you are without you having to explain it.",
+    body: ["you've been the one everyone leans on.", "what you're missing is a circle that holds you, too. women who understand where you are without you having to explain it."],
     why: "ten women, one summer house and long dinners in the garden. most women come solo and leave with a group chat for life.",
     things: [
       { kind: "a small practice", text: "text one woman you miss and ask her a real question, not “how are you?”" },
@@ -150,3 +151,8 @@ export function resultFor(answers: Need[]): Need {
 
 /** the old quiz's result names, so a page loaded before the switch still emails something sensible */
 export const LEGACY: Record<string, Need> = { releaser: "release", wild: "alive", dusk: "rest" };
+
+/** splits text so anything in “curly quotes” can be set in italics */
+export function quoteParts(text: string): { text: string; quoted: boolean }[] {
+  return text.split(/(“[^”]*”)/).filter(Boolean).map((t) => ({ text: t, quoted: t.startsWith("“") }));
+}

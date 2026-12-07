@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { QUESTIONS, RESULTS, resultFor, type Need } from "@/lib/quiz";
+import { QUESTIONS, RESULTS, resultFor, quoteParts, type Need } from "@/lib/quiz";
 
 // "what do you need right now?" Questions, results and the retreat each
 // need points to live in src/lib/quiz.ts (shared with the result email).
@@ -203,12 +203,14 @@ export default function QuizWidget() {
               }}>
                 {r.title}
               </h2>
-              <p style={{
-                fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(19px,2.6vw,22px)", lineHeight: 1.2,
-                color: "var(--color-text-headline)", maxWidth: 520, margin: "0 auto", textWrap: "balance",
-              }}>
-                {r.body}
-              </p>
+              {r.body.map((para, i) => (
+                <p key={i} style={{
+                  fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(19px,2.6vw,22px)", lineHeight: 1.2,
+                  color: "var(--color-text-headline)", maxWidth: 520, margin: i === 0 ? "0 auto 14px" : "0 auto", textWrap: "balance",
+                }}>
+                  {para}
+                </p>
+              ))}
             </div>
 
             {/* three things for this week */}
@@ -221,7 +223,7 @@ export default function QuizWidget() {
                   </span>
                   <div style={{ minWidth: 0 }}>
                     <p style={{ ...eyebrow, color: "var(--color-text-body)", marginBottom: 4 }}>{t.kind}</p>
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.5, color: "var(--color-text-headline)" }}>{t.text}</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.5, color: "var(--color-text-headline)" }}>{quoteParts(t.text).map((part, j) => part.quoted ? <em key={j} style={{ fontFamily: "var(--font-cormorant)", fontSize: 17, whiteSpace: "nowrap" }}>{part.text}</em> : <span key={j}>{part.text}</span>)}</p>
                     {t.href && (
                       <Link href={t.href} style={{ display: "inline-block", marginTop: 6, fontFamily: "var(--font-dm-sans)", fontSize: 13, fontWeight: 600, color: "var(--color-accent)", textDecoration: "none" }}>
                         read on the journal →

@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
     const thingsHtml = r.things.map((t, i) => `
             <tr><td style="padding: 0 0 18px; vertical-align: top; width: 34px; font-family: Georgia, serif; font-size: 18px; color: #A67C52;">${i + 1}</td>
             <td style="padding: 0 0 18px;"><div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8C6440; margin-bottom: 2px;">${t.kind}</div>
-            <div style="color: #4A3F35;">${esc(t.text)}</div>${t.href ? `<a href="${SITE}${t.href}" style="color: #8C6440; font-size: 13px;">read on the journal</a>` : ""}</td></tr>`).join("");
+            <div style="color: #4A3F35;">${esc(t.text).replace(/(“[^”]*”)/g, "<em>$1</em>")}</div>${t.href ? `<a href="${SITE}${t.href}" style="color: #8C6440; font-size: 13px;">read on the journal</a>` : ""}</td></tr>`).join("");
 
     const { error: resultError } = await resend.emails.send({
       from: "ASHA Experiences <connect@ashaexperiences.com>",
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
       text: `${name ? name + "," : "hi,"}
 
 ${r.title}
-${r.body}
+${r.body.join("\n\n")}
 
 three things for this week:
 
@@ -102,7 +102,7 @@ if you have questions, just reply to this email. it comes straight to us, Ashley
         <div style="font-family: -apple-system, Helvetica, sans-serif; max-width: 520px; margin: 0 auto; color: #5C4D3F; line-height: 1.7;">
           <p style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #A67C52; margin-bottom: 18px;">${firstName ? firstName + ", right now" : "right now"}</p>
           <h1 style="font-family: Georgia, serif; font-size: 30px; color: #4A3F35; margin: 0 0 10px; font-weight: normal;">${r.title}</h1>
-          <p style="margin: 0 0 28px; font-family: Georgia, serif; font-style: italic; font-size: 17px; color: #4A3F35;">${esc(r.body)}</p>
+          <p style="margin: 0 0 28px; font-family: Georgia, serif; font-style: italic; font-size: 17px; color: #4A3F35;">${r.body.map(esc).join("<br><br>")}</p>
           <p style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #A67C52; margin: 0 0 14px;">three things for this week</p>
           <table role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; margin-bottom: 18px;">${thingsHtml}
           </table>
