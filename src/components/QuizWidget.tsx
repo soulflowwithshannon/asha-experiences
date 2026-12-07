@@ -191,7 +191,7 @@ export default function QuizWidget() {
                 {r.title}
               </h2>
               <p style={{
-                fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(19px,2.6vw,22px)", lineHeight: 1.38,
+                fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(19px,2.6vw,22px)", lineHeight: 1.2,
                 color: "var(--color-text-headline)", maxWidth: 520, margin: "0 auto", textWrap: "balance",
               }}>
                 {r.body}
