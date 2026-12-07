@@ -161,15 +161,23 @@ function Hero() {
 }
 
 function ProofStrip() {
-  const items = ["ten women, no more", "both of us on the ground all week", "all-inclusive, minus your flight", "most women come solo"];
+  const items = [
+    { emoji: "👭", text: "ten women, no more" },
+    { emoji: "🫶", text: "both of us on the ground all week" },
+    { emoji: "✈️", text: "all-inclusive, minus your flight" },
+    { emoji: "🧳", text: "most women come solo" },
+  ];
   return (
     <section style={{ background: "var(--color-bg-page)", borderBottom: "0.5px solid var(--color-border)", padding: "18px 24px" }}>
       <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: "0.04em", color: "var(--color-text-body)", textAlign: "center", lineHeight: 1.8, maxWidth: 900, margin: "0 auto" }}>
         {/* real spaces around each dot, so a phone can wrap between items */}
         {items.map((item, i) => (
-          <span key={item}>
+          <span key={item.text}>
             {i > 0 && <>{" "}<span aria-hidden="true" className="proof-dot" style={{ color: "var(--color-accent)", margin: "0 6px" }}>·</span>{" "}</>}
-            <span className="proof-item" style={{ whiteSpace: "nowrap" }}>{item}</span>
+            <span className="proof-item" style={{ whiteSpace: "nowrap" }}>
+              <span aria-hidden="true" style={{ marginRight: 6 }}>{item.emoji}</span>
+              {item.text}
+            </span>
           </span>
         ))}
       </p>
