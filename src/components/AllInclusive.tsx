@@ -23,7 +23,7 @@ export default function AllInclusive({
   background?: string;
 }) {
   return (
-    <section style={{ background, borderTop: "0.5px solid var(--color-border)", padding: "80px 32px" }}>
+    <section style={{ background, borderTop: "0.5px solid var(--color-border)", padding: "80px 32px 32px" }}>
       <div style={{ maxWidth: 960, margin: "0 auto", textAlign: "center" }}>
         <FadeIn>
           <p className="eyebrow-accent" style={{ marginBottom: 16 }}>all-inclusive</p>
@@ -47,10 +47,10 @@ export default function AllInclusive({
             style={{
               fontFamily: "var(--font-dm-sans)",
               fontSize: 16,
-              lineHeight: 1.8,
+              lineHeight: 1.55,
               color: "var(--color-text-body)",
               maxWidth: 640,
-              margin: "0 auto 48px",
+              margin: "0 auto 28px",
             }}
           >
             from the moment we meet you at the airport to the last goodbye, it&apos;s already taken care of:
