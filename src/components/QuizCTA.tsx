@@ -7,7 +7,7 @@ import Link from "next/link";
 export default function QuizCTA({
   variant = "end",
   heading = "not sure where you’re at?",
-  body = "five questions and we’ll help you find what you need right now based on your archetype",
+  body = "six honest questions. you’ll get what you need right now, three small things to try this week, and the retreat that holds it.",
 }: {
   variant?: "band" | "inline" | "end";
   heading?: string;
@@ -35,7 +35,7 @@ export default function QuizCTA({
           marginBottom: 14,
         }}
       >
-        the quiz
+        the check-in
       </p>
       <p
         style={{
@@ -77,7 +77,7 @@ export default function QuizCTA({
           textDecoration: "none",
         }}
       >
-        find your archetype →
+        what do you need right now? →
       </Link>
     </div>
   );

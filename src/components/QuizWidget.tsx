@@ -4,112 +4,28 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { QUESTIONS, RESULTS, resultFor, type Need } from "@/lib/quiz";
 
-type Archetype = "releaser" | "wild" | "dusk";
-
-const QUESTIONS: { q: string; options: { label: string; type: Archetype }[] }[] = [
-  {
-    q: "what's pulling at you right now?",
-    options: [
-      { label: "something in my life just ended, and I don't fully know who I am without it yet.", type: "releaser" },
-      { label: "I want to feel my own aliveness again — not managed, not scheduled, just alive.", type: "wild" },
-      { label: "I just need everything to go quiet. all of it.", type: "dusk" },
-    ],
-  },
-  {
-    q: "what does your nervous system need most?",
-    options: [
-      { label: "release", type: "releaser" },
-      { label: "aliveness", type: "wild" },
-      { label: "stillness", type: "dusk" },
-    ],
-  },
-  {
-    q: "pick the moment that sounds like relief.",
-    options: [
-      { label: "burning something that no longer fits, and not looking back.", type: "releaser" },
-      { label: "standing somewhere so wild it makes your problems feel small.", type: "wild" },
-      { label: "sitting in silence long enough to hear your own voice again.", type: "dusk" },
-    ],
-  },
-  {
-    q: "what's been the loudest thing in your head lately?",
-    options: [
-      { label: "the version of me that existed before all this changed.", type: "releaser" },
-      { label: "how long it's been since I felt anything at all.", type: "wild" },
-      { label: "everyone else's needs, on a loop, with no off switch.", type: "dusk" },
-    ],
-  },
-  {
-    q: "if you could only bring one feeling home, what would it be?",
-    options: [
-      { label: "closure.", type: "releaser" },
-      { label: "freedom.", type: "wild" },
-      { label: "clarity.", type: "dusk" },
-    ],
-  },
-];
-
-/* Evergreen: archetypes never change. Only the retreat/dates/status fields
-   below need updating as inventory changes. */
-const RESULTS: Record<
-  Archetype,
-  { title: string; body: string; retreat: string; place: string; status: string; href: string; image: string }
-> = {
-  releaser: {
-    title: "you are the releaser.",
-    body: "something in your life already ended, or is ending — and you're standing in the space it left behind. this one is a ceremony for whoever you're turning into next, in a place quiet enough to hear it happen.",
-    retreat: "Sacred Sands",
-    place: "Agadir, Morocco · Nov 29 – Dec 5, 2026",
-    status: "spots available",
-    href: "/retreats/morocco",
-    image: "/images/morocco-hero-v2.png",
-  },
-  wild: {
-    title: "you are the wild one.",
-    body: "you've been managing everything for so long, you forgot what your own aliveness feels like. you don't need rest. you need something big enough to remind your nervous system what it's like to feel small in the best way.",
-    retreat: "Into the Wild",
-    place: "Ol Pejeta Conservancy, Kenya · Nov 28 – Dec 4, 2027",
-    status: "capped at 10 women",
-    href: "/retreats/kenya",
-    image: "/images/Into the Wild Hero.jpg",
-  },
-  dusk: {
-    title: "you are the reconnector.",
-    body: "the noise got too loud, and somewhere in all of it, you got quiet too. you don't need more input. you need enough silence to hear your own voice again.",
-    retreat: "Sacred Sands",
-    place: "Agadir, Morocco · Nov 29 – Dec 5, 2026",
-    status: "spots available",
-    href: "/retreats/morocco",
-    image: "/images/morocco-hero-v2.png",
-  },
-};
+// "what do you need right now?" Questions, results and the retreat each
+// need points to live in src/lib/quiz.ts (shared with the result email).
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function QuizWidget() {
   const [phase, setPhase] = useState<"intro" | "quiz" | "result">("intro");
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Archetype[]>([]);
+  const [answers, setAnswers] = useState<Need[]>([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [sendState, setSendState] = useState<"idle" | "sending" | "sent">("idle");
   const [err, setErr] = useState("");
 
-  const result: Archetype = (() => {
-    const tally: Record<string, number> = {};
-    answers.forEach((a) => (tally[a] = (tally[a] || 0) + 1));
-    // ties resolve to the earliest-chosen archetype, so her first answer carries weight
-    return (Object.keys(tally).sort(
-      (a, b) => tally[b] - tally[a] || answers.indexOf(a as Archetype) - answers.indexOf(b as Archetype)
-    )[0] as Archetype) || "dusk";
-  })();
-
+  const result = resultFor(answers);
   const r = RESULTS[result];
 
   /* No gate: she sees her result first. Name + email are optional and asked
-     for on the result screen, to send the result so she can keep it. The
-     "result" stage adds her to the audience and emails her and us. */
+     for on the result screen, to send her three things so she can keep them.
+     The "result" stage adds her to the audience and emails her and us. */
   async function sendResult(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim()) { setErr("please add your first name"); return; }
@@ -123,24 +39,25 @@ export default function QuizWidget() {
       });
       if (!res.ok) {
         const d = await res.json().catch(() => ({}));
-        setErr(d.error || "something went wrong — please try again");
+        setErr(d.error || "something went wrong, please try again");
         setSendState("idle");
         return;
       }
       setSendState("sent");
     } catch {
-      setErr("something went wrong — try again, or email us at connect@ashaexperiences.com");
+      setErr("something went wrong. try again, or email us at connect@ashaexperiences.com");
       setSendState("idle");
     }
   }
 
-  function choose(type: Archetype) {
-    const next = [...answers.slice(0, step), type];
+  function choose(need: Need) {
+    const next = [...answers.slice(0, step), need];
     setAnswers(next);
     if (next.length === QUESTIONS.length) {
       setPhase("result");
       setSendState("idle");
       setErr("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       setStep(step + 1);
     }
@@ -174,6 +91,11 @@ export default function QuizWidget() {
     color: "var(--color-text-body)", outline: "none", boxSizing: "border-box",
   };
 
+  const eyebrow: React.CSSProperties = {
+    fontFamily: "var(--font-dm-sans)", fontSize: 10, letterSpacing: ".16em",
+    textTransform: "uppercase", color: "var(--color-accent)",
+  };
+
   return (
     <div style={{ maxWidth: 620, margin: "0 auto", width: "100%" }}>
       {phase === "quiz" && (
@@ -187,9 +109,7 @@ export default function QuizWidget() {
               }} />
             ))}
           </div>
-          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 10, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--color-accent)" }}>
-            question {step + 1} of {QUESTIONS.length}
-          </p>
+          <p style={eyebrow}>question {step + 1} of {QUESTIONS.length}</p>
         </div>
       )}
 
@@ -199,17 +119,10 @@ export default function QuizWidget() {
             <div style={{
               background: "var(--color-bg-surface)",
               border: "0.5px solid var(--color-bg-card)",
-              borderRadius: 6, padding: "28px 26px",
+              borderRadius: 6, padding: "28px 26px", textAlign: "center",
             }}>
-              <h2 style={{
-                fontFamily: "var(--font-heading)", fontWeight: 700,
-                fontSize: "clamp(21px,3.6vw,25px)", lineHeight: 1.3,
-                color: "var(--color-text-headline)", marginBottom: 18,
-              }}>
-                five questions.
-              </h2>
-              <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.7, color: "var(--color-text-body)", marginBottom: 22 }}>
-                don&apos;t overthink this. just choose whichever response pulls at you most, even if you relate to more than one.
+              <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.6, color: "var(--color-text-body)", maxWidth: 500, margin: "0 auto 22px", textWrap: "balance" }}>
+                six honest questions. at the end you&apos;ll get what you need, three small things to try this week, and the retreat that holds it when you&apos;re ready.
               </p>
               <button type="button" onClick={() => setPhase("quiz")} style={{
                 width: "100%", padding: "14px 28px", background: "var(--color-accent)",
@@ -217,7 +130,7 @@ export default function QuizWidget() {
                 fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: ".04em",
                 cursor: "pointer", borderRadius: 0,
               }}>
-                begin →
+                start the check-in →
               </button>
             </div>
           </motion.div>
@@ -234,7 +147,7 @@ export default function QuizWidget() {
             {QUESTIONS[step].options.map((o, i) => (
               <button
                 key={o.label}
-                onClick={() => choose(o.type)}
+                onClick={() => choose(o.need)}
                 style={btn}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = "var(--color-accent)";
@@ -251,7 +164,7 @@ export default function QuizWidget() {
                   if (k) { k.style.background = "var(--color-bg-card)"; k.style.color = "var(--color-text-headline)"; }
                 }}
               >
-                <span style={key} aria-hidden="true">{["A", "B", "C"][i]}</span>
+                <span style={key} aria-hidden="true">{["A", "B", "C", "D"][i]}</span>
                 {o.label}
               </button>
             ))}
@@ -259,7 +172,7 @@ export default function QuizWidget() {
             {step > 0 && (
               <button onClick={() => setStep(step - 1)} style={{
                 marginTop: 12, background: "none", border: "none", cursor: "pointer",
-                fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "var(--color-accent)", padding: 0,
+                fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "var(--color-accent)", padding: "8px 0",
               }}>
                 ← back
               </button>
@@ -267,59 +180,59 @@ export default function QuizWidget() {
           </motion.div>
         ) : (
           <motion.div key="result" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-            <p className="eyebrow-accent" style={{ marginBottom: 14 }}>
-              your result
-            </p>
-            <h2 style={{
-              fontFamily: "var(--font-heading)", fontWeight: 700,
-              fontSize: "clamp(30px,6vw,44px)", color: "var(--color-text-headline)",
-              marginBottom: 10, lineHeight: 1.1,
-            }}>
-              {r.title}
-            </h2>
-            <p style={{
-              fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.75,
-              color: "var(--color-text-body)", marginBottom: 36,
-            }}>
-              {r.body}
-            </p>
-
-            <Link href={r.href} style={{ textDecoration: "none", display: "block" }}>
-              <div style={{
-                border: "0.5px solid var(--color-border)", borderRadius: 6,
-                overflow: "hidden", marginBottom: 28, background: "var(--color-bg-surface)",
+            {/* what she needs */}
+            <div style={{ textAlign: "center", marginBottom: 40 }}>
+              <p className="eyebrow-accent" style={{ marginBottom: 14 }}>right now</p>
+              <h2 style={{
+                fontFamily: "var(--font-heading)", fontWeight: 700,
+                fontSize: "clamp(30px,6vw,44px)", color: "var(--color-text-headline)",
+                marginBottom: 14, lineHeight: 1.1, textWrap: "balance",
               }}>
-                <div style={{ position: "relative", width: "100%", aspectRatio: "16/9" }}>
-                  <Image src={r.image} alt={r.retreat} fill style={{ objectFit: "cover" }} sizes="(max-width:768px) 100vw, 620px" />
-                </div>
-                <div style={{ padding: "22px 24px" }}>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 10, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 8 }}>
-                    your retreat · {r.status}
-                  </p>
-                  <p style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 22, color: "var(--color-text-headline)", marginBottom: 6 }}>
-                    {r.retreat}
-                  </p>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginBottom: 16 }}>{r.place}</p>
-                  <span style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: ".04em", color: "var(--color-accent)" }}>
-                    see the full retreat →
-                  </span>
-                </div>
-              </div>
-            </Link>
+                {r.title}
+              </h2>
+              <p style={{
+                fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(19px,2.6vw,22px)", lineHeight: 1.38,
+                color: "var(--color-text-headline)", maxWidth: 520, margin: "0 auto", textWrap: "balance",
+              }}>
+                {r.body}
+              </p>
+            </div>
 
-            <div style={{ borderTop: "0.5px solid var(--color-border)", paddingTop: 24 }}>
+            {/* three things for this week */}
+            <p style={{ ...eyebrow, textAlign: "center", marginBottom: 14 }}>three things for this week</p>
+            <ol style={{ listStyle: "none", padding: 0, margin: "0 0 36px", display: "flex", flexDirection: "column", gap: 10 }}>
+              {r.things.map((t, i) => (
+                <li key={t.kind} style={{ display: "flex", gap: 16, alignItems: "flex-start", background: "var(--color-bg-surface)", border: "0.5px solid var(--color-bg-card)", borderRadius: 6, padding: "18px 20px" }}>
+                  <span aria-hidden="true" style={{ flex: "none", width: 30, height: 30, borderRadius: "50%", border: "1px solid var(--color-accent)", color: "var(--color-accent)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-cormorant)", fontSize: 17 }}>
+                    {i + 1}
+                  </span>
+                  <div style={{ minWidth: 0 }}>
+                    <p style={{ ...eyebrow, color: "var(--color-text-body)", marginBottom: 4 }}>{t.kind}</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.5, color: "var(--color-text-headline)" }}>{t.text}</p>
+                    {t.href && (
+                      <Link href={t.href} style={{ display: "inline-block", marginTop: 6, fontFamily: "var(--font-dm-sans)", fontSize: 13, fontWeight: 600, color: "var(--color-accent)", textDecoration: "none" }}>
+                        read on the journal →
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            {/* keep them: email */}
+            <div style={{ border: "0.5px solid var(--color-bg-card)", borderRadius: 6, padding: "22px 22px 18px", marginBottom: 40 }}>
               {sendState === "sent" ? (
-                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.7, color: "var(--color-text-body)" }}>
-                  we&apos;ve sent this to <strong style={{ color: "var(--color-text-headline)", fontWeight: 500 }}>{email}</strong> — along with a little more about what the week actually looks like.
+                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.7, color: "var(--color-text-body)", textAlign: "center" }}>
+                  sent to <strong style={{ color: "var(--color-text-headline)", fontWeight: 500 }}>{email}</strong>. your three things are on their way.
                 </p>
               ) : (
                 <form onSubmit={sendResult}>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.7, color: "var(--color-text-body)", marginBottom: 14 }}>
-                    we&apos;ll send your result so you can keep it.
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.7, color: "var(--color-text-body)", marginBottom: 14, textAlign: "center" }}>
+                    want these in your inbox so you can keep them?
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                    <input style={input} type="text" required placeholder="first name" value={name} onChange={(e) => setName(e.target.value)} aria-label="first name" />
-                    <input style={input} type="email" required placeholder="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="email" />
+                    <input style={input} type="text" required placeholder="first name" value={name} onChange={(e) => setName(e.target.value)} aria-label="first name" autoComplete="given-name" />
+                    <input style={input} type="email" required placeholder="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="email" autoComplete="email" />
                     {err && <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-accent)" }}>{err}</p>}
                     <button type="submit" disabled={sendState === "sending"} style={{
                       padding: "14px 28px", background: "var(--color-accent)",
@@ -328,7 +241,7 @@ export default function QuizWidget() {
                       cursor: sendState === "sending" ? "not-allowed" : "pointer",
                       opacity: sendState === "sending" ? 0.6 : 1, borderRadius: 0,
                     }}>
-                      {sendState === "sending" ? "one moment..." : "send my result →"}
+                      {sendState === "sending" ? "one moment..." : "send me my three things →"}
                     </button>
                     <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, color: "var(--color-text-body)", textAlign: "center" }}>
                       no spam. leave any time.
@@ -338,15 +251,43 @@ export default function QuizWidget() {
               )}
             </div>
 
-            <button
-              onClick={() => { setAnswers([]); setStep(0); setSendState("idle"); setErr(""); setPhase("quiz"); }}
-              style={{
-                marginTop: 24, background: "none", border: "none", cursor: "pointer",
-                fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "var(--color-text-body)", padding: 0,
-              }}
-            >
-              ← take it again
-            </button>
+            {/* the retreat that holds it */}
+            <p style={{ ...eyebrow, textAlign: "center", marginBottom: 14 }}>when you&apos;re ready · the retreat that holds this</p>
+            <Link href={r.href} style={{ textDecoration: "none", display: "block" }}>
+              <div style={{ borderRadius: 6, overflow: "hidden", background: "#2D2521" }}>
+                <div style={{ position: "relative", width: "100%", aspectRatio: "16/9" }}>
+                  <Image src={r.image} alt={r.imageAlt} fill style={{ objectFit: "cover" }} sizes="(max-width:768px) 100vw, 620px" />
+                </div>
+                <div style={{ padding: "22px 24px 24px" }}>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 10, letterSpacing: ".16em", textTransform: "uppercase", color: "#C5AA9B", marginBottom: 8 }}>
+                    {r.place}
+                  </p>
+                  <p style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 26, lineHeight: 1.1, color: "#F1F0E5", marginBottom: 8 }}>
+                    {r.retreat}
+                  </p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.55, color: "#E8D5BC", marginBottom: 14 }}>{r.why}</p>
+                  <span style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, fontWeight: 600, letterSpacing: ".02em", color: "#F1F0E5" }}>
+                    see the retreat →
+                  </span>
+                </div>
+              </div>
+            </Link>
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", textAlign: "center", marginTop: 16 }}>
+              not ready to book?{" "}
+              <Link href="/contact" style={{ color: "var(--color-accent)", fontWeight: 600, textDecoration: "none" }}>ask us anything first</Link>
+            </p>
+
+            <div style={{ textAlign: "center" }}>
+              <button
+                onClick={() => { setAnswers([]); setStep(0); setSendState("idle"); setErr(""); setPhase("quiz"); }}
+                style={{
+                  marginTop: 28, background: "none", border: "none", cursor: "pointer",
+                  fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "var(--color-text-body)", padding: "8px 0",
+                }}
+              >
+                ← take it again
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

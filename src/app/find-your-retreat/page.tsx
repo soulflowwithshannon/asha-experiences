@@ -11,18 +11,20 @@ export default function FindYourRetreatPage() {
       <section style={{ padding: "64px 24px 40px" }}>
         <div style={{ maxWidth: 620, margin: "0 auto", textAlign: "center" }}>
           <FadeIn delay={0.05}>
+            <p className="eyebrow-accent" style={{ marginBottom: 16 }}>a two-minute check-in</p>
             <h1
               style={{
                 fontFamily: "var(--font-heading)",
                 fontWeight: 700,
-                fontSize: "clamp(30px,6.5vw,52px)",
+                /* one line at every width: sized to the 24px side paddings */
+                fontSize: "min(44px, calc((100vw - 48px) / 13.9))",
+                whiteSpace: "nowrap",
                 lineHeight: 1.05,
                 color: "var(--color-text-headline)",
                 marginBottom: 0,
-                textWrap: "balance",
               }}
             >
-              find your ASHA experience archetype
+              what do you need right now?
             </h1>
           </FadeIn>
 
@@ -31,7 +33,7 @@ export default function FindYourRetreatPage() {
               {[
                 { src: "/images/group arm raise.jpg", alt: "Women with hands raised on retreat", pos: "center 36%" },
                 { src: "/images/kenya-yoga-zebras.JPG", alt: "Yoga on the plains in Kenya", pos: "center" },
-                { src: "/images/Morocco lounge.jpeg", alt: "A rooftop at dusk in Morocco", pos: "center" },
+                { src: "/images/Vejer de la Frontera.jpeg", alt: "The white town of Vejer de la Frontera in Spain", pos: "center" },
               ].map((shot) => (
                 <div key={shot.src} style={{ position: "relative", aspectRatio: "1/1", borderRadius: 2, overflow: "hidden", background: "var(--color-bg-card)" }}>
                   <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 640px) 33vw, 200px" style={{ objectFit: "cover", objectPosition: shot.pos }} />

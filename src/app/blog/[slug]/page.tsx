@@ -218,7 +218,7 @@ export default async function BlogPost({
               key={i}
               variant="inline"
               heading="or let us just tell you"
-              body="five questions about how you're actually feeling — and we'll match you to one of the three."
+              body="six honest questions about how you're actually feeling, and we'll tell you what you need right now."
             />
           );
         }
