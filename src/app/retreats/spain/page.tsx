@@ -194,9 +194,9 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "the long table",
     body: <>dinner by candlelight in the garden, with women who already feel like old friends.</>,
     why: "you're met, without having to explain yourself.",
-    photo: "a long garden table at dusk, set with plates and glowing candles",
-    img: "/images/spain garden table clear.jpg",
-    imgPos: "center 78%",
+    photo: "a candlelit dinner table with pink flowers, bread, fruit and glasses of bubbly",
+    img: "/images/spain garden table.jpeg",
+    imgPos: "center 45%",
     light: true,
   },
   {
