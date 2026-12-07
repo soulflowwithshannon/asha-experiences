@@ -11,7 +11,7 @@ export default function FindYourRetreatPage() {
       <section style={{ padding: "64px 24px 40px" }}>
         <div style={{ maxWidth: 620, margin: "0 auto", textAlign: "center" }}>
           <FadeIn delay={0.05}>
-            <p className="eyebrow-accent" style={{ marginBottom: 16 }}>a two-minute check-in</p>
+            <p className="eyebrow-accent" style={{ marginBottom: 16, fontSize: 14, fontWeight: 600 }}>a two-minute check-in</p>
             <h1
               style={{
                 fontFamily: "var(--font-heading)",

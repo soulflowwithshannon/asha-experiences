@@ -123,18 +123,18 @@ export default function RetreatsPage() {
         <h1 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(38px,6vw,64px)", color: "var(--color-text-headline)", fontWeight: 700, lineHeight: 1.05, marginBottom: 18 }}>
           choose your journey
         </h1>
-        <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(20px,2.6vw,26px)", color: "var(--color-text-body)", maxWidth: 720, margin: "0 auto", textWrap: "balance" }}>
+        <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(20px,2.6vw,26px)", color: "var(--color-text-body)", maxWidth: 720, margin: "0 auto", lineHeight: 1.15, textWrap: "balance" }}>
           small groups, faraway places, and the version of you you&apos;ve been missing.
         </p>
       </section>
 
-      <section style={{ padding: "0 24px 80px" }}>
+      <section style={{ padding: "0 24px 48px" }}>
         <div className="rc-grid">
           {retreats.map((r, i) => <Card key={r.name} r={r} i={i} />)}
         </div>
       </section>
 
-      <section style={{ background: "var(--color-bg-surface)", padding: "72px 24px 88px", textAlign: "center" }}>
+      <section style={{ background: "var(--color-bg-surface)", padding: "56px 24px", textAlign: "center" }}>
         <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(24px,3vw,32px)", color: "var(--color-text-headline)", marginBottom: 10 }}>
           not sure which one is calling you?
         </p>
