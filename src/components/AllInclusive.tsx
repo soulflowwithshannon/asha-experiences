@@ -47,7 +47,7 @@ export default function AllInclusive({
             style={{
               fontFamily: "var(--font-dm-sans)",
               fontSize: 16,
-              lineHeight: 1.55,
+              lineHeight: 1.4,
               color: "var(--color-text-body)",
               maxWidth: 640,
               margin: "0 auto 28px",

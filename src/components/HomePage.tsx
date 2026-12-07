@@ -310,8 +310,14 @@ const hosts = [
 
 function TwoOfUs() {
   return (
-    <section style={{ background: "var(--color-bg-page)", borderTop: "0.5px solid var(--color-border)", padding: "44px 32px 56px" }}>
+    <section style={{ background: "var(--color-bg-page)", padding: "32px 32px 56px" }}>
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+        {/* divider from the all-inclusive band: the same ✦ ornament as the Kenya page */}
+        <div aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: 14, maxWidth: 360, margin: "0 auto 36px" }}>
+          <div style={{ flex: 1, height: "0.5px", background: "var(--color-accent)", opacity: 0.45 }} />
+          <span style={{ color: "var(--color-accent)", fontSize: 14, lineHeight: 1 }}>✦</span>
+          <div style={{ flex: 1, height: "0.5px", background: "var(--color-accent)", opacity: 0.45 }} />
+        </div>
         <FadeIn>
           <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 48 }}>
             the two of us
