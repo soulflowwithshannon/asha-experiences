@@ -121,9 +121,22 @@ export default function QuizWidget() {
               border: "0.5px solid var(--color-bg-card)",
               borderRadius: 6, padding: "28px 26px", textAlign: "center",
             }}>
-              <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.6, color: "var(--color-text-body)", maxWidth: 500, margin: "0 auto 22px", textWrap: "balance" }}>
-                six honest questions. at the end you&apos;ll get what you need, three small things to try this week, and the retreat that holds it when you&apos;re ready.
+              {/* a lead-in and three emoji rows; "when you're ready" never splits */}
+              <p style={{ fontFamily: "var(--font-heading)", fontSize: 20, lineHeight: 1.2, color: "var(--color-text-headline)", marginBottom: 16 }}>
+                at the end, you&apos;ll get:
               </p>
+              <ul style={{ listStyle: "none", padding: 0, margin: "0 auto 24px", display: "inline-flex", flexDirection: "column", gap: 10, textAlign: "left", fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.3, color: "var(--color-text-headline)" }}>
+                {[
+                  { emoji: "🌿", lead: "what you need", rest: <> right now</> },
+                  { emoji: "✍️", lead: "three small things", rest: <> to try this week</> },
+                  { emoji: "🌍", lead: "the retreat that holds it", rest: <>, <em style={{ fontFamily: "var(--font-cormorant)", fontSize: 17, whiteSpace: "nowrap" }}>when you&apos;re ready</em></> },
+                ].map((row) => (
+                  <li key={row.lead} style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
+                    <span aria-hidden="true" style={{ fontSize: 15, flexShrink: 0 }}>{row.emoji}</span>
+                    <span><strong style={{ fontWeight: 600 }}>{row.lead}</strong>{row.rest}</span>
+                  </li>
+                ))}
+              </ul>
               <button type="button" onClick={() => setPhase("quiz")} style={{
                 width: "100%", padding: "14px 28px", background: "var(--color-accent)",
                 border: "1px solid var(--color-accent)", color: "#FFFCF5",
