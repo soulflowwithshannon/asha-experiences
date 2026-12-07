@@ -213,7 +213,7 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
 
 function DayTimeline() {
   return (
-    <section style={{ position: "relative", padding: "72px 24px 88px", background: `linear-gradient(to bottom, ${AMOR.mintSoft} 0%, #FFF8F2 20%, ${AMOR.pinkSoft} 42%, #F39BC9 58%, #7A3468 76%, ${AMOR.night} 92%)` }}>
+    <section style={{ position: "relative", padding: "72px 24px 52px", background: `linear-gradient(to bottom, ${AMOR.mintSoft} 0%, #FFF8F2 20%, ${AMOR.pinkSoft} 42%, #F39BC9 58%, #7A3468 76%, ${AMOR.night} 92%)` }}>
       <div style={{ maxWidth: 1000, margin: "0 auto", position: "relative" }}>
         <FadeIn>
           <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,60px)", color: AMOR.pink, textAlign: "center", lineHeight: 1, marginBottom: 4 }}>a day (or five)</p>
@@ -245,8 +245,8 @@ function DayTimeline() {
                     <div>
                       <p style={{ fontFamily: "var(--font-script)", fontSize: 34, color: s.light ? AMOR.mint : AMOR.pink, lineHeight: 1, marginBottom: 6, textShadow: s.light ? `0 0 12px ${AMOR.mint}` : "none" }}>{s.when}</p>
                       <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(24px,3vw,32px)", color: textMain, marginBottom: 12 }}>{s.title}</h3>
-                      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: textBody, lineHeight: 1.75, marginBottom: 12 }}>{s.body}</p>
-                      <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: 19, color: s.light ? "#FFD6EC" : AMOR.mintDeep, lineHeight: 1.4 }}>{s.why}</p>
+                      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: textBody, lineHeight: 1.55, marginBottom: 12, textWrap: "balance" }}>{s.body}</p>
+                      <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: 19, color: s.light ? "#FFD6EC" : AMOR.mintDeep, lineHeight: 1.4, textWrap: "balance" }}>{s.why}</p>
                     </div>
                   </FadeIn>
 
@@ -271,11 +271,14 @@ function DayTimeline() {
         <FadeIn delay={0.1}>
           <div style={{ marginTop: 72, textAlign: "center" }}>
             <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(44px,7vw,72px)", color: "#FFF4FA", lineHeight: 1.1, textShadow: neonGlow, marginBottom: 20 }}>and through it all, sisterhood</p>
-            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: "clamp(14.5px,1.6vw,16px)", color: "#F6DDEA", lineHeight: 1.4 }}>
-              {["women beside you.", "truth in the room.", "laughter that opens the body.", "the relief of not having to explain yourself.", "the relief of being met."].map((t, i) => (
-                <span key={t} style={{ display: "block", marginTop: i ? 10 : 0, textWrap: "balance" }}>{t}</span>
+            <ul style={{ listStyle: "none", padding: 0, margin: "0 auto", display: "inline-block", textAlign: "left", fontFamily: "var(--font-dm-sans)", fontSize: "clamp(14.5px,1.6vw,16px)", color: "#F6DDEA", lineHeight: 1.3 }}>
+              {([["👯‍♀️", "women beside you."], ["🕯️", "truth in the room."], ["😂", "laughter that opens the body."], ["🫶", "the relief of not having to explain yourself."], ["💗", "the relief of being met."]] as const).map(([e, t], i) => (
+                <li key={t} style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: i ? 8 : 0 }}>
+                  <span aria-hidden="true" style={{ width: 22, flexShrink: 0, textAlign: "center" }}>{e}</span>
+                  <span>{t}</span>
+                </li>
               ))}
-            </p>
+            </ul>
           </div>
         </FadeIn>
       </div>
@@ -795,9 +798,11 @@ export default function SpainPage() {
             </StaggerChild>
             <StaggerChild>
               <p style={{ marginBottom: 10 }}>a little hot girl summer. a little healed girl summer.</p>
-              <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, lineHeight: 1.5, color: "var(--color-text-headline)" }}>and the plot twist? the greatest love story of the summer might be the one with yourself.</p>
+              <p className="amor-plot" style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, lineHeight: 1.5, color: "var(--color-text-headline)" }}>and the plot twist? the greatest love story of the summer might be the one with yourself.</p>
             </StaggerChild>
           </StaggerBlock>
+          {/* desktop: the plot twist runs a little wider than the column so it stays on one line */}
+          <style>{`@media (min-width: 820px) { .amor-plot { white-space: nowrap; margin-left: -60px; margin-right: -60px; } }`}</style>
         </div>
       </section>
 
