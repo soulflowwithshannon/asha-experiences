@@ -436,7 +436,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
         <p style={faqLead}><strong>two ways to pay:</strong></p>
         <ul style={faqList}>
           <li>pay in full, or</li>
-          <li>hold your spot with a <strong>$1,000 deposit</strong>, then pay the rest by the balance date</li>
+          <li>hold your spot with a <strong>$500 deposit</strong>, then pay the rest by the balance date</li>
         </ul>
         <p style={faqPara}>the balance is due <strong>30 days before the retreat (May 16, 2027)</strong>. rooms are <strong>$3,200</strong> for the main character suite, <strong>$2,700</strong> for the bestie suite and <strong>$2,000</strong> for the hideaway, per person.</p>
         <p style={faqPara}><strong>all payments are non-refundable</strong>, including the deposit.</p>
@@ -590,7 +590,7 @@ function ProofSection() {
 }
 
 const steps = [
-  { title: "reserve your spot", body: "pick your room, then pay in full or hold your spot with a $1,000 deposit." },
+  { title: "reserve your spot", body: "pick your room, then pay in full or hold your spot with a $500 deposit." },
   { title: "you hear from us", body: "Ashley and Shannon reach out personally, ask about dietary needs and send your pre-travel guide." },
   { title: "we meet you there", body: "we pick you up at Málaga airport (AGP) on June 15 and take you back on June 20. everything in between is included, and we're with you all week." },
 ];
@@ -710,9 +710,9 @@ function StickyBookBar() {
 
 // Two ways to book each room. Paste the Stripe checkout links in when they
 // exist; until then the buttons render as dashed "link TBD" placeholders.
-const DEPOSIT = "$1,000";
+const DEPOSIT = "$500";
 // one deposit checkout covers every room
-const DEPOSIT_URL = "https://buy.stripe.com/eVq00k5nG4xve9sdXw0sU0k";
+const DEPOSIT_URL = "https://buy.stripe.com/eVqaEY4jC7JH6H0cTs0sU0o";
 // Room facts from the venue's own site (Nov 2026): private doubles have a
 // queen or king bed; twins have two singles; both share a bathroom. The cabin
 // has bunk beds, its own shared bathroom and a terrace.
@@ -956,7 +956,7 @@ export default function SpainPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, alignItems: "stretch" }} className="rooms-grid">
             {roomHolds.map((room, i) => (
               <FadeIn key={room.name} delay={i * 0.15}>
-                <div className="amor-card" style={{ background: "#fff", borderRadius: 22, padding: 28, display: "flex", flexDirection: "column", height: "100%", boxShadow: "0 6px 24px rgba(36,23,42,0.08)" }}>
+                <div className="amor-card" style={{ background: "#fff", borderRadius: 22, padding: "28px 28px 18px", display: "flex", flexDirection: "column", height: "100%", boxShadow: "0 6px 24px rgba(36,23,42,0.08)" }}>
                   {room.img ? (
                     <div style={{ position: "relative", aspectRatio: "4/3", marginBottom: 24, borderRadius: 14, overflow: "hidden" }}>
                       <Image src={room.img} alt={room.imgAlt ?? room.name} fill sizes="(max-width: 960px) 480px, 360px" style={{ objectFit: "cover" }} />
@@ -985,10 +985,10 @@ export default function SpainPage() {
                       <BookButton href={room.payInFullUrl} kind="pink">pay in full</BookButton>
                       <BookButton href={room.depositUrl} kind="outline">reserve with a {DEPOSIT} deposit</BookButton>
                     </div>
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "var(--color-text-body)", textAlign: "center", marginTop: 10, lineHeight: 1.6 }}>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "var(--color-text-body)", textAlign: "center", marginTop: 10, lineHeight: 1.6, textWrap: "balance" }}>
                       with the deposit, the balance is due 30 days before the retreat
                     </p>
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, color: "var(--color-text-body)", textAlign: "center", marginTop: 6, fontStyle: "italic" }}>all payments, including deposits, are non-refundable</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, color: "var(--color-text-body)", textAlign: "center", marginTop: 14, marginBottom: 0, fontStyle: "italic" }}>all payments, including deposits, are non-refundable</p>
                   </div>
                 </div>
               </FadeIn>
