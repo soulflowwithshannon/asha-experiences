@@ -170,8 +170,8 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "nowhere to be",
     body: <>a long breakfast in the garden, a swim, a nap if you want one. nobody needs you for anything.</>,
     why: "rest stops being something you earn.",
-    photo: "pink heart-shaped floats drifting in a turquoise pool",
-    img: "/images/casa amor pool.jpg",
+    photo: "a group of women splashing and laughing in a turquoise pool under pink bougainvillea",
+    img: "/images/spain pool party.jpeg",
   },
   {
     when: "afternoon",
