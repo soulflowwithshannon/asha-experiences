@@ -333,7 +333,7 @@ function TwoOfUs() {
                 <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(32px,4vw,44px)", lineHeight: 1, color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 16 }}>
                   {h.name}
                 </h3>
-                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.8, color: "var(--color-text-body)", maxWidth: 460 }}>
+                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.5, color: "var(--color-text-body)", maxWidth: 460 }}>
                   {h.bio}
                 </p>
               </div>
@@ -343,7 +343,7 @@ function TwoOfUs() {
         <FadeIn>
           <div style={{ textAlign: "center", marginTop: 56 }}>
             <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(20px,2.6vw,26px)", color: "var(--color-text-headline)", lineHeight: 1.35, maxWidth: 620, margin: "0 auto 20px", textWrap: "balance" }}>
-              there&apos;s no team. we answer the emails, plan the week, and we&apos;re with you on the ground the whole time.
+              two friends, two hard chapters, and the retreat we wish we&apos;d found back then.
             </p>
             <Link href="/about" style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 600, color: "var(--color-accent)", textDecoration: "none" }}>
               read our story →
