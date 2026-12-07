@@ -9,10 +9,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, ReactNode } from "react";
 import FadeIn from "@/components/FadeIn";
 import CallHerHome from "@/components/CallHerHome";
-import VideoPair from "@/components/VideoPair";
+import { ClipPlayer } from "@/components/VideoPair";
 import { CALENDAR_URL } from "@/components/MeetUs";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import StillDeciding from "@/components/StillDeciding";
 import InTheirWords from "@/components/InTheirWords";
 import { SplitHeadline, StaggerBlock, StaggerChild } from "@/components/AnimatedText";
 
@@ -378,9 +377,24 @@ function BookingSteps() {
 }
 
 const guideIntros = [
-  { name: "Ashley", photo: "/images/Ashley (new).JPG", role: "sound healer & reiki practitioner", line: "she helps your body do what it's been holding off on: exhale." },
-  { name: "Shannon", photo: "/images/Shannon (new).JPG", role: "somatic guide & circle facilitator", line: "she holds space for women to come back to themselves, with softness, strength and soul." },
+  { name: "Ashley", photo: "/images/Ashley (new).JPG", role: "sound healer & reiki practitioner", line: "she helps your body do what it's been holding off on: exhale.", clip: "Ashley women on the fence.MOV" },
+  { name: "Shannon", photo: "/images/Shannon (new).JPG", role: "somatic guide & circle facilitator", line: "she holds space for women to come back to themselves, with softness, strength and soul.", clip: "Shannon to the women.MOV" },
 ];
+
+/* still deciding: same shape as the Casa Amor card, in Kenya's colours */
+function KenyaStillDeciding() {
+  const link: React.CSSProperties = { color: "var(--color-accent)", fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" };
+  const row: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, padding: "12px 0", borderTop: "1px dashed var(--color-border)" };
+  return (
+    <FadeIn>
+      <div style={{ maxWidth: 520, margin: "64px auto 0", textAlign: "center", background: "var(--color-bg-page)", borderRadius: 24, padding: "28px 28px 20px", boxShadow: "0 0 0 1px var(--color-border), 0 14px 34px rgba(74,63,53,0.08)" }}>
+        <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 500, fontSize: "clamp(30px,4vw,38px)", color: "var(--color-text-headline)", lineHeight: 1.1, marginBottom: 8 }}>still deciding?</p>
+        <p style={{ ...row, marginTop: 10 }}><strong>look back</strong> through <a href="#week" style={link}>the week</a> and <a href="#stories" style={link}>what the women said</a></p>
+        <p style={row}><strong>book a call, ask us anything, or hear it from someone who&apos;s been</strong><br /><a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" style={link}>book a call →</a> <span aria-hidden="true">·</span> <Link href="/contact?retreat=Kenya#send" style={link}>email us →</Link></p>
+      </div>
+    </FadeIn>
+  );
+}
 
 function MeetSection() {
   return (
@@ -392,17 +406,18 @@ function MeetSection() {
             meet Shannon &amp; Ashley
           </h2>
         </FadeIn>
-        <div className="kenya-guides" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, marginBottom: 56 }}>
-          {guideIntros.map((g) => (
-            <FadeIn key={g.name}>
-              <div style={{ display: "flex", alignItems: "center", gap: 18, textAlign: "left" }}>
-                <div style={{ position: "relative", width: 96, height: 96, flexShrink: 0, borderRadius: "50%", overflow: "hidden", border: "1px solid var(--color-accent)" }}>
-                  <Image src={g.photo} alt={g.name} fill sizes="96px" style={{ objectFit: "cover", objectPosition: "center 25%" }} />
+        <div className="kenya-guides" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
+          {guideIntros.map((g, i) => (
+            <FadeIn key={g.name} delay={i * 0.1}>
+              <div style={{ display: "flex", alignItems: "center", gap: 22, textAlign: "left" }}>
+                <div className="kenya-guide-video" style={{ width: 190, flexShrink: 0, borderRadius: 14, boxShadow: "0 0 0 4px #fff, 0 0 0 5px var(--color-accent)" }}>
+                  <ClipPlayer clip={{ file: g.clip }} isVertical labelTone="dark" />
                 </div>
                 <div>
-                  <p style={{ fontFamily: "var(--font-heading)", fontSize: 22, color: "var(--color-text-headline)", fontWeight: 700 }}>{g.name}</p>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 6 }}>{g.role}</p>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.6, color: "var(--color-text-body)" }}>{g.line}</p>
+                  <p style={{ fontFamily: "var(--font-heading)", fontSize: 24, color: "var(--color-text-headline)", fontWeight: 700 }}>{g.name}</p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 8, lineHeight: 1.5 }}>{g.role}</p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.6, color: "var(--color-text-body)", marginBottom: 14 }}>{g.line}</p>
+                  <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: 18, lineHeight: 1.3, color: "var(--color-accent)" }}>press play: her note to the woman on the fence</p>
                 </div>
               </div>
             </FadeIn>
@@ -410,19 +425,8 @@ function MeetSection() {
         </div>
       </div>
 
-      <VideoPair
-        orientation="vertical"
-        labelTone="dark"
-        background="transparent"
-        padding="0"
-        clips={[
-          { file: "Ashley women on the fence.MOV", label: "ashley" },
-          { file: "Shannon to the women.MOV", label: "shannon" },
-        ]}
-      />
-
-      <StillDeciding retreat="Kenya" weekHref="#week" storiesHref="#stories" background="transparent" padding="56px 0 0" />
-      <style>{`@media(max-width:700px){.kenya-guides{grid-template-columns:1fr!important;gap:24px!important;max-width:420px;margin-left:auto;margin-right:auto}}`}</style>
+      <KenyaStillDeciding />
+      <style>{`@media(max-width:860px){.kenya-guides{grid-template-columns:1fr!important;gap:36px!important;max-width:480px;margin-left:auto;margin-right:auto}}@media(max-width:420px){.kenya-guide-video{width:140px!important}}`}</style>
     </section>
   );
 }
