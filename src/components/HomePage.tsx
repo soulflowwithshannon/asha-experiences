@@ -224,10 +224,10 @@ function NowBooking() {
   ];
 
   return (
-    <section style={{ background: "var(--color-bg-page)", padding: "48px 32px 52px" }}>
+    <section style={{ background: "var(--color-bg-page)", padding: "32px 32px 52px" }}>
       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
         <FadeIn>
-          <p className="eyebrow-accent" style={{ marginBottom: 28, textAlign: "center" }}>NOW BOOKING — 2027</p>
+          <p className="eyebrow-accent" style={{ marginBottom: 24, textAlign: "center", fontSize: 16, letterSpacing: "0.12em", fontWeight: 600 }}>NOW BOOKING — 2027</p>
         </FadeIn>
         <div className="now-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
           {trips.map((t, i) => (
