@@ -162,9 +162,9 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "wake up slow",
     body: <>yoga and somatic work in the shala, then journaling by the saltwater pool while the house is still quiet.</>,
     why: "you come back into your body before the world asks anything of you.",
-    photo: "people resting on yoga mats in a bright room, a teacher seated by the windows",
-    img: "/images/Inner festival yoga.JPG",
-    imgPos: "center 36%",
+    photo: "a yoga mat and blocks laid out in a sunny room, incense and singing bowls on a wooden console",
+    img: "/images/spain morning yoga.jpg",
+    imgPos: "center 22%",
   },
   {
     when: "late morning",
@@ -179,16 +179,17 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "beach days",
     body: <>picnics on the sand with blankets, baskets and <em>a playlist we build together</em>.</>,
     why: "you remember what it feels like to play.",
-    photo: "turquoise water and golden sand on the Costa de la Luz near Vejer, framed by palms",
-    img: "/images/vejer de la frontera beach.webp",
+    photo: "waves rolling into a rocky cove on the Costa de la Luz near Vejer at golden hour",
+    img: "/images/spain cove beach.jpg",
   },
   {
     when: "golden hour",
     title: "feel it all",
     body: <>a sunset horseback ride along the beach. another night, a flamenco class and a live show in Vejer.</>,
     why: "joy and fire get to live in your body again.",
-    photo: "a flamenco dancer in a red ruffled dress mid-spin, a guitarist playing beside her",
-    img: "/images/spain flamenco dance.webp",
+    photo: "three riders on horseback along the beach at sunset, silhouetted against the sun",
+    img: "/images/spain horses sunset.jpg",
+    imgPos: "center 60%",
   },
   {
     when: "evening",
@@ -728,8 +729,8 @@ const roomHolds: { name: string; price: string; tagline: string; occupancy: stri
     price: "$2,700",
     tagline: "twin room · two women · your own bed",
     occupancy: "shared room",
-    img: "/images/spain share room.avif",
-    imgAlt: "a bright twin room with two single beds and rolled towels",
+    img: "/images/spain twin room.jpg",
+    imgAlt: "a bright twin room with two single beds, taupe throws and sheer curtains",
     bullets: [
       <><strong>your room:</strong> two beds, made for two</>,
       <><strong>your roommate:</strong> bring your best friend, or come solo and <em>we&apos;ll pair you with another woman coming on her own</em></>,
@@ -827,9 +828,9 @@ export default function SpainPage() {
       {/* THE LOCATION */}
       <section style={{ background: "var(--color-bg-surface)", padding: "60px 48px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center", maxWidth: 1280, margin: "0 auto" }} className="stay-grid">
-          {/* Arco de las Monjas, Vejer. Photo by David Cerini on Unsplash (Unsplash License). */}
+          {/* Vejer de la Frontera lane with bougainvillea, church tower behind. */}
           <div style={{ position: "relative", aspectRatio: "4/5", borderRadius: 18, overflow: "hidden", boxShadow: "0 12px 32px rgba(36,23,42,0.15)" }}>
-            <Image src="/images/vejer-arches.jpg" alt="sunlit stone arches over a cobbled lane in Vejer de la Frontera, opening onto the white village" fill sizes="(max-width: 768px) 100vw, 640px" style={{ objectFit: "cover", objectPosition: "center 40%" }} />
+            <Image src="/images/vejer bougainvillea lane.jpg" alt="a whitewashed lane in Vejer de la Frontera with red bougainvillea, an old street lamp and the church tower behind" fill sizes="(max-width: 768px) 100vw, 640px" style={{ objectFit: "cover", objectPosition: "center" }} />
           </div>
           <div style={{ maxWidth: 512 }}>
             <FadeIn><p className="eyebrow-accent" style={{ marginBottom: 16, fontWeight: 700 }}>your European summer is calling</p></FadeIn>
@@ -866,7 +867,7 @@ export default function SpainPage() {
               { src: "/images/spain living room.avif", alt: "the shared living room with a big grey sectional sofa and arched doorways", cap: "the living room", pos: "center 60%" },
               { src: "/images/spain lounge area 1.avif", alt: "an outdoor bar and lounge under a thatched palapa roof, string lights overhead", cap: "the pool bar", pos: "center" },
               { src: "/images/spain outdoor area.avif", alt: "a shaded stone terrace with a wooden table, cactus pots and the garden beyond", cap: "the terrace", pos: "center" },
-              { src: "/images/spain pool.avif", alt: "the saltwater pool at golden hour with sun loungers and string lights", cap: "the pool", pos: "center 70%" },
+              { src: "/images/spain pool night.jpg", alt: "the saltwater pool lit up at dusk, with the palapa bar and a fire pit glowing behind it", cap: "the pool", pos: "center 38%" },
             ].map((ph, i) => (
               <figure key={ph.src} className="amor-card" style={{ margin: 0, background: "#fff", padding: "10px 10px 12px", borderRadius: 6, boxShadow: "0 6px 20px rgba(36,23,42,0.10)", transform: `rotate(${[-1.5, 1, -1, 1.5][i]}deg)` }}>
                 <div style={{ position: "relative", aspectRatio: "1/1", overflow: "hidden", borderRadius: 2 }}>
