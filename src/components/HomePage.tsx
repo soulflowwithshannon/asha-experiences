@@ -187,62 +187,80 @@ function ProofStrip() {
   );
 }
 
-function KenyaCard() {
-  // shows until the end of Dec 31, 2026 in New York, then hides itself.
-  // The static HTML always includes it; the browser checks the real date.
+function NowBooking() {
+  // The Kenya plan reminder shows until the end of Dec 31, 2026 in New York,
+  // then hides itself. The static HTML always includes it; the browser checks the real date.
   const planOpen = useSyncExternalStore(
     () => () => {},
     () => Date.now() < PAYMENT_PLAN_CLOSES.getTime(),
     () => true,
   );
 
-  return (
-    <section style={{ background: "var(--color-bg-page)" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "60% 40%", minHeight: 600 }} className="split-grid">
-        <div style={{ position: "relative", minHeight: 500, height: "100%" }} className="kenya-card-img">
-          <Image
-            src="/images/Into the Wild Hero.jpg"
-            alt="Into the Wild — Kenya retreat"
-            fill
-            style={{ objectFit: "cover", objectPosition: "center" }}
-            sizes="(max-width: 768px) 100vw, 60vw"
-          />
-        </div>
+  const trips = [
+    {
+      href: "/retreats/spain",
+      title: "Casa Amor",
+      where: "Vejer de la Frontera, Spain",
+      dates: "June 15 – 20, 2027",
+      img: "/images/casa amor pool.jpg",
+      alt: "the saltwater pool at the Casa Amor summer house in Spain",
+      hook: "five nights in a summer house near the white town of Vejer, with candlelit garden dinners, beach picnics and flamenco.",
+      price: "from $2,000 · all-inclusive",
+      small: "a $500 deposit holds your spot",
+      cta: "see Casa Amor",
+    },
+    {
+      href: "/retreats/kenya",
+      title: "Into the Wild",
+      where: "Ol Pejeta Conservancy, Kenya",
+      dates: "Nov 28 – Dec 4, 2027",
+      img: "/images/Into the Wild Hero.jpg",
+      alt: "Into the Wild — Kenya retreat",
+      hook: "sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.",
+      price: `$6,900 · all-inclusive${SPOTS_LEFT ? ` · ${SPOTS_LEFT} of 10 spots left` : ""}`,
+      small: planOpen ? "11-month payment plan closes december 31" : "",
+      cta: "see the Kenya retreat",
+    },
+  ];
 
-        <div style={{ padding: "80px 60px", display: "flex", flexDirection: "column", justifyContent: "center" }} className="kenya-card-copy">
-          <FadeIn>
-            <p className="eyebrow-accent" style={{ marginBottom: 16 }}>NOW BOOKING — KENYA 2027</p>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 12 }}>
-              Into the Wild
-            </h2>
-            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", color: "var(--color-text-muted)", marginBottom: 24 }}>
-              Ol Pejeta Conservancy, Kenya · <span style={{ whiteSpace: "nowrap" }}>Nov 28 – Dec 4, 2027</span>
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.8, maxWidth: 380, marginBottom: 20 }}>
-              sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.
-            </p>
-            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, fontWeight: 600, color: "var(--color-text-headline)", marginBottom: 6 }}>
-              $6,900 · all-inclusive{SPOTS_LEFT ? ` · ${SPOTS_LEFT} of 10 spots left` : ""}
-            </p>
-            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", lineHeight: 1.6, maxWidth: 380, marginBottom: 6 }}>
-              your room, every meal, transport and every activity. you just book the flight.
-            </p>
-            {planOpen && (
-              <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, fontStyle: "italic", color: "var(--color-text-body)", marginBottom: 0 }}>
-                11-month payment plan closes december 31
-              </p>
-            )}
-            <div style={{ marginTop: 32 }}>
-              <Link href="/retreats/kenya" className="ghost-btn" style={{ alignSelf: "flex-start" }}>
-                see the Kenya retreat
-              </Link>
-            </div>
-          </FadeIn>
+  return (
+    <section style={{ background: "var(--color-bg-page)", padding: "88px 32px 96px" }}>
+      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+        <FadeIn>
+          <p className="eyebrow-accent" style={{ marginBottom: 40, textAlign: "center" }}>NOW BOOKING — 2027</p>
+        </FadeIn>
+        <div className="now-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
+          {trips.map((t, i) => (
+            <FadeIn key={t.href} delay={i * 0.1}>
+              <div style={{ background: "var(--color-bg-surface)", border: "0.5px solid var(--color-border)", borderRadius: 4, overflow: "hidden", height: "100%", display: "flex", flexDirection: "column" }}>
+                <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
+                  <Image src={t.img} alt={t.alt} fill style={{ objectFit: "cover", objectPosition: "center" }} sizes="(max-width: 768px) 100vw, 560px" />
+                </div>
+                <div style={{ padding: "32px 32px 36px", display: "flex", flexDirection: "column", flex: 1 }} className="now-copy">
+                  <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,3vw,34px)", color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 8 }}>{t.title}</h3>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", color: "var(--color-text-muted)", marginBottom: 18 }}>
+                    {t.where} · <span style={{ whiteSpace: "nowrap" }}>{t.dates}</span>
+                  </p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.7, marginBottom: 18 }}>{t.hook}</p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, fontWeight: 600, color: "var(--color-text-headline)", marginBottom: 6 }}>{t.price}</p>
+                  {t.small && (
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, fontStyle: "italic", color: "var(--color-text-body)", marginBottom: 0 }}>{t.small}</p>
+                  )}
+                  <div style={{ marginTop: "auto", paddingTop: 28 }}>
+                    <Link href={t.href} className="ghost-btn">{t.cta}</Link>
+                  </div>
+                </div>
+              </div>
+            </FadeIn>
+          ))}
         </div>
+        <FadeIn delay={0.2}>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", textAlign: "center", marginTop: 28 }}>
+            both all-inclusive: your room, every meal, transport and every activity. you just book the flight.
+          </p>
+        </FadeIn>
       </div>
-      <style>{`@media(max-width:768px){.split-grid{grid-template-columns:1fr!important}.kenya-card-img{min-height:300px!important}.kenya-card-copy{padding:48px 28px 64px!important}}`}</style>
+      <style>{`@media(max-width:768px){.now-grid{grid-template-columns:1fr!important;gap:24px!important}.now-copy{padding:28px 24px 32px!important}}`}</style>
     </section>
   );
 }
@@ -448,7 +466,7 @@ export default function HomePage() {
         {/* 2 — proof strip */}
         <ProofStrip />
         {/* 3 — Kenya */}
-        <KenyaCard />
+        <NowBooking />
         {/* 4 — in their words (same band as /retreats/kenya) */}
         <InTheirWords heading="in their words" eyebrow="" compact clips={["rebecca", "christina", "kimberley"]} />
         {/* from our retreats: both clips + four photos in one section */}

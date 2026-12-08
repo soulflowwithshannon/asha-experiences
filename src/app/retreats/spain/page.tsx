@@ -114,7 +114,7 @@ function SpainHero() {
         </p>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: "clamp(15px,2vw,20px)", fontWeight: 500, color: "#F6E3EC", maxWidth: 640, margin: "40px auto 0", lineHeight: 1.7 }}>
           <span className="amor-tagline" style={{ display: "block", fontSize: "clamp(21px,2.8vw,28px)", fontWeight: 400, letterSpacing: "0.08em", color: "#FFF4FA", lineHeight: 1.3 }}>a summer love affair <br className="amor-phone-br" />with yourself</span>
-          <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(18px,2.2vw,22px)", lineHeight: 1.3, color: "#F6E3EC" }}>ten women. one summer house. <br className="amor-phone-br" />one hot girl summer.</span>
+          <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(18px,2.2vw,22px)", lineHeight: 1.3, color: "#F6E3EC" }}>ten women. one summer house. <br className="amor-phone-br" />one summer that&apos;s all yours.</span>
         </p>
         <a href="#rooms" className="amor-btn" style={{ display: "inline-block", marginTop: 40, padding: "14px 30px", borderRadius: 999, background: AMOR.pink, color: "#fff", fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.04em", textDecoration: "none", boxShadow: `0 0 24px rgba(255,79,174,0.55)` }}>
           come fall in love with your life →
@@ -676,7 +676,6 @@ function ClosingBand() {
       </p>
       <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
         <a href="#rooms" className="amor-btn" style={pillStyle("pink")}>reserve your spot</a>
-        <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="amor-btn" style={pillStyle("outlineLight")}>book a call first</a>
       </div>
       {/* phones: the headline sits on two even lines, with more air around the tagline */}
       <style>{`@media(max-width:560px){.amor-seat{font-size:44px!important;line-height:1.15!important;margin-bottom:28px!important}.amor-seat-line{display:block;white-space:nowrap}.amor-close-tag{margin-bottom:20px!important}}`}</style>
@@ -696,7 +695,6 @@ function StickyBookBar() {
   return (
     <div className="amor-sticky" aria-hidden={!show} style={{ position: "fixed", left: 12, right: 84, bottom: 14, zIndex: 90, display: "none", gap: 8, padding: 6, borderRadius: 999, background: "rgba(36,23,42,0.92)", backdropFilter: "blur(8px)", boxShadow: "0 8px 24px rgba(0,0,0,0.25)", transform: show ? "translateY(0)" : "translateY(140%)", transition: "transform 0.35s ease" }}>
       <a href="#rooms" tabIndex={show ? 0 : -1} style={{ ...pillStyle("pink"), flex: 1, padding: "11px 10px", fontSize: 13, boxShadow: "none" }}>reserve</a>
-      <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1} style={{ ...pillStyle("outlineLight"), flex: 1, padding: "10px 10px", fontSize: 13 }}>book a call</a>
       <style>{`@media (max-width: 760px) { .amor-sticky { display: flex !important; } }`}</style>
     </div>
   );
@@ -804,7 +802,7 @@ export default function SpainPage() {
               <HeartDivider />
             </StaggerChild>
             <StaggerChild>
-              <p style={{ marginBottom: 10 }}>a little hot girl summer. a little healed girl summer.</p>
+              <p style={{ marginBottom: 10 }}>a little main character summer. a little healed girl summer.</p>
               <p className="amor-plot" style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 22, lineHeight: 1.5, color: "var(--color-text-headline)" }}>and the plot twist? the greatest love story of the summer might be the one with yourself.</p>
             </StaggerChild>
           </StaggerBlock>
@@ -903,7 +901,7 @@ export default function SpainPage() {
               <>a <strong>sunset horseback ride</strong> on the beach</>,
               <><strong>daily yoga, somatic work, journaling and sound baths</strong> with Shannon and Ashley</>,
               <><strong>the Casa Amor pool club</strong>: music, mocktails and lazy afternoons</>,
-              <>a <strong>villa watch party</strong> for the Love Island girlies. <em>nobody&apos;s getting dumped.</em></>,
+              <>a <strong>rooftop movie night</strong> under the stars. <em>snacks very much included.</em></>,
               <><strong>all transportation</strong> during the week, <em>including transfers to and from Málaga airport (AGP)</em></>,
               <>a <strong>welcome bag</strong> <em>and a few surprises along the way</em></>,
               <>a house full of women who&apos;ll feel like <em>old friends by day two</em></>,

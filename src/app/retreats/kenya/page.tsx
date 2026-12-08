@@ -6,7 +6,8 @@ import { Shower, Drop, Sparkle, Jar, PlugCharging, WifiMedium, Binoculars } from
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState, ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, ReactNode } from "react";
+import { PAYMENT_PLAN_CLOSES } from "@/lib/kenya";
 import FadeIn from "@/components/FadeIn";
 import CallHerHome from "@/components/CallHerHome";
 import { ClipPlayer } from "@/components/VideoPair";
@@ -14,6 +15,17 @@ import { CALENDAR_URL } from "@/components/MeetUs";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import InTheirWords from "@/components/InTheirWords";
 import { SplitHeadline, StaggerBlock, StaggerChild } from "@/components/AnimatedText";
+
+/** The 11-month plan reminder: shows until the end of Dec 31, 2026 (New York),
+ *  then hides itself. The static HTML always includes it; the browser checks the date. */
+function PlanDeadline({ children }: { children: ReactNode }) {
+  const open = useSyncExternalStore(
+    () => () => {},
+    () => Date.now() < PAYMENT_PLAN_CLOSES.getTime(),
+    () => true,
+  );
+  return open ? <>{children}</> : null;
+}
 
 
 // one hairline style for both week sections: the clay accent at low opacity
@@ -152,6 +164,11 @@ function KenyaHero() {
         >
           $6,900 · all-inclusive
         </p>
+        <PlanDeadline>
+          <p className="hero-rise" style={{ animationDuration: "1s", animationDelay: "0.28s", fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", color: "#E8D5BC", marginTop: 8 }}>
+            11-month payment plan closes december 31
+          </p>
+        </PlanDeadline>
         <div className="hero-rise kenya-hero-btns" style={{ animationDuration: "1s", animationDelay: "0.3s", marginTop: 40, display: "flex", gap: 14, justifyContent: "center", alignItems: "center" }}>
           <a
             href="#week"
@@ -444,7 +461,6 @@ function StickyBookBar() {
   return (
     <div className="kenya-sticky" aria-hidden={!show} style={{ position: "fixed", left: 12, right: 84, bottom: 14, zIndex: 90, display: "none", gap: 8, padding: 6, borderRadius: 999, background: "rgba(45,37,33,0.94)", backdropFilter: "blur(8px)", boxShadow: "0 8px 24px rgba(0,0,0,0.25)", transform: show ? "translateY(0)" : "translateY(140%)", transition: "transform 0.35s ease" }}>
       <a href="#rooms" tabIndex={show ? 0 : -1} style={{ ...pill, background: "var(--color-accent)", color: "#FFFCF5" }}>reserve</a>
-      <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1} style={{ ...pill, border: "1px solid #E8D5BC", color: "#F1F0E5" }}>book a call</a>
       <style>{`@media (max-width: 760px) { .kenya-sticky { display: flex !important; } }`}</style>
     </div>
   );
@@ -890,6 +906,9 @@ export default function KenyaPage() {
                       <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)" }}>per person · shared room · all-inclusive</p>
                     </div>
                     <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginTop: -12, marginBottom: 8 }}>or $1,000 today + 11 monthly payments of $537</p>
+                    <PlanDeadline>
+                      <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12.5, fontWeight: 600, color: "var(--color-accent)", marginBottom: 8 }}>book by december 31 to get the 11-month plan</p>
+                    </PlanDeadline>
                     <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12.5, fontStyle: "italic", color: "var(--color-text-body)", marginBottom: 20 }}>everything but your flight and a few small extras</p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 10 }} className="cottage-buttons">
                       {/* STRIPE LINK: cottage - pay in full */}

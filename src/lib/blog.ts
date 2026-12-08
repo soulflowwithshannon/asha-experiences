@@ -476,7 +476,7 @@ ${kenyaCta}
 
 <p><strong>Evening.</strong> Dinner by candlelight at a long table in the garden.</p>
 
-<p><strong>Night.</strong> Sound baths under the stars. And one night, a villa watch party for the Love Island girlies.</p>
+<p><strong>Night.</strong> Sound baths under the stars. And one night, a rooftop movie night under the stars.</p>
 
 <h2>We do the week together</h2>
 <p>Some retreats give you a morning session and a dinner, and the rest is on you. Casa Amor isn't that. From airport pickup to the last goodbye, we're a group, and the week is planned for you.</p>

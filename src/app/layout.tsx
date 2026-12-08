@@ -42,10 +42,10 @@ const scriptFont = Sacramento({
 
 export const metadata: Metadata = {
   title: {
-    default: "ASHA Experiences — Small-Group Retreats for Women in Kenya & Morocco",
+    default: "ASHA Experiences — Small-Group Retreats for Women in Spain & Kenya",
     template: "%s | ASHA Experiences",
   },
-  description: "You've been holding it together for so long. ASHA Experiences creates transformational international retreats for women — yoga, sound healing, ceremony, and sisterhood in Kenya and Morocco.",
+  description: "You've been holding it together for so long. ASHA Experiences creates transformational international retreats for women — yoga, sound healing, ceremony, and sisterhood in Spain and Kenya.",
   keywords: [
     // core retreat searches
     "women's retreat",
@@ -112,13 +112,13 @@ export const metadata: Metadata = {
     url: "https://ashaexperiences.com",
     siteName: "ASHA Experiences",
     title: "ASHA Experiences — International Retreats for Women",
-    description: "ASHA Experiences creates transformational international retreats for women — in Kenya and Morocco. Come back to yourself.",
+    description: "ASHA Experiences creates transformational international retreats for women — in Spain and Kenya. Come back to yourself.",
     images: [{ url: "/images/Return to Love group sunset.jpg", width: 1200, height: 630, alt: "ASHA Experiences — Women's Retreat" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "ASHA Experiences — International Retreats for Women",
-    description: "ASHA Experiences creates transformational international retreats for women — in Kenya and Morocco. Come back to yourself.",
+    description: "ASHA Experiences creates transformational international retreats for women — in Spain and Kenya. Come back to yourself.",
     images: ["/images/Return to Love group sunset.jpg"],
   },
   robots: {
@@ -143,7 +143,7 @@ const orgJsonLd = {
         url: "https://ashaexperiences.com/images/asha-logo-white.webp",
       },
       description:
-        "Transformational international retreats for women — yoga, sound healing, ceremony, and sisterhood in Kenya and Morocco.",
+        "Transformational international retreats for women — yoga, sound healing, ceremony, and sisterhood in Spain and Kenya.",
       email: "connect@ashaexperiences.com",
       sameAs: ["https://instagram.com/asha_experiences"],
       founder: [
