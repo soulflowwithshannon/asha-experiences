@@ -55,7 +55,11 @@ const jsonLd = {
     "priceCurrency": "USD",
     "availability": "https://schema.org/LimitedAvailability",
     "url": "https://ashaexperiences.com/retreats/spain"
-  }
+  },
+  "performer": [
+    { "@type": "Person", "name": "Ashley" },
+    { "@type": "Person", "name": "Shannon" }
+  ]
 };
 
 export default function SpainLayout({ children }: { children: React.ReactNode }) {

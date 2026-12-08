@@ -58,7 +58,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Event",
   "name": "Into the Wild — Women's Safari Retreat Kenya 2027",
-  "description": "A 7-day women's transformational safari retreat in Ol Pejeta Conservancy, Kenya. Yoga, sound healing, wildlife encounters, ceremony, and sisterhood.",
+  "description": "A 7-day, all-inclusive safari retreat for up to 10 women at Ol Pejeta Conservancy, Kenya, hosted by Ashley and Shannon. Daily game drives, yoga, sound healing, ceremony and women's circles. Includes accommodation, all meals, activities and ground transport from Nairobi; flights not included.",
   "startDate": "2027-11-28",
   "endDate": "2027-12-04",
   "eventStatus": "https://schema.org/EventScheduled",
@@ -85,7 +85,11 @@ const jsonLd = {
     "priceCurrency": "USD",
     "availability": "https://schema.org/LimitedAvailability",
     "url": "https://ashaexperiences.com/retreats/kenya"
-  }
+  },
+  "performer": [
+    { "@type": "Person", "name": "Ashley" },
+    { "@type": "Person", "name": "Shannon" }
+  ]
 };
 
 export default function KenyaLayout({ children }: { children: React.ReactNode }) {

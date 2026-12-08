@@ -224,7 +224,7 @@ function NowBooking() {
   ];
 
   return (
-    <section style={{ background: "var(--color-bg-page)", padding: "32px 32px 52px" }}>
+    <section style={{ background: "var(--color-bg-surface)", padding: "52px 32px" }}>
       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
         <FadeIn>
           <p className="eyebrow-accent" style={{ marginBottom: 24, textAlign: "center", fontSize: 16, letterSpacing: "0.12em", fontWeight: 600 }}>NOW BOOKING — 2027</p>
@@ -232,7 +232,7 @@ function NowBooking() {
         <div className="now-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
           {trips.map((t, i) => (
             <FadeIn key={t.href} delay={i * 0.1}>
-              <div style={{ background: "var(--color-bg-surface)", border: "0.5px solid var(--color-border)", borderRadius: 4, overflow: "hidden", height: "100%", display: "flex", flexDirection: "column" }}>
+              <div style={{ background: "var(--color-bg-page)", border: "0.5px solid var(--color-border)", borderRadius: 4, overflow: "hidden", height: "100%", display: "flex", flexDirection: "column" }}>
                 <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
                   <Image src={t.img} alt={t.alt} fill style={{ objectFit: "cover", objectPosition: "center" }} sizes="(max-width: 768px) 100vw, 560px" />
                 </div>
