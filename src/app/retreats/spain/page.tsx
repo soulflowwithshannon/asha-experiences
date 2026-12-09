@@ -902,8 +902,8 @@ export default function SpainPage() {
               <>a <strong>sunset horseback ride</strong> on the beach</>,
               <><strong>daily yoga, somatic work, journaling and sound baths</strong> with Shannon and Ashley</>,
               <><strong>the Casa Amor pool club</strong>: music, mocktails and lazy afternoons</>,
-              <>a <strong>rooftop movie night</strong> under the stars. <em>snacks very much included.</em></>,
-              <><strong>all transportation</strong> during the week, <em>including transfers to and from Málaga airport (AGP)</em></>,
+              <>a <strong>movie night</strong> under the stars. <em>snacks very much included.</em></>,
+              <><strong>all transportation</strong> during the week, <em>including transfers to/from Málaga airport (AGP)</em></>,
               <>a <strong>welcome bag</strong> <em>and a few surprises along the way</em></>,
               <>a house full of women who&apos;ll feel like <em>old friends by day two</em></>,
             ] as ReactNode[]).map((item, i) => (
