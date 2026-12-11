@@ -536,7 +536,6 @@ function ForYouIf() {
    proof → price → meet us (+ call) → questions → closing CTA,
    plus a sticky booking bar on phones. */
 
-const TESTIMONIAL_VIDEO = "https://pub-2741403aca194491b445876d4a738ef8.r2.dev/videos/Testimonials.mp4";
 
 function pillStyle(kind: "pink" | "outline" | "outlineLight"): React.CSSProperties {
   const base: React.CSSProperties = { display: "inline-block", padding: "13px 28px", borderRadius: 999, fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.03em", textDecoration: "none", textAlign: "center" };
@@ -552,7 +551,6 @@ function QuoteText({ text, emphasis }: { text: string; emphasis?: string }) {
 }
 
 function ProofSection() {
-  const [playing, setPlaying] = useState(false);
   return (
     <section id="their-words" style={{ background: "var(--color-bg-page)", padding: "64px 0 56px" }}>
       <FadeIn>
@@ -562,36 +560,27 @@ function ProofSection() {
         </h2>
       </FadeIn>
 
-      {/* swipeable quotes */}
-      <div className="amor-quotes" style={{ display: "flex", justifyContent: retreatQuotes.length < 3 ? "center" : "flex-start", gap: 18, overflowX: "auto", scrollSnapType: "x mandatory", padding: "8px 24px 20px", maxWidth: 1100, margin: "0 auto", scrollbarWidth: "none" }}>
+      {/* faces first: three past guests, one at a time */}
+      <div style={{ padding: "0 32px" }}>
+        <TestimonialClips ids={["rebecca", "kimberley", "christina"]} tone="light" nameColor={AMOR.pink} />
+      </div>
+
+      {/* then their words, as a quieter row */}
+      <div className="amor-quotes" style={{ display: "flex", justifyContent: retreatQuotes.length < 3 ? "center" : "flex-start", gap: 18, overflowX: "auto", scrollSnapType: "x mandatory", padding: "8px 24px 20px", maxWidth: 1100, margin: "48px auto 0", scrollbarWidth: "none" }}>
         {retreatQuotes.map((q, i) => (
           <figure key={q.name} style={{ flex: "0 0 min(320px, 82vw)", scrollSnapAlign: "center", margin: 0, background: i === 1 ? AMOR.pinkSoft : AMOR.mintSoft, borderRadius: 20, padding: "26px 24px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <blockquote style={{ margin: 0, fontFamily: "var(--font-dm-sans)", fontSize: 14.5, lineHeight: 1.7, color: "var(--color-text-body)" }}>
-              <span style={{ fontFamily: "var(--font-script)", fontSize: 48, color: AMOR.pink, lineHeight: 0.4, display: "block", marginBottom: 10 }}>&ldquo;</span>
-              <QuoteText text={q.text} emphasis={q.emphasis} />
-            </blockquote>
-            <figcaption style={{ marginTop: 18, fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: AMOR.pink, fontWeight: 700 }}>
-              <span style={{ color: "var(--color-accent)" }}>★★★★★</span>&nbsp; {q.name}{q.retreat && <span style={{ color: "var(--color-text-body)", fontWeight: 400 }}> · {q.retreat}</span>}
+            <div>
+              <p aria-label="five stars" style={{ fontSize: 12, letterSpacing: "0.18em", color: "var(--color-accent)", lineHeight: 1, marginBottom: 14 }}><span aria-hidden="true">★★★★★</span></p>
+              <blockquote style={{ margin: 0, fontFamily: "var(--font-dm-sans)", fontSize: 14.5, lineHeight: 1.7, color: "var(--color-text-body)" }}>
+                &ldquo;<QuoteText text={q.text} emphasis={q.emphasis} />&rdquo;
+              </blockquote>
+            </div>
+            <figcaption style={{ marginTop: 20 }}>
+              <span style={{ display: "block", fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: AMOR.pink, fontWeight: 700 }}>{q.name}</span>
+              {q.retreat && <span style={{ display: "block", marginTop: 3, fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)" }}>{q.retreat}</span>}
             </figcaption>
           </figure>
         ))}
-      </div>
-
-      {/* testimonial video: a thumbnail until she taps it */}
-      <div style={{ maxWidth: 720, margin: "28px auto 0", padding: "0 24px" }}>
-        {playing ? (
-          <video controls autoPlay playsInline style={{ width: "100%", display: "block", borderRadius: 18 }}>
-            <source src={TESTIMONIAL_VIDEO} type="video/mp4" />
-          </video>
-        ) : (
-          <button onClick={() => setPlaying(true)} className="amor-card" aria-label="play the testimonial video" style={{ position: "relative", display: "block", width: "100%", aspectRatio: "16/9", border: "none", padding: 0, borderRadius: 18, overflow: "hidden", cursor: "pointer", background: AMOR.night }}>
-            <Image src="/images/ReturnToLove group hug.jpg" alt="" fill sizes="720px" style={{ objectFit: "cover", opacity: 0.75 }} />
-            <span style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, background: "linear-gradient(to top, rgba(36,23,42,0.65), rgba(36,23,42,0.1))" }}>
-              <span style={{ width: 68, height: 68, borderRadius: "50%", background: AMOR.pink, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, paddingLeft: 4, boxShadow: `0 0 28px ${AMOR.pink}` }}>▶</span>
-              <span style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, color: "#fff", letterSpacing: "0.04em" }}>hear it from them</span>
-            </span>
-          </button>
-        )}
       </div>
 
       {/* desktop: three cards fit, so centre them */}
@@ -599,10 +588,6 @@ function ProofSection() {
       {/* phones: heading on one line (sized to the 24px side paddings), less air under it */}
       <style>{`@media (max-width: 640px) { .amor-words-heading { white-space: nowrap; font-size: min(28px, calc((100vw - 48px) / 15.4)) !important; margin-bottom: 20px !important; } }`}</style>
 
-      {/* one woman at a time: three past guests, just before the rooms */}
-      <div style={{ padding: "0 32px" }}>
-        <TestimonialClips ids={["rebecca", "kimberley", "christina"]} tone="light" nameColor={AMOR.pink} style={{ marginTop: 56 }} />
-      </div>
     </section>
   );
 }

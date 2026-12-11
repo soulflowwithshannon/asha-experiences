@@ -9,7 +9,7 @@ import TestimonialClips, { TestimonialClipId } from "@/components/TestimonialCli
 
 const TESTIMONIAL_VIDEO = "https://pub-2741403aca194491b445876d4a738ef8.r2.dev/videos/Testimonials.mp4";
 
-function TestimonialVideo() {
+export function TestimonialVideo() {
   const [playing, setPlaying] = useState(false);
   return (
     <div style={{ maxWidth: 720, margin: "0 auto" }}>

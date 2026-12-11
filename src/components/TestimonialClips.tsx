@@ -17,7 +17,7 @@ export const testimonialClips = [
   {
     id: "rebecca",
     name: "rebecca",
-    retreat: "mexico 2026",
+    retreat: "mexico",
     file: "Rebecca Mexico.mp4",
     poster: "/images/testimonial-poster-rebecca.jpg",
     quote: "I'm very introverted, but in this environment I was completely able to open up.",
@@ -25,7 +25,7 @@ export const testimonialClips = [
   {
     id: "christina",
     name: "christina",
-    retreat: "morocco 2026",
+    retreat: "morocco",
     file: "Christina Morocco.mp4",
     poster: "/images/testimonial-poster-christina.jpg",
     quote: "A true sisterhood, which I've never experienced before.",
@@ -33,7 +33,7 @@ export const testimonialClips = [
   {
     id: "kimberley",
     name: "kimberley",
-    retreat: "mexico 2026",
+    retreat: "mexico",
     file: "Kimberley Mexico.mp4",
     poster: "/images/testimonial-poster-kimberley.jpg",
     quote: "It was a time to check in with myself.",

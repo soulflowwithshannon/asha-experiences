@@ -7,11 +7,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CALENDAR_URL } from "@/components/MeetUs";
+import RetreatsTestimonials from "@/components/RetreatsTestimonials";
 
 export const metadata: Metadata = {
-  title: "Women's Retreats Abroad — Kenya, Morocco, Spain & Custom",
+  title: "Women's Retreats Abroad — Spain, Kenya & Custom",
   description:
-    "Small-group, all-inclusive international retreats for women. Choose your journey: a safari retreat in Kenya, the desert in Morocco, Casa Amor in Andalusia, or a retreat designed just for you.",
+    "Small-group, all-inclusive international retreats for women. Choose your journey: Casa Amor in Andalusia, Spain, a safari retreat in Kenya, or a retreat designed just for you.",
   keywords: [
     "international retreats for women",
     "women's retreats abroad",
@@ -19,21 +20,20 @@ export const metadata: Metadata = {
     "small group women's retreat",
     "all-inclusive women's retreat",
     "women's safari retreat Kenya",
-    "women's retreat Morocco",
     "women's retreat Spain",
     "custom women's retreat",
   ],
   alternates: { canonical: "/retreats" },
   openGraph: {
     title: "Choose your journey | ASHA Experiences",
-    description: "Small-group international retreats for women in Kenya, Morocco and Spain, plus retreats designed just for you.",
+    description: "Small-group international retreats for women in Spain and Kenya, plus retreats designed just for you.",
     url: "https://ashaexperiences.com/retreats",
     images: [{ url: "/images/Into the Wild Hero.jpg", width: 1200, height: 800, alt: "ASHA Experiences retreats for women" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Choose your journey | ASHA Experiences",
-    description: "Small-group international retreats for women in Kenya, Morocco and Spain.",
+    description: "Small-group international retreats for women in Spain and Kenya, plus custom retreats.",
     images: ["/images/Into the Wild Hero.jpg"],
   },
 };
@@ -133,6 +133,8 @@ export default function RetreatsPage() {
           {retreats.map((r, i) => <Card key={r.name} r={r} i={i} />)}
         </div>
       </section>
+
+      <RetreatsTestimonials />
 
       <section style={{ background: "var(--color-bg-surface)", padding: "56px 24px", textAlign: "center" }}>
         <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(24px,3vw,32px)", color: "var(--color-text-headline)", marginBottom: 10 }}>

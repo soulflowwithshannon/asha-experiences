@@ -9,6 +9,7 @@ export const quotes: Quote[] = [
     text: "in just 6 days I learned the importance of having community who can share openly and vulnerably — and I learned to see the light I see in others in myself too.",
     emphasis: "I learned to see the light I see in others in myself too",
     name: "Jess",
+    retreat: "Guatemala",
   },
   {
     text: "Ashley is an amazing healer. I've had several Reiki sessions before with other healers but she's different. she shared insight that really resonated with me. she is truly gifted and a beautiful soul.",
@@ -30,19 +31,19 @@ export const quotes: Quote[] = [
     text: "Being seen as I am and feeling received and loved all at the same time was everything. That's the feeling we carry home.",
     emphasis: "That's the feeling we carry home.",
     name: "Jacqueline",
-    retreat: "Morocco 2026",
+    retreat: "Morocco",
   },
   {
     text: "By the end of the trip, I felt sad to leave these amazing women and homesick for a place that I didn't even know existed.",
     emphasis: "homesick for a place that I didn't even know existed",
     name: "Nicole",
-    retreat: "Morocco 2026",
+    retreat: "Morocco",
   },
   {
     text: "Thank you again for bringing such a beautiful group of women together and creating an experience that was about so much more than just the destination.",
     emphasis: "so much more than just the destination",
     name: "Christina",
-    retreat: "Morocco 2026",
+    retreat: "Morocco",
   },
 ];
 
@@ -140,6 +141,9 @@ export default function Testimonials({
                 }}
               >
                 {q.name}
+                {q.retreat && (
+                  <span style={{ display: "block", marginTop: 3, fontSize: 13, letterSpacing: 0, textTransform: "none", color: "var(--color-text-body)" }}>{q.retreat}</span>
+                )}
               </footer>
             </blockquote>
           ))}

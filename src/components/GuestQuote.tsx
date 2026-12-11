@@ -6,7 +6,7 @@
 export default function GuestQuote({
   text,
   name,
-  retreat = "Morocco 2026",
+  retreat = "Morocco",
   accent = "var(--color-accent)",
   style,
 }: {
