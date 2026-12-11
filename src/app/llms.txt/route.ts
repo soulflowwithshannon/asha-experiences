@@ -35,8 +35,8 @@ Instagram: https://instagram.com/asha_experiences
 - Daily yoga, somatic work, journaling and sound baths with Ashley and Shannon; beach picnics; a sunset horseback ride on the beach; a flamenco class and live show in Vejer; candlelit dinners in the garden; free time every afternoon.
 - Price per person, all-inclusive: $3,200 (the main character suite, private room), $2,700 (the bestie suite, shared twin room) or $2,000 (the hideaway, bunk cabin that sleeps up to 3).
 - Payment: pay in full, or reserve with a $500 deposit. The balance is due May 16, 2027.
-- Included: accommodation, all meals, every activity, and all transport during the week, including group transfers from Málaga airport (AGP) on June 15 (land by 3pm) and back to Málaga airport on June 20.
-- Not included: flights to and from Málaga, personal spending and souvenirs, travel insurance (recommended). Arriving early or staying on is up to each guest, and the hosts help plan it.
+- Included: accommodation, all meals, every activity, and all transport during the week, including group airport transfers on June 15 and June 20. The arrival airport is still being chosen between Jerez (XRY), Seville (SVQ) and Málaga (AGP), based on where guests are flying from, and will be confirmed before guests book flights.
+- Not included: flights to and from Spain, personal spending and souvenirs, travel insurance (recommended). Arriving early or staying on is up to each guest, and the hosts help plan it.
 
 ### [Into the Wild — Kenya, November 28 – December 4, 2027](${SITE}/retreats/kenya)
 

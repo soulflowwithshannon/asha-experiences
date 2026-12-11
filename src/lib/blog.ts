@@ -481,7 +481,7 @@ ${kenyaCta}
 <h2>We do the week together</h2>
 <p>Some retreats give you a morning session and a dinner, and the rest is on you. Casa Amor isn't that. From airport pickup to the last goodbye, we're a group, and the week is planned for you.</p>
 
-<p>You still get a few hours to yourself every afternoon. Save Seville, Cádiz or Tarifa for before or after: come early or stay on, and we'll help you plan it.</p>
+<p>You still get a few hours to yourself every afternoon. Save Cádiz or Tarifa for before or after: come early or stay on, and we'll help you plan it.</p>
 
 <h2>Who it's for</h2>
 <p>The woman who's been holding it all together and forgot to make room for a little fun. Maybe you're healing from a heartbreak or a big change. Maybe nothing's wrong at all, and life just needs more adventure.</p>
@@ -498,7 +498,7 @@ ${kenyaCta}
 <p>Prices are per person. Every room includes all meals, activities and transport for the week, including airport transfers. Flights, personal spending and travel insurance aren't included.</p>
 
 <h2>Getting there</h2>
-<p>Fly into Málaga (AGP) on June 15 and plan to land by 3pm. We pick everyone up and drive to the house together. If your flight is late, tell us. Your ride is always covered. On June 20, we take you back to the airport.</p>
+<p>Arrival is Tuesday, June 15. We're choosing between Jerez, Seville and Málaga airports, based on where everyone's flying from, and we'll confirm it before you book your flight. We pick everyone up and drive to the house together. If your flight is late, tell us. Your ride is always covered. On June 20, we take you back to the airport.</p>
 
 <p>If you're weighing up the cost, <a href="/blog/how-to-afford-a-womens-retreat">how to afford a women's retreat</a> might help. And if you're comparing options, our <a href="/blog/womens-retreats-2027-ultimate-guide">2027 guide to women's retreats</a> covers what to look for in any of them.</p>
 ${spainCta}

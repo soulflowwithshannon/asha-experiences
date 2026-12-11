@@ -420,17 +420,18 @@ const faqs: { question: string; answer: ReactNode }[] = [
     ),
   },
   {
-    question: "how do I get there, and what if my flight is late?",
+    question: "which airport do I fly into?",
     answer: (
       <div>
+        <p style={faqPara}>we&apos;re looking at three airports: <strong>Jerez (XRY), Seville (SVQ) and Málaga (AGP)</strong>. which one works best really depends on where you&apos;re flying from, so we&apos;re mapping it out with the group before we lock it in.</p>
+        <p style={faqLead}>what we do know:</p>
         <ul style={faqList}>
-          <li><strong>fly into:</strong> Málaga airport (AGP), and plan to land <strong>by 3pm on Tuesday, June 15</strong></li>
-          <li><strong>Tuesday, June 15:</strong>{" "}we pick everyone up at Málaga airport and drive to Casa Amor together</li>
-          <li><strong>Sunday, June 20:</strong> group transfer back to Málaga airport (AGP)</li>
+          <li><strong>Tuesday, June 15:</strong>{" "}arrival day. we pick you up at the airport and drive to Casa Amor together</li>
+          <li><strong>Sunday, June 20:</strong>{" "}group transfer back to the airport for your flight home</li>
+          <li><strong>your airport transfers are included</strong>, whichever airport we land on</li>
         </ul>
-        <p style={faqPara}><strong>group transfers run on June 15 and June 20.</strong> coming early or staying on? those days are your own adventure, and we&apos;re happy to help you plan them.</p>
-        <p style={faqPara}><strong>flight late on the 15th?</strong> don&apos;t stress. just tell us, and <em>your ride to the house is covered</em>, whatever time you land that day.</p>
-        <p><em style={pinkEm}>Seville, Cádiz and Tarifa are all close, if you want to make a longer trip of it.</em></p>
+        <p style={faqPara}><strong>hold off on booking your flight until we confirm the airport.</strong> we&apos;ll email everyone who&apos;s booked as soon as it&apos;s set, and we&apos;re happy to help you find the best route from home.</p>
+        <p style={{ marginBottom: 0 }}><strong>flight late on the 15th?</strong> don&apos;t stress. just tell us, and <em>your ride to the house is covered</em>, whatever time you land that day.</p>
       </div>
     ),
   },
@@ -462,7 +463,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
         <p style={faqPara}><strong>yes. from airport pickup to the last goodbye, you won&apos;t need your wallet.</strong> the villa, all meals, all transport including airport transfers, the beach picnics, the flamenco class and show, the horseback ride, the pool club, and every yoga, somatic and sound session are covered.</p>
         <p style={faqLead}><strong>not included:</strong></p>
         <ul style={{ ...faqList, marginBottom: 0 }}>
-          <li>your flight to and from Málaga (AGP)</li>
+          <li>your flights to and from Spain</li>
           <li>personal spending and souvenirs</li>
           <li>travel insurance <em>(recommended but not required)</em></li>
         </ul>
@@ -603,7 +604,7 @@ function ProofSection() {
 const steps = [
   { title: "reserve your spot", body: "pick your room, then pay in full or hold your spot with a $500 deposit." },
   { title: "you hear from us", body: "Ashley and Shannon reach out personally, ask about dietary needs and send your pre-travel guide." },
-  { title: "we meet you there", body: "we pick you up at Málaga airport (AGP) on June 15 and take you back on June 20. everything in between is included, and we're with you all week." },
+  { title: "we meet you there", body: "we pick you up at the airport on June 15 and take you back on June 20. everything in between is included, and we're with you all week." },
 ];
 
 function BookingSteps() {
@@ -891,7 +892,7 @@ export default function SpainPage() {
             style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 14 }}
           />
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7, textAlign: "center", maxWidth: 900, margin: "0 auto 40px", textWrap: "balance" }}>
-            this is an <strong>all-inclusive</strong>{" "}week. once we pick you up at Málaga airport on June 15, there&apos;s nothing to book, pay for or plan.
+            this is an <strong>all-inclusive</strong>{" "}week. once we pick you up at the airport on June 15, there&apos;s nothing to book, pay for or plan.
           </p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 18 }}>
             {([
@@ -903,7 +904,7 @@ export default function SpainPage() {
               <><strong>daily yoga, somatic work, journaling and sound baths</strong> with Shannon and Ashley</>,
               <><strong>the Casa Amor pool club</strong>: music, mocktails and lazy afternoons</>,
               <>a <strong>movie night</strong> under the stars. <em>snacks very much included.</em></>,
-              <><strong>all transportation</strong> during the week, <em>including transfers to/from Málaga airport (AGP)</em></>,
+              <><strong>all transportation</strong> during the week, <em>including airport transfers</em></>,
               <>a <strong>welcome bag</strong> <em>and a few surprises along the way</em></>,
               <>a house full of women who&apos;ll feel like <em>old friends by day two</em></>,
             ] as ReactNode[]).map((item, i) => (
@@ -915,14 +916,14 @@ export default function SpainPage() {
           </ul>
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", textAlign: "center", marginTop: 48, lineHeight: 1.8 }}>
             <strong style={{ color: AMOR.mintDeep, letterSpacing: "0.06em", textTransform: "uppercase", fontSize: 12 }}>not included:</strong>{" "}
-            flights to/from Málaga airport (AGP) · personal spending and souvenirs · travel insurance <em>(recommended but not required)</em>
+            your flights to and from Spain · personal spending and souvenirs · travel insurance <em>(recommended but not required)</em>
           </p>
           <TravelDays
             accent={AMOR.mintDeep}
             background="#FFFFFF"
             rows={[
-              { kind: "arrive", label: "arrive", when: "Tue, June 15 · by 3pm", detail: <>land at <strong>Málaga airport (AGP)</strong>. we pick everyone up there and drive to Casa Amor together.</> },
-              { kind: "leave", label: "leave", when: "Sun, June 20", detail: <>group transfer back to <strong>Málaga airport (AGP)</strong> for your flight home.</> },
+              { kind: "arrive", label: "arrive", when: "Tue, June 15", detail: <>we pick everyone up at the airport and drive to Casa Amor together. <em>airport to be confirmed.</em></> },
+              { kind: "leave", label: "leave", when: "Sun, June 20", detail: <>group transfer back to the airport for your flight home.</> },
             ]}
           />
         </div>
