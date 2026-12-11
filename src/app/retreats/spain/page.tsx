@@ -12,6 +12,7 @@ import { retreatQuotes } from "@/components/Testimonials";
 import { ClipPlayer } from "@/components/VideoPair";
 import TestimonialClips from "@/components/TestimonialClips";
 import FaqJsonLd from "@/components/FaqJsonLd";
+import GuestQuote from "@/components/GuestQuote";
 import Link from "next/link";
 import { CALENDAR_URL } from "@/components/MeetUs";
 import { SplitHeadline, StaggerBlock, StaggerChild } from "@/components/AnimatedText";
@@ -374,6 +375,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
           <li>the movement is gentle yoga and dancing, as much or as little as you like</li>
           <li>June in Andalusia is warm, so afternoons slow right down. siesta is part of the schedule.</li>
         </ul>
+        <GuestQuote text="Each woman was able to dial up or dial down her healing experience depending on what she needed." name="Nicole" accent={AMOR.pink} />
       </div>
     ),
   },
@@ -416,6 +418,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
           <li>112 is the emergency number anywhere in Spain, and operators speak English</li>
           <li>we recommend travel insurance that covers medical care abroad</li>
         </ul>
+        <GuestQuote text="I felt nervous arriving to a new country but quickly was comforted by the intimate and beautiful environment… alongside the most amazing retreat leaders." name="Nicole" accent={AMOR.pink} />
       </div>
     ),
   },
@@ -479,7 +482,8 @@ function AmorStillDeciding() {
   const row: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, padding: "12px 0", borderTop: `1px dashed ${AMOR.pinkSoft}` };
   return (
     <FadeIn>
-      <div style={{ maxWidth: 520, margin: "64px auto 0", textAlign: "center", background: "#fff", borderRadius: 24, padding: "32px 28px 20px", boxShadow: `0 0 0 1.5px ${AMOR.pinkSoft}, 0 14px 34px rgba(255,79,174,0.12)` }}>
+      <GuestQuote text="It felt scary yet right, so I just booked." name="Jacqueline" accent={AMOR.pink} style={{ maxWidth: 420, margin: "64px auto 0" }} />
+      <div style={{ maxWidth: 520, margin: "32px auto 0", textAlign: "center", background: "#fff", borderRadius: 24, padding: "32px 28px 20px", boxShadow: `0 0 0 1.5px ${AMOR.pinkSoft}, 0 14px 34px rgba(255,79,174,0.12)` }}>
         <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(38px,5vw,50px)", color: AMOR.pink, lineHeight: 1, marginBottom: 8 }}>still deciding?</p>
         <p style={{ ...row, marginTop: 10 }}><strong>look back</strong> through <a href="#day" style={link}>a day (or five)</a> and <a href="#their-words" style={link}>what the women said</a></p>
         <p style={row}><strong>book a call, ask us anything, or hear it from someone who&apos;s been</strong><br /><a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" style={link}>book a call →</a> <span aria-hidden="true">·</span> <Link href="/contact?retreat=Casa%20Amor#send" style={link}>email us →</Link></p>
@@ -567,7 +571,7 @@ function ProofSection() {
               <QuoteText text={q.text} emphasis={q.emphasis} />
             </blockquote>
             <figcaption style={{ marginTop: 18, fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: AMOR.pink, fontWeight: 700 }}>
-              <span style={{ color: "var(--color-accent)" }}>★★★★★</span>&nbsp; {q.name}
+              <span style={{ color: "var(--color-accent)" }}>★★★★★</span>&nbsp; {q.name}{q.retreat && <span style={{ color: "var(--color-text-body)", fontWeight: 400 }}> · {q.retreat}</span>}
             </figcaption>
           </figure>
         ))}
@@ -590,6 +594,8 @@ function ProofSection() {
         )}
       </div>
 
+      {/* desktop: three cards fit, so centre them */}
+      <style>{`@media (min-width: 1060px) { .amor-quotes { justify-content: center !important; } }`}</style>
       {/* phones: heading on one line (sized to the 24px side paddings), less air under it */}
       <style>{`@media (max-width: 640px) { .amor-words-heading { white-space: nowrap; font-size: min(28px, calc((100vw - 48px) / 15.4)) !important; margin-bottom: 20px !important; } }`}</style>
 

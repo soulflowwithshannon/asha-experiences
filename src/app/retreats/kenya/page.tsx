@@ -13,6 +13,7 @@ import CallHerHome from "@/components/CallHerHome";
 import { ClipPlayer } from "@/components/VideoPair";
 import { CALENDAR_URL } from "@/components/MeetUs";
 import FaqJsonLd from "@/components/FaqJsonLd";
+import GuestQuote from "@/components/GuestQuote";
 import InTheirWords from "@/components/InTheirWords";
 import { SplitHeadline, StaggerBlock, StaggerChild } from "@/components/AnimatedText";
 
@@ -267,6 +268,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
           <li>Nanyuki, the nearest town, has private hospital care within an hour of Ol Pejeta Safari Cottages</li>
           <li>we recommend travel insurance that includes <strong>medical evacuation</strong></li>
         </ul>
+        <GuestQuote text="I felt nervous arriving to a new country but quickly was comforted by the intimate and beautiful environment… alongside the most amazing retreat leaders." name="Nicole" />
       </div>
     ),
   },
@@ -359,6 +361,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
           <li>the movement is yoga and gentle practice</li>
           <li>Ol Pejeta is at high elevation, so go easy on the first day</li>
         </ul>
+        <GuestQuote text="Each woman was able to dial up or dial down her healing experience depending on what she needed." name="Nicole" />
       </div>
     ),
   },
@@ -404,7 +407,8 @@ function KenyaStillDeciding() {
   const row: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, padding: "12px 0", borderTop: "1px dashed var(--color-border)" };
   return (
     <FadeIn>
-      <div style={{ maxWidth: 520, margin: "64px auto 0", textAlign: "center", background: "var(--color-bg-page)", borderRadius: 24, padding: "28px 28px 20px", boxShadow: "0 0 0 1px var(--color-border), 0 14px 34px rgba(74,63,53,0.08)" }}>
+      <GuestQuote text="It felt scary yet right, so I just booked." name="Jacqueline" style={{ maxWidth: 420, margin: "64px auto 0" }} />
+      <div style={{ maxWidth: 520, margin: "32px auto 0", textAlign: "center", background: "var(--color-bg-page)", borderRadius: 24, padding: "28px 28px 20px", boxShadow: "0 0 0 1px var(--color-border), 0 14px 34px rgba(74,63,53,0.08)" }}>
         <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 500, fontSize: "clamp(30px,4vw,38px)", color: "var(--color-text-headline)", lineHeight: 1.1, marginBottom: 8 }}>still deciding?</p>
         <p style={{ ...row, marginTop: 10 }}><strong>look back</strong> through <a href="#week" style={link}>the week</a> and <a href="#stories" style={link}>what the women said</a></p>
         <p style={row}><strong>book a call, ask us anything, or hear it from someone who&apos;s been</strong><br /><a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" style={link}>book a call →</a> <span aria-hidden="true">·</span> <Link href="/contact?retreat=Kenya#send" style={link}>email us →</Link></p>

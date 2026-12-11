@@ -12,6 +12,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
+import Testimonials, { quotes as allQuotes } from "@/components/Testimonials";
 
 type Photo = { src: string; alt: string; position?: string };
 
@@ -49,6 +50,8 @@ export type ClosedRetreatProps = {
     defaultPicked: string[];
   };
   closing: string;
+  /** past guests' first names (from the Testimonials quotes list), shown as cards under the week */
+  quoteNames?: string[];
   /**
    * Tighter spacing and type (Mexico and Morocco, Nov 2026): smaller tagline
    * on phones, less space under the header and above the week and "ready
@@ -352,11 +355,19 @@ function WhatsNext() {
   );
 }
 
-export default function ClosedRetreat({ header, week, signUp, closing, compact }: ClosedRetreatProps) {
+export default function ClosedRetreat({ header, week, signUp, closing, quoteNames, compact }: ClosedRetreatProps) {
   return (
     <main className={compact ? "ss-compact" : undefined}>
       <Header h={header} />
       <TheWeek w={week} />
+      {quoteNames && quoteNames.length > 0 && (
+        <section className="ss-pad" style={{ background: "var(--color-bg-page)", padding: "0 32px 88px" }}>
+          <FadeIn>
+            <p className="eyebrow-accent" style={{ textAlign: "center", marginBottom: 28 }}>in their words</p>
+          </FadeIn>
+          <Testimonials items={allQuotes.filter((q) => quoteNames.includes(q.name)).sort((a, b) => quoteNames.indexOf(a.name) - quoteNames.indexOf(b.name))} margin="0 auto" />
+        </section>
+      )}
       <SignUp s={signUp} />
       <WhatsNext />
       <section style={{ background: "#2D2521", padding: "72px 32px", textAlign: "center" }}>

@@ -2,7 +2,7 @@
 
 import FadeIn from "@/components/FadeIn";
 
-export type Quote = { text: string; name: string; emphasis?: string };
+export type Quote = { text: string; name: string; emphasis?: string; retreat?: string };
 
 export const quotes: Quote[] = [
   {
@@ -25,11 +25,31 @@ export const quotes: Quote[] = [
     emphasis: "strength, vulnerability, and courage",
     name: "Amber",
   },
+  // Sacred Sands (Morocco 2026) guest feedback, shared with permission, first names only
+  {
+    text: "Being seen as I am and feeling received and loved all at the same time was everything. That's the feeling we carry home.",
+    emphasis: "That's the feeling we carry home.",
+    name: "Jacqueline",
+    retreat: "Morocco 2026",
+  },
+  {
+    text: "By the end of the trip, I felt sad to leave these amazing women and homesick for a place that I didn't even know existed.",
+    emphasis: "homesick for a place that I didn't even know existed",
+    name: "Nicole",
+    retreat: "Morocco 2026",
+  },
+  {
+    text: "Thank you again for bringing such a beautiful group of women together and creating an experience that was about so much more than just the destination.",
+    emphasis: "so much more than just the destination",
+    name: "Christina",
+    retreat: "Morocco 2026",
+  },
 ];
 
 // shown on retreat pages, in display order (two quotes removed Nov 2026 at
-// the owners' request; add new retreat quotes here as they come in)
-export const retreatQuotes: Quote[] = ["Jess"].map(
+// the owners' request; add new retreat quotes here as they come in).
+// Christina stays off this list: her video already runs on those pages.
+export const retreatQuotes: Quote[] = ["Jacqueline", "Jess", "Nicole"].map(
   (name) => quotes.find((q) => q.name === name)!
 );
 

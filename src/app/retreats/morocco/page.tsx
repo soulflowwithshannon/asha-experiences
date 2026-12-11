@@ -1,4 +1,4 @@
-// Sacred Sands after bookings closed (Nov 2026). The full sales page — rooms,
+// Sacred Sands after it ended (Dec 2026). The full sales page — rooms,
 // Stripe links, FAQs, day-by-day — is kept in ./_archive for the next Morocco
 // retreat. Layout and form live in the shared ClosedRetreat component.
 import ClosedRetreat from "@/components/ClosedRetreat";
@@ -7,10 +7,10 @@ export default function MoroccoPage() {
   return (
     <ClosedRetreat
       header={{
-        chip: "2026 circle · closed",
+        chip: "2026 circle · ended",
         title: "Sacred Sands",
         placeAndDates: "Agadir, Morocco · Nov 29 – Dec 5, 2026",
-        tagline: "this one's full. the next one could be yours.",
+        tagline: "this one has ended. the next one could be yours.",
         footnote: "for women to come home to the part of them that's always been whole.",
         photo: { src: "/images/Milky Way Over Ait Benhaddou Village, Morocco.jpeg", alt: "the Milky Way over Ait Benhaddou, Morocco" },
         pinned: { src: "/images/Morocco circle.jpeg", alt: "women sitting in circle at Sacred Sands", caption: "ceremony with the girls" },
@@ -30,7 +30,7 @@ export default function MoroccoPage() {
       signUp={{
         listName: "Sacred Sands list",
         heading: "be first to know when we return to Morocco",
-        body: "bookings are closed for this retreat. leave your name and tell us what's calling you. you'll hear first, before anything is announced.",
+        body: "leave your name and tell us what's calling you. you'll hear first, before anything is announced.",
         interests: [
           { id: "morocco", label: "the next Morocco retreat" },
           { id: "spain", label: "Casa Amor, Spain · June 2027" },
@@ -39,6 +39,7 @@ export default function MoroccoPage() {
         ],
         defaultPicked: ["morocco"],
       }}
+      quoteNames={["Jacqueline", "Nicole", "Christina"]}
       closing="the desert will still be there. so will we."
       compact
     />

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Women's Retreat Morocco: Sacred Sands",
-  description: "Sacred Sands, our 7-day women's retreat near Agadir, Morocco, is full for 2026. Join the list to hear first when we return to Morocco, or see Casa Amor in Spain and Into the Wild in Kenya.",
+  description: "Sacred Sands, our 7-day women's retreat near Agadir, Morocco, ran Nov 29 – Dec 5, 2026. Join the list to hear first when we return to Morocco, or see Casa Amor in Spain and Into the Wild in Kenya.",
   keywords: [
     "women's retreat Morocco",
     "Morocco retreat 2026",
@@ -40,14 +40,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Women's Retreat Morocco 2026 — Sacred Sands | ASHA Experiences",
-    description: "Sacred Sands 2026 is full. Join the list to hear first when we return to Morocco.",
+    description: "Sacred Sands 2026 has ended. Join the list to hear first when we return to Morocco.",
     url: "https://ashaexperiences.com/retreats/morocco",
     images: [{ url: "/images/morocco-hero-v2.png", width: 1920, height: 1080, alt: "Sacred Sands — Women's Retreat Morocco 2026" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Women's Retreat Morocco 2026 | ASHA Experiences",
-    description: "Sacred Sands 2026 is full. Join the list to hear first when we return to Morocco.",
+    description: "Sacred Sands 2026 has ended. Join the list to hear first when we return to Morocco.",
     images: ["/images/morocco-hero-v2.png"],
   },
 };
