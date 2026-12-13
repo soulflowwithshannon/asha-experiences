@@ -42,7 +42,8 @@ Buttons on cream: filled `--color-accent` with `#FFFCF5` text.
 - `--font-cormorant` weights 300–600, italic available — display, quotes, the ASHA wordmark
 - `--font-dm-sans` — all body copy, labels, buttons
 
-Loaded via `next/font` in `src/app/layout.tsx`. Do not add font loading anywhere else.
+Files live in `src/app/fonts`, loaded via `next/font/local` in `src/app/layout.tsx`. Do not switch
+back to `next/font/google` (a failed Google download breaks the deploy) or load fonts anywhere else.
 
 ## Voice
 

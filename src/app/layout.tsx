@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, DM_Serif_Display, Sacramento } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Nav from "@/components/Nav";
@@ -9,34 +9,39 @@ import ContactBubble from "@/components/ContactBubble";
 import SmoothScroll from "@/components/SmoothScroll";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const cormorant = Cormorant_Garamond({
+// Fonts live in ./fonts rather than next/font/google, so a build never depends
+// on reaching Google (a failed download broke the Dec 13, 2026 deploy).
+// Latin subsets only; licences sit beside the files.
+const cormorant = localFont({
   variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/cormorant-garamond.woff2", weight: "300 600", style: "normal" },
+    { path: "./fonts/cormorant-garamond-italic.woff2", weight: "300 600", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
-const dmSans = DM_Sans({
+const dmSans = localFont({
   variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  src: [{ path: "./fonts/dm-sans.woff2", weight: "300 500", style: "normal" }],
 });
 
 // Headings. DM Serif Display ships in one weight only (400); globals.css
 // turns off fake bolding wherever this font is used.
-const headingFont = DM_Serif_Display({
+const headingFont = localFont({
   variable: "--font-heading",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/dm-serif-display.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-serif-display-italic.woff2", weight: "400", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
 // Monoline neon-style script, used only for the Casa Amor (Spain) title.
 // preload: false so other pages never download it.
-const scriptFont = Sacramento({
+const scriptFont = localFont({
   variable: "--font-script",
-  subsets: ["latin"],
-  weight: "400",
+  src: [{ path: "./fonts/sacramento.woff2", weight: "400", style: "normal" }],
   preload: false,
 });
 
