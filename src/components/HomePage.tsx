@@ -218,7 +218,7 @@ function NowBooking() {
       alt: "Into the Wild — Kenya retreat",
       hook: "sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.",
       price: `$6,900 · all-inclusive${SPOTS_LEFT ? ` · ${SPOTS_LEFT} of 10 spots left` : ""}`,
-      small: planOpen ? "11-month payment plan closes december 31" : "",
+      small: planOpen ? "10-month payment plan closes december 31" : "",
       cta: "see the Kenya retreat",
     },
   ];

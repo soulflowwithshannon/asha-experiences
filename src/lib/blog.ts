@@ -40,7 +40,7 @@ const kenyaCta = `
 <p>Our next safari retreat is <strong>Into the Wild</strong>, at Ol Pejeta Conservancy from <strong>November 28 to December 4, 2027</strong>. Seven days, no more than ten women, and both of us, Ashley and Shannon, on the ground with you all week.</p>
 <ul>
 <li><strong>$6,900</strong> for a shared cottage${SPOTS_LEFT ? `, with <strong>${SPOTS_LEFT} of 10 spots left</strong>` : ""}</li>
-<li>hold your spot with a <strong>$1,000 deposit</strong>. book by December 31, 2026 and the rest is 11 monthly payments of $537. after that, we split it evenly over the months that are left</li>
+<li>hold your spot with a <strong>$1,000 deposit</strong>. book by December 31, 2026 and the rest is 10 monthly payments of $590, January to October 2027. after that, we split it evenly over the months that are left</li>
 <li>all payments are non-refundable</li>
 </ul>
 <p><a href="/retreats/kenya">See the week and reserve your spot</a>, or <a href="${CALENDAR_URL}" target="_blank" rel="noopener noreferrer">book a call with us</a> first if you'd rather talk it through.</p>

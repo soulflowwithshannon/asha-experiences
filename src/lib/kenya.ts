@@ -5,6 +5,6 @@
 // count and show just the price.
 export const SPOTS_LEFT = "8";
 
-// The 11-month payment plan is for women who book by December 31, 2026
+// The 10-month payment plan ($1,000 in December, then $590 a month January to October) is for women who book by December 31, 2026
 // (America/New_York). The home page hides its reminder after this moment.
 export const PAYMENT_PLAN_CLOSES = new Date("2027-01-01T00:00:00-05:00");

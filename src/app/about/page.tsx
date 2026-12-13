@@ -391,6 +391,30 @@ export default function AboutPage() {
         ))}
       </section>
 
+      {/* SARA — photographer on most retreats. Add her portrait above the
+          eyebrow once we have one she has approved. */}
+      <section id="sara" style={{ background: "var(--color-bg-page)", borderTop: "0.5px solid var(--color-border)", padding: "72px 32px 80px", scrollMarginTop: 72 }}>
+        <FadeIn>
+          <div style={{ maxWidth: 640, margin: "0 auto", textAlign: "center" }}>
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 14 }}>
+              the magic behind the camera
+            </p>
+            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(32px,4vw,44px)", lineHeight: 1.1, color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 20 }}>
+              meet Sara
+            </h2>
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, lineHeight: 1.7, color: "var(--color-text-body)", marginBottom: 16 }}>
+              Sara is our photographer, our dear friend, and with us on most of our retreats. she gives each woman her own photoshoot, and we love watching what happens in front of her camera: women see how confident and beautiful they are.
+            </p>
+            <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 500, fontSize: "clamp(21px,2.6vw,26px)", lineHeight: 1.35, color: "var(--color-text-headline)", textWrap: "balance", marginBottom: 24 }}>
+              and after the retreat, the photos are yours.
+            </p>
+            <a href="https://instagram.com/saramshoots" target="_blank" rel="noopener noreferrer" style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 600, color: "var(--color-accent)", textDecoration: "none" }}>
+              see her work @saramshoots →
+            </a>
+          </div>
+        </FadeIn>
+      </section>
+
       {/* SECTION 4 — WHAT WE BELIEVE */}
       <section style={{ background: "var(--color-bg-surface)", padding: "96px 48px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>

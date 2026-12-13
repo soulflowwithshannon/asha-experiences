@@ -13,7 +13,7 @@ export function GET() {
   const planOpen = Date.now() < PAYMENT_PLAN_CLOSES.getTime();
   const kenyaSpots = SPOTS_LEFT ? ` ${SPOTS_LEFT} of 10 spots were left at the last update.` : "";
   const kenyaPlan = planOpen
-    ? "Pay in full, or reserve with a $1,000 deposit and pay the rest in 11 monthly payments of $537 (this 11-month plan is for bookings made by December 31, 2026; later bookings split the balance over the months left)."
+    ? "Pay in full, or reserve with a $1,000 deposit in December 2026 and pay the rest in 10 monthly payments of $590, January to October 2027 (this 10-month plan is for bookings made by December 31, 2026; later bookings split the balance over the months left)."
     : "Pay in full, or reserve with a $1,000 deposit and split the balance evenly over the months left before it is due.";
 
   const journal = posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.summary || p.description}`).join("\n");
