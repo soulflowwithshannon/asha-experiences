@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { Fragment, ReactNode } from "react";
 
 const wordVariants = {
   hidden: { opacity: 0, y: 28 },
@@ -31,14 +31,14 @@ export function SplitHeadline({
         style={{ display: "inline" }}
       >
         {words.map((word, i) => (
-          <motion.span
-            key={i}
-            custom={i}
-            variants={wordVariants}
-            style={{ display: "inline-block", marginRight: "0.28em" }}
-          >
-            {word}
-          </motion.span>
+          // a real space between words, so search engines and screen readers
+          // don't read the heading as one long word
+          <Fragment key={i}>
+            {i > 0 && " "}
+            <motion.span custom={i} variants={wordVariants} style={{ display: "inline-block" }}>
+              {word}
+            </motion.span>
+          </Fragment>
         ))}
       </motion.span>
     </Tag>

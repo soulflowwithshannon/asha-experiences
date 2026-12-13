@@ -1,9 +1,11 @@
 // Into the Wild (Kenya 2027): values shown on more than one page.
 
-// Spots left, shown on the Kenya hero and the home page card as
-// "8 of 10 spots left". Update by hand as women book. Set to "" to hide the
-// count and show just the price.
-export const SPOTS_LEFT = "8";
+// How full the retreat is, shown on the Kenya hero, the home page card,
+// the Kenya journal posts and llms.txt as "20% sold". Update SPOTS_SOLD by hand as women book; the percentage follows.
+// Set it to 0 to hide the note and show just the price.
+const SPOTS_TOTAL = 10;
+const SPOTS_SOLD = 2;
+export const SOLD_NOTE = SPOTS_SOLD > 0 ? `${Math.round((SPOTS_SOLD / SPOTS_TOTAL) * 100)}% sold` : "";
 
 // The 10-month payment plan ($1,000 in December, then $590 a month January to October) is for women who book by December 31, 2026
 // (America/New_York). The home page hides its reminder after this moment.

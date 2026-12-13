@@ -1,5 +1,5 @@
 import { posts } from "@/lib/blog";
-import { SPOTS_LEFT, PAYMENT_PLAN_CLOSES } from "@/lib/kenya";
+import { SOLD_NOTE, PAYMENT_PLAN_CLOSES } from "@/lib/kenya";
 
 // /llms.txt: a plain-text summary of the site for AI assistants (ChatGPT,
 // Claude, Perplexity and others). Built at deploy time, so the journal list
@@ -11,7 +11,7 @@ const SITE = "https://ashaexperiences.com";
 
 export function GET() {
   const planOpen = Date.now() < PAYMENT_PLAN_CLOSES.getTime();
-  const kenyaSpots = SPOTS_LEFT ? ` ${SPOTS_LEFT} of 10 spots were left at the last update.` : "";
+  const kenyaSpots = SOLD_NOTE ? ` ${SOLD_NOTE} at the last update.` : "";
   const kenyaPlan = planOpen
     ? "Pay in full, or reserve with a $1,000 deposit in December 2026 and pay the rest in 10 monthly payments of $590, January to October 2027 (this 10-month plan is for bookings made by December 31, 2026; later bookings split the balance over the months left)."
     : "Pay in full, or reserve with a $1,000 deposit and split the balance evenly over the months left before it is due.";

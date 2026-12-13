@@ -7,7 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, useSyncExternalStore, ReactNode } from "react";
-import { PAYMENT_PLAN_CLOSES } from "@/lib/kenya";
+import { PAYMENT_PLAN_CLOSES, SOLD_NOTE } from "@/lib/kenya";
 import FadeIn from "@/components/FadeIn";
 import CallHerHome from "@/components/CallHerHome";
 import { ClipPlayer } from "@/components/VideoPair";
@@ -130,7 +130,7 @@ function KenyaHero() {
   return (
     <section ref={ref} style={{ position: "relative", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
       <motion.div style={{ position: "absolute", inset: "-20%", y }}>
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(45,37,33,0.3), rgba(45,37,33,0.6))", zIndex: 1 }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(45,37,33,0.7), rgba(45,37,33,0.65))", zIndex: 1 }} />
         <Image
           src="/images/Into the Wild Hero.jpg"
           alt="Into the Wild — Ol Pejeta Conservancy, Kenya"
@@ -163,7 +163,7 @@ function KenyaHero() {
           className="hero-rise"
           style={{ animationDuration: "1s", animationDelay: "0.25s", fontFamily: "var(--font-dm-sans)", fontSize: 14, letterSpacing: "0.04em", color: "#E8D5BC", marginTop: 28 }}
         >
-          $6,900 · all-inclusive
+          $6,900 · all-inclusive{SOLD_NOTE && ` · ${SOLD_NOTE}`}
         </p>
         <PlanDeadline>
           <p className="hero-rise" style={{ animationDuration: "1s", animationDelay: "0.28s", fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", color: "#E8D5BC", marginTop: 8 }}>
@@ -636,6 +636,8 @@ export default function KenyaPage() {
               playsInline
               style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "60% center", display: "block", position: "absolute", inset: 0 }}
             >
+              {/* Phones get a 720p, ~1.4 MB cut */}
+              <source src="/videos/Ol Pejeta Sizzle Reel mobile.mp4" type="video/mp4" media="(max-width: 768px)" />
               <source src="/videos/Ol Pejeta Sizzle Reel.mp4" type="video/mp4" />
             </video>
           </div>
@@ -776,7 +778,7 @@ export default function KenyaPage() {
             </FadeIn>
             <FadeIn delay={0.15}>
               <div>
-                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "#9C8E7E", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 24, fontWeight: 700 }}>not included</p>
+                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-muted)", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 24, fontWeight: 700 }}>not included</p>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
                   {([
                     <><strong>flights</strong> to/from Nairobi, Kenya</>,

@@ -30,7 +30,8 @@ Defined in `src/app/globals.css`:
 | `--color-border` | `#E2D8C3` | hairlines |
 | `--color-text-headline` | `#4A3F35` | headings |
 | `--color-text-body` | `#5C4D3F` | body copy |
-| `--color-accent` | `#A67C52` | clay — buttons, eyebrows, links |
+| `--color-text-muted` | `#7A6B58` | dates, small print |
+| `--color-accent` | `#8C6640` | clay — buttons, eyebrows, links |
 
 Dark sections use literals `#2D2521` (bg) and `#F1F0E5` / `#C5AA9B` (text).
 Buttons on cream: filled `--color-accent` with `#FFFCF5` text.
@@ -91,8 +92,8 @@ testimonials video is served from Cloudflare R2.
 - `InTheirWords` — dark testimonial band (Jess quote + testimonial video). Kenya and home.
 - `FadeIn` + `SafeReveal` — wrap a page in `<SafeReveal>` and every FadeIn inside renders
   visible by default, fading only blocks that start below the fold. Home uses it.
-- `src/lib/kenya.ts` — `SPOTS_LEFT` (Kenya hero + home card) and the payment-plan
-  cutoff. Change the spot count there, once.
+- `src/lib/kenya.ts` — `SPOTS_SOLD`, shown as "20% sold" (Kenya hero + home card), and
+  the payment-plan cutoff. Change the spots sold there, once.
 - Home page: `src/app/page.tsx` holds metadata; the page is `src/components/HomePage.tsx`.
 - `RetreatMoments` — home "from our retreats": Ashley's and Shannon's clips around four
   gallery photos. No autoplay: each shows a still poster

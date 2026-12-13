@@ -12,7 +12,7 @@ import { useSyncExternalStore } from "react";
 import FadeIn, { SafeReveal } from "@/components/FadeIn";
 import RetreatMoments from "@/components/RetreatMoments";
 import InTheirWords from "@/components/InTheirWords";
-import { SPOTS_LEFT, PAYMENT_PLAN_CLOSES } from "@/lib/kenya";
+import { SOLD_NOTE, PAYMENT_PLAN_CLOSES } from "@/lib/kenya";
 
 const primaryBtn: React.CSSProperties = {
   display: "inline-block",
@@ -217,7 +217,7 @@ function NowBooking() {
       img: "/images/Into the Wild Hero.jpg",
       alt: "Into the Wild — Kenya retreat",
       hook: "sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.",
-      price: `$6,900 · all-inclusive${SPOTS_LEFT ? ` · ${SPOTS_LEFT} of 10 spots left` : ""}`,
+      price: `$6,900 · all-inclusive${SOLD_NOTE ? ` · ${SOLD_NOTE}` : ""}`,
       small: planOpen ? "10-month payment plan closes december 31" : "",
       cta: "see the Kenya retreat",
     },
