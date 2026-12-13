@@ -391,11 +391,14 @@ export default function AboutPage() {
         ))}
       </section>
 
-      {/* SARA — photographer on most retreats. Add her portrait above the
-          eyebrow once we have one she has approved. */}
+      {/* SARA — photographer on most retreats */}
       <section id="sara" style={{ background: "var(--color-bg-page)", borderTop: "0.5px solid var(--color-border)", padding: "72px 32px 80px", scrollMarginTop: 72 }}>
         <FadeIn>
-          <div style={{ maxWidth: 640, margin: "0 auto", textAlign: "center" }}>
+          <div className="sara-row" style={{ maxWidth: 960, margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, 400px) minmax(0, 1fr)", gap: 64, alignItems: "center" }}>
+            <div style={{ position: "relative", aspectRatio: "4 / 5", borderRadius: 4, overflow: "hidden" }}>
+              <Image src="/images/sara-photographer.jpg" alt="Sara, our retreat photographer, smiling with her camera in hand" fill style={{ objectFit: "cover", objectPosition: "center 40%" }} sizes="(max-width: 860px) 100vw, 400px" />
+            </div>
+            <div>
             <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 14 }}>
               the magic behind the camera
             </p>
@@ -411,8 +414,10 @@ export default function AboutPage() {
             <a href="https://instagram.com/saramshoots" target="_blank" rel="noopener noreferrer" style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 600, color: "var(--color-accent)", textDecoration: "none" }}>
               see her work @saramshoots →
             </a>
+            </div>
           </div>
         </FadeIn>
+        <style>{`@media(max-width:860px){.sara-row{grid-template-columns:minmax(0,1fr)!important;gap:36px!important;max-width:460px!important;text-align:center}}`}</style>
       </section>
 
       {/* SECTION 4 — WHAT WE BELIEVE */}
