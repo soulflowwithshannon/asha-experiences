@@ -408,8 +408,12 @@ export default function AboutPage() {
             <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, lineHeight: 1.7, color: "var(--color-text-body)", marginBottom: 16 }}>
               Sara is our photographer, our dear friend, and with us on most of our retreats. she gives each woman her own photoshoot, and we love watching what happens in front of her camera: women see how confident and beautiful they are.
             </p>
-            <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 500, fontSize: "clamp(21px,2.6vw,26px)", lineHeight: 1.35, color: "var(--color-text-headline)", textWrap: "balance", marginBottom: 24 }}>
+            <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 500, fontSize: "clamp(21px,2.6vw,26px)", lineHeight: 1.35, color: "var(--color-text-headline)", textWrap: "balance", marginBottom: 14 }}>
               and after the retreat, the photos are yours.
+            </p>
+            {/* swap for the retreat names once Sara's 2027 dates are confirmed */}
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.6, color: "var(--color-text-body)", textWrap: "balance", marginBottom: 24 }}>
+              we&apos;ll let you know soon which 2027 retreats she&apos;ll be joining.
             </p>
             <a href="https://instagram.com/saramshoots" target="_blank" rel="noopener noreferrer" style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 600, color: "var(--color-accent)", textDecoration: "none" }}>
               see her work @saramshoots →
