@@ -425,10 +425,10 @@ export default function AboutPage() {
       </section>
 
       {/* SECTION 4 — WHAT WE BELIEVE */}
-      <section style={{ background: "var(--color-bg-surface)", padding: "96px 48px" }}>
+      <section className="beliefs-section" style={{ background: "var(--color-bg-surface)", padding: "64px 48px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <FadeIn>
-            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 56 }}>
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 36 }}>
               what we believe
             </p>
           </FadeIn>
@@ -441,16 +441,16 @@ export default function AboutPage() {
                     style={{
                       fontFamily: "var(--font-heading)",
                       fontSize: "clamp(20px,2.2vw,25px)",
-                      lineHeight: 1.25,
+                      lineHeight: 1.15,
                       color: "var(--color-text-headline)",
                       fontWeight: 700,
-                      marginBottom: 16,
+                      marginBottom: 12,
                       textWrap: "balance",
                     }}
                   >
                     {b.statement}
                   </p>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.8, color: "var(--color-text-body)" }}>{b.body}</p>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.55, color: "var(--color-text-body)" }}>{b.body}</p>
                 </div>
               </FadeIn>
             ))}
@@ -468,13 +468,8 @@ export default function AboutPage() {
           <SplitHeadline
             text="you were made for more than just surviving"
             as="h2"
-            style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,4vw,38px)", color: "#F1F0E5", fontWeight: 700, marginBottom: 22, textWrap: "balance", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}
+            style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,4vw,38px)", color: "#F1F0E5", fontWeight: 700, marginBottom: 36, textWrap: "balance", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}
           />
-          <FadeIn delay={0.3}>
-            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.45, color: "#E8D5BC", marginBottom: 36 }}>
-              there is no team. it&apos;s the two of us — we answer the emails, we plan the itineraries, and we&apos;re the ones on the ground with you for the whole week.
-            </p>
-          </FadeIn>
           <FadeIn delay={0.4}>
             <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
               <a href="/retreats/kenya" style={{ display: "inline-block", padding: "14px 32px", border: "1px solid #C39E88", background: "rgba(195,158,136,0.25)", color: "#F1F0E5", fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: "0.04em", textDecoration: "none" }}>
@@ -504,7 +499,8 @@ export default function AboutPage() {
           .guide-row { grid-template-columns: 1fr !important; }
           .guide-photo { order: 1 !important; min-height: 0 !important; height: 125vw; }
           .guide-text { order: 2 !important; padding: 44px 24px 64px !important; }
-          .beliefs { grid-template-columns: 1fr !important; gap: 36px !important; }
+          .beliefs { grid-template-columns: 1fr !important; gap: 28px !important; }
+          .beliefs-section { padding: 52px 24px !important; }
         }
       `}</style>
     </main>
