@@ -93,7 +93,7 @@ testimonials video is served from Cloudflare R2.
 - `InTheirWords` — dark testimonial band (Jess quote + testimonial video). Kenya and home.
 - `FadeIn` + `SafeReveal` — wrap a page in `<SafeReveal>` and every FadeIn inside renders
   visible by default, fading only blocks that start below the fold. Home uses it.
-- `src/lib/kenya.ts` — `SPOTS_SOLD`, shown as "20% sold" (Kenya hero + home card), and
+- `src/lib/kenya.ts` — `SPOTS_SOLD`, shown as "30% sold" (Kenya hero + home card), and
   the payment-plan cutoff. Change the spots sold there, once.
 - Home page: `src/app/page.tsx` holds metadata; the page is `src/components/HomePage.tsx`.
 - `RetreatMoments` — home "from our retreats": Ashley's and Shannon's clips around four
