@@ -32,7 +32,7 @@ Instagram: https://instagram.com/asha_experiences
 
 - 6 days / 5 nights in a shared summer house near Vejer de la Frontera, a small white town close to the beaches of the Costa de la Luz.
 - Up to 10 women; most come solo.
-- Daily yoga, somatic work, journaling and sound baths with Ashley and Shannon; beach picnics; a sunset horseback ride on the beach; a flamenco class and live show in Vejer; candlelit dinners in the garden; free time every afternoon.
+- Daily yoga, somatic work, journaling and sound baths with Ashley and Shannon; beach picnics; a sunset horseback ride on the beach; a flamenco class and live show in Vejer; a bikini-making workshop; candlelit dinners in the garden; free time every afternoon.
 - Price per person, all-inclusive: $3,200 (the main character suite, private room), $2,700 (the bestie suite, shared twin room) or $2,000 (the hideaway, bunk cabin that sleeps up to 3).
 - Payment: pay in full, or reserve with a $500 deposit. The balance is due May 16, 2027.
 - Included: accommodation, all meals, every activity, and all transport during the week, including group airport transfers on June 15 and June 20. The arrival airport is still being chosen between Jerez (XRY), Seville (SVQ) and Málaga (AGP), based on where guests are flying from, and will be confirmed before guests book flights.

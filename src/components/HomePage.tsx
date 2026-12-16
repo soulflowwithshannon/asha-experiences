@@ -202,8 +202,9 @@ function NowBooking() {
       title: "Casa Amor",
       where: "Vejer de la Frontera, Spain",
       dates: "June 15 – 20, 2027",
-      img: "/images/casa amor pool.jpg",
-      alt: "the saltwater pool at the Casa Amor summer house in Spain",
+      img: "/images/spain pool party.jpeg",
+      alt: "a group of women splashing and laughing in a turquoise pool under pink bougainvillea",
+      pos: "center 55%",
       hook: "five nights in a summer house near the white town of Vejer, with candlelit garden dinners, beach picnics and flamenco.",
       price: "from $2,000 · all-inclusive",
       small: "a $500 deposit holds your spot",
@@ -214,8 +215,9 @@ function NowBooking() {
       title: "Into the Wild",
       where: "Ol Pejeta Conservancy, Kenya",
       dates: "Nov 28 – Dec 4, 2027",
-      img: "/images/Into the Wild Hero.jpg",
-      alt: "Into the Wild — Kenya retreat",
+      img: "/images/safari group.jpeg",
+      alt: "a group of women sitting and standing on top of a safari jeep in the savanna at golden hour",
+      pos: "center 48%",
       hook: "sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.",
       price: `$6,900 · all-inclusive${SOLD_NOTE ? ` · ${SOLD_NOTE}` : ""}`,
       small: planOpen ? "10-month payment plan closes december 31" : "",
@@ -234,7 +236,7 @@ function NowBooking() {
             <FadeIn key={t.href} delay={i * 0.1}>
               <div style={{ background: "var(--color-bg-page)", border: "0.5px solid var(--color-border)", borderRadius: 4, overflow: "hidden", height: "100%", display: "flex", flexDirection: "column" }}>
                 <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
-                  <Image src={t.img} alt={t.alt} fill style={{ objectFit: "cover", objectPosition: "center" }} sizes="(max-width: 768px) 100vw, 560px" />
+                  <Image src={t.img} alt={t.alt} fill style={{ objectFit: "cover", objectPosition: t.pos ?? "center" }} sizes="(max-width: 768px) 100vw, 560px" />
                 </div>
                 <div style={{ padding: "32px 32px 36px", display: "flex", flexDirection: "column", flex: 1 }} className="now-copy">
                   <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,3vw,34px)", color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 8 }}>{t.title}</h3>

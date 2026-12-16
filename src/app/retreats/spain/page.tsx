@@ -130,6 +130,49 @@ function SpainHero() {
   );
 }
 
+/* a drifting "summer camera roll" under the marquee: mood photos, kept small */
+const rollPhotos: { src: string; alt: string }[] = [
+  { src: "/images/spain-pool-floats-pink.jpg", alt: "women lounging on pink floats in a turquoise pool" },
+  { src: "/images/spain-spritz-cheers.jpg", alt: "hands raising orange spritzes over a table of fruit" },
+  { src: "/images/spain-tropical-fruit.jpg", alt: "halved papaya, dragon fruit and passion fruit" },
+  { src: "/images/spain-beach-cartwheels.jpg", alt: "friends doing cartwheels on the sand at sunset" },
+  { src: "/images/spain-sea-floats-sunset.jpg", alt: "women carrying bright floats into the sea at sunset" },
+  { src: "/images/spain-cocktail-umbrellas.jpg", alt: "cocktails with paper umbrellas held up over a pool" },
+  { src: "/images/spain-fruit-market.jpg", alt: "a market stall piled with dragon fruit, papaya and oranges" },
+  { src: "/images/spain-swimming-in-waves.jpg", alt: "friends swimming out through the waves on a sunny day" },
+  { src: "/images/spain-acai-bowls-cheers.jpg", alt: "friends in bikinis toasting with fruit bowls" },
+  { src: "/images/spain-beach-bags-crochet.jpg", alt: "crochet beach bags, shells and sandals hanging by the door" },
+  { src: "/images/spain-sea-floats-group.jpg", alt: "friends floating on colourful rings in calm water" },
+  { src: "/images/spain-beach-picnic-friends.jpg", alt: "a group of women picnicking on white sand by turquoise water" },
+];
+
+function CameraRoll() {
+  const strip = (dup: boolean) =>
+    rollPhotos.map((p, i) => (
+      <div key={(dup ? "b" : "a") + p.src} className="amor-roll-tile" style={{ flexShrink: 0, background: "#fff", padding: 6, borderRadius: 4, boxShadow: "0 6px 18px rgba(36,23,42,0.12)", transform: `rotate(${i % 2 ? 2 : -2}deg)` }}>
+        <div style={{ position: "relative", width: "var(--roll-size)", height: "var(--roll-size)", overflow: "hidden", borderRadius: 2 }}>
+          <Image src={p.src} alt={dup ? "" : p.alt} fill sizes="200px" style={{ objectFit: "cover" }} />
+        </div>
+      </div>
+    ));
+  return (
+    <div className="amor-roll-wrap" style={{ background: "var(--color-bg-page)", overflow: "hidden", padding: "28px 0 20px" }}>
+      <div className="amor-roll" style={{ display: "flex", gap: 20, width: "max-content" }}>
+        {strip(false)}
+        <div aria-hidden="true" style={{ display: "contents" }}>{strip(true)}</div>
+      </div>
+      <style>{`
+        .amor-roll-wrap { --roll-size: 180px; }
+        @keyframes amor-roll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 10px)); } }
+        .amor-roll { animation: amor-roll 70s linear infinite; }
+        .amor-roll-wrap:hover .amor-roll { animation-play-state: paused; }
+        @media (max-width: 640px) { .amor-roll-wrap { --roll-size: 132px; } .amor-roll { gap: 14px !important; } }
+        @media (prefers-reduced-motion: reduce) { .amor-roll { animation: none; } .amor-roll-wrap { overflow-x: auto; } }
+      `}</style>
+    </div>
+  );
+}
+
 function Marquee() {
   const items = ["summer house life", "saltwater pool", "flamenco in Vejer", "candlelit garden dinners", "beach picnics", "sunset horseback rides", "sound baths", "women who feel like old friends"];
   const row = items.map((t) => (
@@ -185,26 +228,27 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "beach days",
     body: <>picnics on the sand with blankets, baskets and <em>a playlist we build together</em>.</>,
     why: "you remember what it feels like to play.",
-    photo: "waves rolling into a rocky cove on the Costa de la Luz near Vejer at golden hour",
-    img: "/images/spain cove beach.jpg",
+    photo: "two women on the sand with pink-and-white striped floats under big golden clouds",
+    img: "/images/spain-pink-floats-clouds.jpg",
+    imgPos: "center 55%",
   },
   {
     when: "golden hour",
     title: "feel it all",
     body: <>a sunset horseback ride along the beach. another night, a flamenco class and a live show in Vejer.</>,
     why: "joy and fire get to live in your body again.",
-    photo: "three riders on horseback along the beach at sunset, silhouetted against the sun",
-    img: "/images/spain horses sunset.jpg",
-    imgPos: "center 60%",
+    photo: "a flamenco dancer mid-spin in a golden ruffled dress",
+    img: "/images/spain-flamenco-dancer.jpg",
+    imgPos: "center 74%",
   },
   {
     when: "evening",
     title: "the long table",
     body: <>dinner by candlelight in the garden, with women who already feel like old friends.</>,
     why: "you're met, without having to explain yourself.",
-    photo: "a candlelit dinner table with pink flowers, bread, fruit and glasses of bubbly",
-    img: "/images/spain garden table.jpeg",
-    imgPos: "center 45%",
+    photo: "a long dinner table glowing under string lights in a garden at dusk",
+    img: "/images/spain-garden-long-table-dusk.jpg",
+    imgPos: "center 60%",
     light: true,
   },
   {
@@ -212,9 +256,9 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "let it go",
     body: <>sound baths under the stars, to release what you came here to put down.</>,
     why: "you leave lighter than you arrived.",
-    photo: "singing bowls, mats and blankets laid out on the sand at sunset",
-    img: "/images/spain sound bath.jpeg",
-    imgPos: "center 72%",
+    photo: "women gathered on blankets on the sand under string lights at night",
+    img: "/images/spain-beach-dinner-string-lights.jpg",
+    imgPos: "center 60%",
     light: true,
   },
 ];
@@ -277,7 +321,10 @@ function DayTimeline() {
 
         {/* sisterhood close, on the night sky */}
         <FadeIn delay={0.1}>
-          <div style={{ marginTop: 72, textAlign: "center" }}>
+          <div className="amor-sister" style={{ position: "relative", marginTop: 72, textAlign: "center", borderRadius: 24, overflow: "hidden", padding: "64px 24px 60px", boxShadow: `0 0 0 1px rgba(255,214,236,0.18), 0 0 40px rgba(255,79,174,0.25)` }}>
+            <Image src="/images/spain-candlelit-picnic-flower-crowns.jpg" alt="" fill sizes="(max-width: 1000px) 100vw, 1000px" style={{ objectFit: "cover", objectPosition: "center 45%" }} />
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 50% 35%, rgba(36,23,42,0.55), rgba(36,23,42,0.85) 75%)` }} />
+            <div style={{ position: "relative" }}>
             <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(44px,7vw,72px)", color: "#FFF4FA", lineHeight: 1.1, textShadow: neonGlow, marginBottom: 32 }}>and through it all, sisterhood</p>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 auto", display: "inline-block", textAlign: "left", fontFamily: "var(--font-dm-sans)", fontSize: "clamp(14.5px,1.6vw,16px)", color: "#F6DDEA", lineHeight: 1.3 }}>
               {([["👯‍♀️", "women beside you."], ["🕯️", "truth in the room."], ["😂", "laughter that opens the body."], ["🫶", "the relief of not having to explain yourself."], ["💗", "the relief of being met."]] as const).map(([e, t], i) => (
@@ -287,6 +334,7 @@ function DayTimeline() {
                 </li>
               ))}
             </ul>
+            </div>
           </div>
         </FadeIn>
       </div>
@@ -663,6 +711,9 @@ function MeetSection() {
 function ClosingBand() {
   return (
     <section style={{ position: "relative", overflow: "hidden", padding: "72px 24px", textAlign: "center", background: `radial-gradient(ellipse at 15% 20%, rgba(189,235,218,0.25), transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(255,79,174,0.3), transparent 55%), ${AMOR.night}` }}>
+      <Image src="/images/spain-beach-dinner-umbrellas.jpg" alt="" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 60%" }} />
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 15% 20%, rgba(189,235,218,0.18), transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(255,79,174,0.3), transparent 55%), rgba(36,23,42,0.8)` }} />
+      <div style={{ position: "relative" }}>
       <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><NeonHeart size={48} className="amor-flicker" /></div>
       <p className="amor-flicker amor-seat" style={{ fontFamily: "var(--font-script)", fontSize: "clamp(48px,8vw,88px)", color: "#FFF4FA", lineHeight: 1.05, textShadow: neonGlow, marginBottom: 16 }}>
         <span className="amor-seat-line">your seat at the table</span>{" "}<span className="amor-seat-line">is waiting</span>
@@ -673,6 +724,7 @@ function ClosingBand() {
       </p>
       <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
         <a href="#rooms" className="amor-btn" style={pillStyle("pink")}>reserve your spot</a>
+      </div>
       </div>
       {/* phones: the headline sits on two even lines, with more air around the tagline */}
       <style>{`@media(max-width:560px){.amor-seat{font-size:44px!important;line-height:1.15!important;margin-bottom:28px!important}.amor-seat-line{display:block;white-space:nowrap}.amor-close-tag{margin-bottom:20px!important}}`}</style>
@@ -776,6 +828,7 @@ export default function SpainPage() {
       {/* HERO */}
       <SpainHero />
       <Marquee />
+      <CameraRoll />
       <AmorStyles />
 
       {/* INVITATION */}
@@ -813,25 +866,15 @@ export default function SpainPage() {
         </div>
       </section>
 
-      {/* FEATURE IMAGE */}
-      <section style={{ background: "var(--color-bg-page)", padding: "0 32px 56px" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          {/* ASHA past retreat (Return to Love). Mood, not taken in Spain. */}
-          <div style={{ position: "relative", aspectRatio: "4/3", borderRadius: 18, overflow: "hidden", boxShadow: "0 12px 32px rgba(36,23,42,0.12)" }}>
-            <Image src="/images/ReturnToLove girls group.jpg" alt="a group of women in white arm in arm, laughing under string lights" fill sizes="(max-width: 900px) 100vw, 900px" style={{ objectFit: "cover", objectPosition: "center 35%" }} />
-          </div>
-        </div>
-      </section>
-
       {/* A DAY AT CASA AMOR (replaces "how do we support that") */}
       <DayTimeline />
 
       {/* THE LOCATION */}
       <section style={{ background: "var(--color-bg-surface)", padding: "60px 48px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center", maxWidth: 1280, margin: "0 auto" }} className="stay-grid">
-          {/* Vejer de la Frontera lane with bougainvillea, church tower behind. */}
+          {/* Vejer de la Frontera: whitewashed lane under the brick arches, the white town beyond. */}
           <div style={{ position: "relative", aspectRatio: "4/5", borderRadius: 18, overflow: "hidden", boxShadow: "0 12px 32px rgba(36,23,42,0.15)" }}>
-            <Image src="/images/vejer bougainvillea lane.jpg" alt="a whitewashed lane in Vejer de la Frontera with red bougainvillea, an old street lamp and the church tower behind" fill sizes="(max-width: 768px) 100vw, 640px" style={{ objectFit: "cover", objectPosition: "center" }} />
+            <Image src="/images/vejer-arches.jpg" alt="a whitewashed lane in Vejer de la Frontera running under old brick arches, with the white town beyond" fill sizes="(max-width: 768px) 100vw, 640px" style={{ objectFit: "cover", objectPosition: "center 45%" }} />
           </div>
           <div style={{ maxWidth: 512 }}>
             <FadeIn><p className="eyebrow-accent" style={{ marginBottom: 16, fontWeight: 700 }}>your European summer is calling</p></FadeIn>
@@ -904,6 +947,7 @@ export default function SpainPage() {
               <><strong>daily yoga, somatic work, journaling and sound baths</strong> with Shannon and Ashley</>,
               <><strong>the Casa Amor pool club</strong>: music, mocktails and lazy afternoons</>,
               <>a <strong>movie night</strong> under the stars. <em>snacks very much included.</em></>,
+              <>a <strong>bikini-making workshop</strong>. <em>yes, really. it&apos;s as fun as it sounds.</em></>,
               <><strong>all transportation</strong> during the week, <em>including airport transfers</em></>,
               <>a <strong>welcome bag</strong> <em>and a few surprises along the way</em></>,
               <>a house full of women who&apos;ll feel like <em>old friends by day two</em></>,
