@@ -171,24 +171,24 @@ function KenyaHero() {
           </p>
         </PlanDeadline>
         <div className="hero-rise kenya-hero-btns" style={{ animationDuration: "1s", animationDelay: "0.3s", marginTop: 40, display: "flex", gap: 14, justifyContent: "center", alignItems: "center" }}>
-          <a
-            href="#week"
-            style={{ display: "inline-block", padding: "14px 36px", background: "rgba(195,158,136,0.85)", border: "1px solid #C39E88", color: "#2D2521", fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: "0.04em", textDecoration: "none", fontWeight: 500, transition: "background 0.3s ease" }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "#C39E88")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(195,158,136,0.85)")}
-          >
-            see the week ↓
-          </a>
           {/* STRIPE LINK: cottage - $1,000 deposit (same link as the rooms section) */}
           <a
             href="https://buy.stripe.com/aFa7sMdUc9RP2qK3iS0sU03"
             target="_blank"
             rel="noopener noreferrer"
+            style={{ display: "inline-block", padding: "14px 36px", background: "rgba(195,158,136,0.85)", border: "1px solid #C39E88", color: "#2D2521", fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: "0.04em", textDecoration: "none", fontWeight: 500, transition: "background 0.3s ease" }}
+            onMouseEnter={(e) => (e.currentTarget.style.background = "#C39E88")}
+            onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(195,158,136,0.85)")}
+          >
+            hold my spot — $1,000
+          </a>
+          <a
+            href="#week"
             style={{ display: "inline-block", padding: "14px 36px", background: "rgba(45,37,33,0.35)", border: "1px solid #E8D5BC", color: "#F1F0E5", fontFamily: "var(--font-dm-sans)", fontSize: 13, letterSpacing: "0.04em", textDecoration: "none", fontWeight: 500, transition: "background 0.3s ease" }}
             onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(45,37,33,0.6)")}
             onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(45,37,33,0.35)")}
           >
-            hold my spot — $1,000
+            see the week ↓
           </a>
         </div>
         <style>{`@media(max-width:560px){.kenya-hero-btns{flex-direction:column!important;align-items:stretch!important;max-width:300px;margin-left:auto;margin-right:auto}.kenya-hero-btns a{text-align:center}}`}</style>
@@ -222,7 +222,7 @@ function FAQItem({ question, answer }: { question: string; answer: ReactNode }) 
         transition={{ duration: 0.35, ease: "easeInOut" }}
         style={{ overflow: "hidden" }}
       >
-        <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.8, paddingBottom: 24 }}>
+        <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, paddingBottom: 24 }}>
           {answer}
         </div>
       </motion.div>
@@ -407,8 +407,7 @@ function KenyaStillDeciding() {
   const row: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, padding: "12px 0", borderTop: "1px dashed var(--color-border)" };
   return (
     <FadeIn>
-      <GuestQuote text="It felt scary yet right, so I just booked." name="Jacqueline" style={{ maxWidth: 420, margin: "64px auto 0" }} />
-      <div style={{ maxWidth: 520, margin: "32px auto 0", textAlign: "center", background: "var(--color-bg-page)", borderRadius: 24, padding: "28px 28px 20px", boxShadow: "0 0 0 1px var(--color-border), 0 14px 34px rgba(74,63,53,0.08)" }}>
+      <div style={{ maxWidth: 520, margin: "64px auto 0", textAlign: "center", background: "var(--color-bg-page)", borderRadius: 24, padding: "28px 28px 20px", boxShadow: "0 0 0 1px var(--color-border), 0 14px 34px rgba(74,63,53,0.08)" }}>
         <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 500, fontSize: "clamp(30px,4vw,38px)", color: "var(--color-text-headline)", lineHeight: 1.1, marginBottom: 8 }}>still deciding?</p>
         <p style={{ ...row, marginTop: 10 }}><strong>look back</strong> through <a href="#week" style={link}>the week</a> and <a href="#stories" style={link}>what the women said</a></p>
         <p style={row}><strong>book a call, ask us anything, or hear it from someone who&apos;s been</strong><br /><a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" style={link}>book a call →</a> <span aria-hidden="true">·</span> <Link href="/contact?retreat=Kenya#send" style={link}>email us →</Link></p>
@@ -456,7 +455,12 @@ function MeetSection() {
 function StickyBookBar() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.8);
+    // hidden past the hero's first screen, and while the booking card's own buttons are on screen
+    const onScroll = () => {
+      const card = document.querySelector(".cottage-card")?.getBoundingClientRect();
+      const cardInView = !!card && card.top < window.innerHeight && card.bottom > 0;
+      setShow(window.scrollY > window.innerHeight * 0.8 && !cardInView);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -478,7 +482,7 @@ export default function KenyaPage() {
 
       {/* SECTION 2 — INVITATION */}
       <section id="invitation" style={{ background: "var(--color-bg-page)", padding: "80px 32px" }}>
-        <div style={{ maxWidth: 520, margin: "0 auto", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.9 }}>
+        <div style={{ maxWidth: 520, margin: "0 auto", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7 }}>
           <StaggerBlock>
             <StaggerChild>
               <p style={{ marginBottom: 28 }}>
@@ -650,7 +654,7 @@ export default function KenyaPage() {
                 </h2>
               </FadeIn>
               <FadeIn delay={0.2}>
-                <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.8, display: "flex", flexDirection: "column", gap: 20 }}>
+                <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, display: "flex", flexDirection: "column", gap: 20 }}>
                   <p>
                     picture <strong>90,000 acres</strong> at the base of <strong>Mount Kenya</strong>. open plains, acacia woodlands, <em>the big 5 roaming outside your door</em>, and night skies that make the rest of the world feel very far away.
                   </p>
@@ -696,7 +700,8 @@ export default function KenyaPage() {
       <TypicalDay />
 
       {/* SECTION 4b — PHOTO GALLERY STRIP */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", height: 560 }}>
+      {/* phones: a swipeable row, one photo at a time, instead of three thin slices */}
+      <div className="kenya-strip" aria-label="photos from the retreat" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", height: 440 }}>
         {[
           { src: "/images/lion 2.jpeg", alt: "Lion", pos: "center" },
           { src: "/images/Untitled design.png", alt: "Into the Wild", pos: "center" },
@@ -704,19 +709,21 @@ export default function KenyaPage() {
         ].map((img) => (
           <motion.div
             key={img.src}
+            className="kenya-strip-photo"
             style={{ position: "relative", overflow: "hidden" }}
             whileHover={{ scale: 1.03 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
           >
-            <Image src={img.src} alt={img.alt} fill style={{ objectFit: "cover", objectPosition: img.pos, transition: "transform 0.6s ease" }} sizes="33vw" />
+            <Image src={img.src} alt={img.alt} fill style={{ objectFit: "cover", objectPosition: img.pos, transition: "transform 0.6s ease" }} sizes="(max-width: 640px) 86vw, 33vw" />
           </motion.div>
         ))}
+        <style>{`@media(max-width:640px){.kenya-strip{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:86%;gap:6px;height:420px!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.kenya-strip::-webkit-scrollbar{display:none}.kenya-strip-photo{scroll-snap-align:start;border-radius:4px}}`}</style>
       </div>
 
       {/* SECTION 4c — THE POEM, its own pause after the photos */}
       <section style={{ background: "var(--color-bg-page)", padding: "88px 32px" }}>
         <FadeIn delay={0.15}>
-          <div style={{ maxWidth: 560, margin: "0 auto", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.9, display: "flex", flexDirection: "column", gap: 20 }}>
+          <div style={{ maxWidth: 560, margin: "0 auto", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7, display: "flex", flexDirection: "column", gap: 20 }}>
             <p>
               <strong>Into the Wild gives you back what the noise took.</strong>
             </p>
@@ -825,10 +832,10 @@ export default function KenyaPage() {
                 <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: "clamp(24px,3vw,32px)", lineHeight: 1.3, color: "var(--color-text-headline)", marginBottom: 20 }}>
                   canvas walls, a wraparound verandah, and the plains waking up outside your door.
                 </p>
-                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.8, marginBottom: 14 }}>
+                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, marginBottom: 14 }}>
                   <em>while solo occupancy is not available due to limited capacity, every cottage is beautifully designed and thoughtfully appointed.</em>
                 </p>
-                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.8 }}>
+                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6 }}>
                   <strong>book with a friend</strong> or be paired with a like-minded woman in your group.
                 </p>
               </div>
@@ -874,7 +881,7 @@ export default function KenyaPage() {
                 {/* Right — details */}
                 <div style={{ display: "flex", flexDirection: "column", paddingTop: 12 }}>
                   <h3 style={{ fontFamily: "var(--font-heading)", fontSize: 34, color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 10, lineHeight: 1.1 }}>the cottage</h3>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 18 }}>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "color-mix(in srgb, var(--color-accent) 70%, #2D2521)", fontWeight: 600, marginBottom: 18 }}>
                     two bedrooms · two women per room · your own bed
                   </p>
                   {/* three short points instead of two paragraphs */}
@@ -891,7 +898,7 @@ export default function KenyaPage() {
                     ))}
                   </ul>
                   <div style={{ marginBottom: 28 }}>
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "var(--color-accent)", letterSpacing: "0.07em", textTransform: "uppercase", fontWeight: 600, marginBottom: 12 }}>all cottages include</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "color-mix(in srgb, var(--color-accent) 70%, #2D2521)", letterSpacing: "0.07em", textTransform: "uppercase", fontWeight: 600, marginBottom: 12 }}>all cottages include</p>
                     <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                       {[
                         { text: "ensuite bathrooms with walk-in showers", icon: Shower },
@@ -925,7 +932,7 @@ export default function KenyaPage() {
                             <span style={{ fontWeight: 600, whiteSpace: "nowrap" }}>{what}</span>
                           </div>
                         ))}
-                        <p style={{ fontSize: 12.5, fontWeight: 600, color: "var(--color-accent)", paddingTop: 7, borderTop: "0.5px solid var(--color-border)" }}>book by december 31 to get the 10-month plan</p>
+                        <p style={{ fontSize: 13, fontWeight: 600, color: "color-mix(in srgb, var(--color-accent) 70%, #2D2521)", paddingTop: 7, borderTop: "0.5px solid var(--color-border)" }}>book by december 31 to get the 10-month plan</p>
                       </div>
                     </PlanDeadline>
                     <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12.5, fontStyle: "italic", color: "var(--color-text-body)", marginBottom: 20 }}>everything but your flight and a few small extras</p>
@@ -939,7 +946,8 @@ export default function KenyaPage() {
                         reserve with $1,000 deposit →
                       </a>
                     </div>
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, color: "var(--color-text-body)", textAlign: "center", marginTop: 14, fontStyle: "italic" }}>all payments are non-refundable<br />balance due 30 days prior to the retreat</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, lineHeight: 1.5, color: "var(--color-text-body)", textAlign: "center", marginTop: 14, fontStyle: "italic" }}>all payments are non-refundable<br />balance due 30 days prior to the retreat</p>
+                    <GuestQuote text="It felt scary yet right, so I just booked." name="Jacqueline" accent="color-mix(in srgb, var(--color-accent) 70%, #2D2521)" style={{ margin: "24px 0 0" }} />
                   </div>
                 </div>
               </motion.div>
@@ -965,7 +973,7 @@ export default function KenyaPage() {
           <FadeIn>
             <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11, color: "var(--color-accent)", letterSpacing: "0.12em", textTransform: "uppercase", textAlign: "center", marginBottom: 16 }}>everything you need to know</p>
             <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 56 }}>
-              Questions
+              questions
             </h2>
           </FadeIn>
           <FadeIn delay={0.1}>

@@ -61,7 +61,7 @@ export default function CallHerHome({
                 textAlign: "center",
                 maxWidth: 620,
                 margin: "0 auto 72px",
-                lineHeight: 1.8,
+                lineHeight: 1.5,
                 textWrap: "balance",
               }}
             >
@@ -129,7 +129,7 @@ export default function CallHerHome({
                       fontFamily: "var(--font-dm-sans)",
                       fontSize: 15,
                       color: "var(--color-text-body)",
-                      lineHeight: 1.85,
+                      lineHeight: 1.6,
                       marginBottom: 22,
                     }}
                   >
