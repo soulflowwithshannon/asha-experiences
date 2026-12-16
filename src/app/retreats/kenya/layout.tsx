@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Women's Safari Retreat Kenya 2027 — 7 Days in the Wild",
-  description: "Imagine waking up to elephants outside your door. A 7-day all-inclusive women's retreat in Kenya's Ol Pejeta Conservancy — yoga, sound healing, wildlife, ceremony, and sisterhood. Limited spots.",
+  description: "A 7-day, all-inclusive women's safari retreat in Ol Pejeta Conservancy, Kenya, Nov 28 – Dec 4, 2027. Daily game drives, yoga and ceremony with 10 women. $6,900, payment plan available.",
   keywords: [
     "women's safari retreat",
     "all-inclusive women's retreat Kenya",

@@ -202,9 +202,9 @@ function NowBooking() {
       title: "Casa Amor",
       where: "Vejer de la Frontera, Spain",
       dates: "June 15 – 20, 2027",
-      img: "/images/spain pool party.jpeg",
-      alt: "a group of women splashing and laughing in a turquoise pool under pink bougainvillea",
-      pos: "center 55%",
+      img: "/images/spain-sea-floats-group.jpg",
+      alt: "a group of friends floating on colourful rings in calm sea water",
+      pos: "center 72%",
       hook: "five nights in a summer house near the white town of Vejer, with candlelit garden dinners, beach picnics and flamenco.",
       price: "from $2,000 · all-inclusive",
       small: "a $500 deposit holds your spot",
@@ -215,9 +215,9 @@ function NowBooking() {
       title: "Into the Wild",
       where: "Ol Pejeta Conservancy, Kenya",
       dates: "Nov 28 – Dec 4, 2027",
-      img: "/images/safari group.jpeg",
-      alt: "a group of women sitting and standing on top of a safari jeep in the savanna at golden hour",
-      pos: "center 48%",
+      img: "/images/lion 2.jpeg",
+      alt: "a safari jeep with guests watching a lion resting by a waterhole",
+      pos: "center 50%",
       hook: "sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.",
       price: `$6,900 · all-inclusive${SOLD_NOTE ? ` · ${SOLD_NOTE}` : ""}`,
       small: planOpen ? "10-month payment plan closes december 31" : "",
@@ -378,9 +378,9 @@ function TwoOfUs() {
 
 // photos match the cards on /retreats
 const nextUp = [
-  { href: "/retreats/spain", label: "Spain, June 2027", title: "Casa Amor", cta: "see the retreat", img: "/images/Vejer de la Frontera.jpeg", alt: "the white town of Vejer de la Frontera", position: "center 60%" },
-  { href: "/retreats/kenya", label: "Kenya, November 2027", title: "Into the Wild", cta: "see the retreat", img: "/images/Into the Wild Hero.jpg", alt: "the savannah at Ol Pejeta, Kenya" },
-  { href: "/retreats/custom", title: "your own retreat", line: "for your friends, your team or your community.", cta: "design yours", img: "/images/Mexican jungle.jpeg", alt: "sunlight through tall palms on a jungle path" },
+  { href: "/retreats/spain", label: "Spain, June 2027", title: "Casa Amor", cta: "see the retreat", img: "/images/spain-sea-floats-group.jpg", alt: "a group of friends floating on colourful rings in calm sea water", position: "center 72%" },
+  { href: "/retreats/kenya", label: "Kenya, November 2027", title: "Into the Wild", cta: "see the retreat", img: "/images/lion 2.jpeg", alt: "a safari jeep with guests watching a lion resting by a waterhole", position: "center 50%" },
+  { href: "/retreats/custom", title: "your own retreat", line: "for your friends, your team or your community.", cta: "design yours", img: "/images/group arm raise.jpg", alt: "a circle of women holding hands and raising their arms together under the trees", position: "center 40%" },
 ];
 
 function WhatsNext() {

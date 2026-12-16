@@ -61,9 +61,9 @@ const retreats: Retreat[] = [
     status: "now booking",
     href: "/retreats/spain",
     cta: "see the retreat",
-    image: "/images/spain pool party.jpeg",
-    alt: "a group of women splashing and laughing in a turquoise pool under pink bougainvillea",
-    position: "center 55%",
+    image: "/images/spain-sea-floats-group.jpg",
+    alt: "a group of friends floating on colourful rings in calm sea water",
+    position: "center 72%",
   },
   {
     name: "Into the Wild",
@@ -73,9 +73,9 @@ const retreats: Retreat[] = [
     status: "now booking",
     href: "/retreats/kenya",
     cta: "see the retreat",
-    image: "/images/safari group.jpeg",
-    alt: "a group of women sitting and standing on top of a safari jeep in the savanna at golden hour",
-    position: "center 45%",
+    image: "/images/lion 2.jpeg",
+    alt: "a safari jeep with guests watching a lion resting by a waterhole",
+    position: "center 50%",
   },
   {
     name: "Your Own Retreat",
@@ -85,8 +85,9 @@ const retreats: Retreat[] = [
     status: "custom",
     href: "/retreats/custom",
     cta: "design yours",
-    image: "/images/Mexican jungle.jpeg",
-    alt: "sunlight falling through tall palms onto a quiet jungle path",
+    image: "/images/group arm raise.jpg",
+    alt: "a circle of women holding hands and raising their arms together under the trees",
+    position: "center 40%",
   },
 ];
 

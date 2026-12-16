@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About Us — Meet Ashley & Shannon",
-  description: "The women behind ASHA Experiences. Ashley and Shannon create transformational international retreats for women in Kenya and Morocco.",
+  description: "Meet Ashley and Shannon, the two women behind ASHA Experiences. They plan and host every small-group retreat for women themselves, in Spain and Kenya.",
   alternates: {
     canonical: "/about",
   },

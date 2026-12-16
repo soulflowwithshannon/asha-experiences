@@ -36,9 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://ashaexperiences.com/retreats/morocco",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "yearly",
+      priority: 0.5,
     },
     {
       url: "https://ashaexperiences.com/retreats/spain",

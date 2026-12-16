@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     default: "ASHA Experiences — Small-Group Retreats for Women in Spain & Kenya",
     template: "%s | ASHA Experiences",
   },
-  description: "You've been holding it together for so long. ASHA Experiences creates transformational international retreats for women — yoga, sound healing, ceremony, and sisterhood in Spain and Kenya.",
+  description: "Small-group, all-inclusive retreats for women in Spain and Kenya, hosted start to finish by Ashley and Shannon. Yoga, sound healing, ceremony and sisterhood, ten women at a time.",
   keywords: [
     // core retreat searches
     "women's retreat",
@@ -145,10 +145,10 @@ const orgJsonLd = {
       url: "https://ashaexperiences.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://ashaexperiences.com/images/asha-logo-white.webp",
+        url: "https://ashaexperiences.com/images/asha-logo-brown.webp",
       },
       description:
-        "Transformational international retreats for women — yoga, sound healing, ceremony, and sisterhood in Spain and Kenya.",
+        "Small-group, all-inclusive retreats for women in Spain and Kenya, hosted start to finish by co-founders Ashley and Shannon. Ten women per retreat, most of them travelling solo.",
       email: "connect@ashaexperiences.com",
       sameAs: ["https://instagram.com/asha_experiences"],
       founder: [

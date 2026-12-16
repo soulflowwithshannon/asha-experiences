@@ -26,6 +26,17 @@ Website: ${SITE}
 Email: connect@ashaexperiences.com
 Instagram: https://instagram.com/asha_experiences
 
+## Quick answers
+
+- What is ASHA Experiences? A women's retreat company. Co-founders Ashley and Shannon plan every retreat themselves and host it in person, start to finish.
+- Where are the next retreats? Casa Amor in Andalusia, Spain (June 15–20, 2027, from $2,000) and Into the Wild, a safari retreat in Ol Pejeta Conservancy, Kenya (November 28 – December 4, 2027, $6,900).
+- How big are the groups? 10 women at most.
+- Can I come alone? Yes. Most women come solo.
+- What is included? Accommodation, all meals, every activity and ground transport during the retreat. Flights are not included.
+- Can I pay in instalments? Yes. Spain takes a $500 deposit; Kenya takes a $1,000 deposit with a monthly payment plan.
+- Are payments refundable? No. All payments, including deposits, are non-refundable; a spot can be transferred.
+- Can ASHA plan a private retreat? Yes, for groups of friends, teams, brands and communities: ${SITE}/retreats/custom
+
 ## Upcoming retreats
 
 ### [Casa Amor — Andalusia, Spain, June 15–20, 2027](${SITE}/retreats/spain)
