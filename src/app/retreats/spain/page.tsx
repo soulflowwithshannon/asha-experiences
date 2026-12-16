@@ -67,9 +67,11 @@ function TextHold({ children = "text TBD", dark = false }: { children?: ReactNod
 const AMOR = {
   pink: "#FF4FAE",
   pinkSoft: "#FBD3E8",
+  // deeper pink for buttons and small text, so they stay readable; the neon pink stays for glow, hearts and script headings
+  pinkDeep: "#D11C7A",
   mint: "#BDEBDA",
   mintSoft: "#E6F6EF",
-  mintDeep: "#3E8F78",
+  mintDeep: "#2C7360",
   night: "#24172A",
 };
 const neonGlow = `0 0 4px #fff, 0 0 10px ${AMOR.pink}, 0 0 22px ${AMOR.pink}, 0 0 44px ${AMOR.pink}`;
@@ -84,7 +86,7 @@ function NeonHeart({ size = 64, className }: { size?: number; className?: string
 
 function SpainHero() {
   return (
-    <section style={{ position: "relative", minHeight: "82vh", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", background: AMOR.night }}>
+    <section style={{ position: "relative", minHeight: "82vh", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: "112px 0 64px", background: AMOR.night }}>
       {/* Vejer de la Frontera, looking out over the countryside to the coast (ASHA's own photo). */}
       <Image src="/images/Vejer de la Frontera.jpeg" alt="the white town of Vejer de la Frontera looking out over green countryside to the sea" fill priority sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 47%" }} />
       {/* night overlay so the neon title still glows over the bright white town */}
@@ -117,8 +119,11 @@ function SpainHero() {
           <span className="amor-tagline" style={{ display: "block", fontSize: "clamp(21px,2.8vw,28px)", fontWeight: 400, letterSpacing: "0.08em", color: "#FFF4FA", lineHeight: 1.3 }}>a summer love affair <br className="amor-phone-br" />with yourself</span>
           <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(18px,2.2vw,22px)", lineHeight: 1.3, color: "#F6E3EC" }}>ten women. one summer house. <br className="amor-phone-br" />one summer that&apos;s all yours.</span>
         </p>
-        <a href="#rooms" className="amor-btn" style={{ display: "inline-block", marginTop: 40, padding: "14px 30px", borderRadius: 999, background: AMOR.pink, color: "#fff", fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.04em", textDecoration: "none", boxShadow: `0 0 24px rgba(255,79,174,0.55)` }}>
-          come fall in love with your life →
+        <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, letterSpacing: "0.04em", color: "#F6E3EC", marginTop: 24, fontWeight: 600, textShadow: "0 1px 10px rgba(36,23,42,0.7)" }}>
+          from $2,000 · all-inclusive · only 10 spots
+        </p>
+        <a href="#rooms" className="amor-btn" style={{ display: "inline-block", marginTop: 28, padding: "14px 30px", borderRadius: 999, background: AMOR.pinkDeep, color: "#fff", fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.04em", textDecoration: "none", boxShadow: `0 0 24px rgba(255,79,174,0.55)` }}>
+          choose your room →
         </a>
       </div>
     </section>
@@ -223,7 +228,7 @@ function DayTimeline() {
           <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,42px)", color: "var(--color-text-headline)", textAlign: "center", marginBottom: 16 }}>
             at Casa Amor
           </h2>
-          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", textAlign: "center", maxWidth: 520, margin: "0 auto 52px", lineHeight: 1.7 }}>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", textAlign: "center", maxWidth: 520, margin: "0 auto 52px", lineHeight: 1.6 }}>
             out of office. into our summer era.
           </p>
         </FadeIn>
@@ -348,7 +353,7 @@ function FAQItem({ question, answer }: { question: string; answer: ReactNode }) 
         </motion.span>
       </button>
       <motion.div initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: 0.35, ease: "easeInOut" }} style={{ overflow: "hidden" }}>
-        <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.8, paddingBottom: 24 }}>{answer}</div>
+        <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, paddingBottom: 24 }}>{answer}</div>
       </motion.div>
     </div>
   );
@@ -361,7 +366,7 @@ function FAQItem({ question, answer }: { question: string; answer: ReactNode }) 
 const faqList: React.CSSProperties = { listStyle: "disc", paddingLeft: 20, margin: "0 0 14px", display: "flex", flexDirection: "column", gap: 6 };
 const faqLead: React.CSSProperties = { marginBottom: 8 };
 const faqPara: React.CSSProperties = { marginBottom: 14 };
-const pinkEm: React.CSSProperties = { color: AMOR.pink, fontStyle: "italic" };
+const pinkEm: React.CSSProperties = { color: AMOR.pinkDeep, fontStyle: "italic" };
 
 const faqs: { question: string; answer: ReactNode }[] = [
   {
@@ -375,7 +380,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
           <li>the movement is gentle yoga and dancing, as much or as little as you like</li>
           <li>June in Andalusia is warm, so afternoons slow right down. siesta is part of the schedule.</li>
         </ul>
-        <GuestQuote text="Each woman was able to dial up or dial down her healing experience depending on what she needed." name="Nicole" accent={AMOR.pink} />
+        <GuestQuote text="Each woman was able to dial up or dial down her healing experience depending on what she needed." name="Nicole" accent={AMOR.pinkDeep} />
       </div>
     ),
   },
@@ -418,7 +423,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
           <li>112 is the emergency number anywhere in Spain, and operators speak English</li>
           <li>we recommend travel insurance that covers medical care abroad</li>
         </ul>
-        <GuestQuote text="I felt nervous arriving to a new country but quickly was comforted by the intimate and beautiful environment… alongside the most amazing retreat leaders." name="Nicole" accent={AMOR.pink} />
+        <GuestQuote text="I felt nervous arriving to a new country but quickly was comforted by the intimate and beautiful environment… alongside the most amazing retreat leaders." name="Nicole" accent={AMOR.pinkDeep} />
       </div>
     ),
   },
@@ -478,11 +483,10 @@ const faqs: { question: string; answer: ReactNode }[] = [
 /* ---------- still deciding (Casa Amor version of StillDeciding) ---------- */
 
 function AmorStillDeciding() {
-  const link: React.CSSProperties = { color: AMOR.pink, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" };
+  const link: React.CSSProperties = { color: AMOR.pinkDeep, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" };
   const row: React.CSSProperties = { fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, padding: "12px 0", borderTop: `1px dashed ${AMOR.pinkSoft}` };
   return (
     <FadeIn>
-      <GuestQuote text="It felt scary yet right, so I just booked." name="Jacqueline" accent={AMOR.pink} style={{ maxWidth: 420, margin: "64px auto 0" }} />
       <div style={{ maxWidth: 520, margin: "32px auto 0", textAlign: "center", background: "#fff", borderRadius: 24, padding: "32px 28px 20px", boxShadow: `0 0 0 1.5px ${AMOR.pinkSoft}, 0 14px 34px rgba(255,79,174,0.12)` }}>
         <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(38px,5vw,50px)", color: AMOR.pink, lineHeight: 1, marginBottom: 8 }}>still deciding?</p>
         <p style={{ ...row, marginTop: 10 }}><strong>look back</strong> through <a href="#day" style={link}>a day (or five)</a> and <a href="#their-words" style={link}>what the women said</a></p>
@@ -519,7 +523,7 @@ function ForYouIf() {
           ))}
         </ul>
         <FadeIn>
-          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-headline)", lineHeight: 1.7 }}>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-headline)", lineHeight: 1.6 }}>
             <strong>just bring yourself.</strong> <em style={{ fontFamily: "var(--font-cormorant)", fontSize: 21 }}>we&apos;ll save you a spot by the pool.</em>
           </p>
         </FadeIn>
@@ -539,9 +543,9 @@ function ForYouIf() {
 
 function pillStyle(kind: "pink" | "outline" | "outlineLight"): React.CSSProperties {
   const base: React.CSSProperties = { display: "inline-block", padding: "13px 28px", borderRadius: 999, fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.03em", textDecoration: "none", textAlign: "center" };
-  if (kind === "pink") return { ...base, background: AMOR.pink, color: "#fff", boxShadow: "0 0 22px rgba(255,79,174,0.45)" };
+  if (kind === "pink") return { ...base, background: AMOR.pinkDeep, color: "#fff", boxShadow: "0 0 22px rgba(255,79,174,0.45)" };
   if (kind === "outlineLight") return { ...base, border: "1.5px solid #FFE6F3", color: "#FFF4FA" };
-  return { ...base, border: `1.5px solid ${AMOR.pink}`, color: AMOR.pink, background: "#fff" };
+  return { ...base, border: `1.5px solid ${AMOR.pinkDeep}`, color: AMOR.pinkDeep, background: "#fff" };
 }
 
 function QuoteText({ text, emphasis }: { text: string; emphasis?: string }) {
@@ -562,7 +566,7 @@ function ProofSection() {
 
       {/* faces first: three past guests, one at a time */}
       <div style={{ padding: "0 32px" }}>
-        <TestimonialClips ids={["rebecca", "kimberley", "christina"]} tone="light" nameColor={AMOR.pink} />
+        <TestimonialClips ids={["rebecca", "kimberley", "christina"]} tone="light" nameColor={AMOR.pinkDeep} />
       </div>
 
       {/* then their words, as a quieter row */}
@@ -571,12 +575,12 @@ function ProofSection() {
           <figure key={q.name} style={{ flex: "0 0 min(320px, 82vw)", scrollSnapAlign: "center", margin: 0, background: i === 1 ? AMOR.pinkSoft : AMOR.mintSoft, borderRadius: 20, padding: "26px 24px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             <div>
               <p aria-label="five stars" style={{ fontSize: 12, letterSpacing: "0.18em", color: "var(--color-accent)", lineHeight: 1, marginBottom: 14 }}><span aria-hidden="true">★★★★★</span></p>
-              <blockquote style={{ margin: 0, fontFamily: "var(--font-dm-sans)", fontSize: 14.5, lineHeight: 1.7, color: "var(--color-text-body)" }}>
+              <blockquote style={{ margin: 0, fontFamily: "var(--font-dm-sans)", fontSize: 14.5, lineHeight: 1.6, color: "var(--color-text-body)" }}>
                 &ldquo;<QuoteText text={q.text} emphasis={q.emphasis} />&rdquo;
               </blockquote>
             </div>
             <figcaption style={{ marginTop: 20 }}>
-              <span style={{ display: "block", fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: AMOR.pink, fontWeight: 700 }}>{q.name}</span>
+              <span style={{ display: "block", fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: AMOR.pinkDeep, fontWeight: 700 }}>{q.name}</span>
               {q.retreat && <span style={{ display: "block", marginTop: 3, fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)" }}>{q.retreat}</span>}
             </figcaption>
           </figure>
@@ -603,7 +607,7 @@ function BookingSteps() {
     <ol className="amor-steps" style={{ listStyle: "none", padding: 0, margin: "48px auto 0", maxWidth: 900, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
       {steps.map((st, i) => (
         <li key={st.title} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
-          <span style={{ flexShrink: 0, width: 32, height: 32, borderRadius: "50%", background: AMOR.pink, color: "#fff", fontFamily: "var(--font-dm-sans)", fontWeight: 700, fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
+          <span style={{ flexShrink: 0, width: 32, height: 32, borderRadius: "50%", background: AMOR.pinkDeep, color: "#fff", fontFamily: "var(--font-dm-sans)", fontWeight: 700, fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
           <span style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13.5, lineHeight: 1.6, color: "var(--color-text-body)" }}>
             <strong style={{ display: "block", color: "var(--color-text-headline)", fontSize: 14.5 }}>{st.title}</strong>
             {st.body}
@@ -642,7 +646,7 @@ function MeetSection() {
                   <p style={{ fontFamily: "var(--font-heading)", fontSize: 24, color: "var(--color-text-headline)" }}>{g.name}</p>
                   <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: AMOR.mintDeep, fontWeight: 700, marginBottom: 8, lineHeight: 1.5 }}>{g.role}</p>
                   <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, lineHeight: 1.6, color: "var(--color-text-body)", marginBottom: 14 }}>{g.line}</p>
-                  <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: 18, lineHeight: 1.3, color: AMOR.pink }}>press play: her note to the woman on the fence</p>
+                  <p style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: 18, lineHeight: 1.3, color: AMOR.pinkDeep }}>press play: her note to the woman on the fence</p>
                 </div>
               </div>
             </FadeIn>
@@ -680,7 +684,12 @@ function ClosingBand() {
 function StickyBookBar() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.8);
+    // hidden on the hero, and while the room cards' own buttons are on screen
+    const onScroll = () => {
+      const grid = document.querySelector(".rooms-grid")?.getBoundingClientRect();
+      const roomsInView = !!grid && grid.top < window.innerHeight && grid.bottom > 0;
+      setShow(window.scrollY > window.innerHeight * 0.8 && !roomsInView);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -771,7 +780,7 @@ export default function SpainPage() {
 
       {/* INVITATION */}
       <section id="invitation" style={{ background: "var(--color-bg-page)", padding: "60px 32px" }}>
-        <div style={{ maxWidth: 600, margin: "0 auto", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.9 }}>
+        <div style={{ maxWidth: 600, margin: "0 auto", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7 }}>
           <StaggerBlock>
             <StaggerChild>
               <p style={{ fontFamily: "var(--font-script)", fontSize: "clamp(40px,6vw,54px)", color: AMOR.pink, lineHeight: 1.1, marginBottom: 24 }}>welcome to Casa Amor, babe <span aria-hidden="true" style={{ fontFamily: "var(--font-dm-sans)", fontSize: "0.6em" }}>🍒</span></p>
@@ -832,7 +841,7 @@ export default function SpainPage() {
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
-              <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.8, display: "flex", flexDirection: "column", gap: 20 }}>
+              <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.6, display: "flex", flexDirection: "column", gap: 20 }}>
                 <p><em>there&apos;s a reason we chose Spain.</em> slow mornings, whitewashed villages, and long lunches that turn into even longer conversations.</p>
                 <p><strong>a private finca outside Vejer de la Frontera</strong>, on the edge of a natural park.</p>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
@@ -882,7 +891,7 @@ export default function SpainPage() {
             as="h2"
             style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 14 }}
           />
-          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.7, textAlign: "center", maxWidth: 900, margin: "0 auto 40px", textWrap: "balance" }}>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--color-text-body)", lineHeight: 1.6, textAlign: "center", maxWidth: 900, margin: "0 auto 40px", textWrap: "balance" }}>
             this is an <strong>all-inclusive</strong>{" "}week. once we pick you up at the airport on June 15, there&apos;s nothing to book, pay for or plan.
           </p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 18 }}>
@@ -905,7 +914,7 @@ export default function SpainPage() {
               </li>
             ))}
           </ul>
-          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", textAlign: "center", marginTop: 48, lineHeight: 1.8 }}>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", textAlign: "center", marginTop: 48, lineHeight: 1.6 }}>
             <strong style={{ color: AMOR.mintDeep, letterSpacing: "0.06em", textTransform: "uppercase", fontSize: 12 }}>not included:</strong>{" "}
             your flights to and from Spain · personal spending and souvenirs · travel insurance <em>(recommended but not required)</em>
           </p>
@@ -935,7 +944,7 @@ export default function SpainPage() {
             </h2>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", textAlign: "center", maxWidth: 520, margin: "0 auto 44px", lineHeight: 1.7 }}>
+            <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", textAlign: "center", maxWidth: 520, margin: "0 auto 44px", lineHeight: 1.6 }}>
               every room is part of the house. <strong>private means your own bedroom.</strong> bathrooms are shared across the house, <em>the private rooms included.</em>
             </p>
           </FadeIn>
@@ -965,7 +974,7 @@ export default function SpainPage() {
                     ))}
                   </ul>
                   <div style={{ marginTop: "auto" }}>
-                    <p style={{ fontFamily: "var(--font-heading)", fontSize: 34, color: AMOR.pink, marginBottom: 4 }}>{room.price}</p>
+                    <p style={{ fontFamily: "var(--font-heading)", fontSize: 34, color: AMOR.pinkDeep, marginBottom: 4 }}>{room.price}</p>
                     <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginBottom: 8 }}>per person · {room.occupancy} · all-inclusive</p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 8 }}>
                       <BookButton href={room.payInFullUrl} kind="pink">pay in full</BookButton>
@@ -980,8 +989,9 @@ export default function SpainPage() {
               </FadeIn>
             ))}
           </div>
-          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, color: "var(--color-text-body)", textAlign: "center", marginTop: 36, lineHeight: 1.7 }}>
-            <strong style={{ color: AMOR.pink }}>only 10 spots.</strong> <em>every room includes all meals, activities and transport for the full week.</em>
+          <GuestQuote text="It felt scary yet right, so I just booked." name="Jacqueline" accent={AMOR.pinkDeep} style={{ maxWidth: 420, margin: "40px auto 0" }} />
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, color: "var(--color-text-body)", textAlign: "center", marginTop: 32, lineHeight: 1.6 }}>
+            <strong style={{ color: AMOR.pinkDeep }}>only 10 spots.</strong> <em>every room includes all meals, activities and transport for the full week.</em>
           </p>
           <BookingSteps />
         </div>
@@ -1012,7 +1022,7 @@ export default function SpainPage() {
           </FadeIn>
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", textAlign: "center", marginTop: 36 }}>
             still wondering about something?{" "}
-            <Link href="/contact?retreat=Casa%20Amor#send" style={{ color: AMOR.pink, fontWeight: 700, textDecoration: "none" }}>ask us here →</Link>
+            <Link href="/contact?retreat=Casa%20Amor#send" style={{ color: AMOR.pinkDeep, fontWeight: 700, textDecoration: "none" }}>ask us here →</Link>
           </p>
         </div>
       </section>
