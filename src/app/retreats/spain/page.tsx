@@ -117,7 +117,6 @@ function SpainHero() {
         </p>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: "clamp(15px,2vw,20px)", fontWeight: 500, color: "#F6E3EC", maxWidth: 640, margin: "40px auto 0", lineHeight: 1.7 }}>
           <span className="amor-tagline" style={{ display: "block", fontSize: "clamp(21px,2.8vw,28px)", fontWeight: 400, letterSpacing: "0.08em", color: "#FFF4FA", lineHeight: 1.3 }}>a summer love affair <br className="amor-phone-br" />with yourself</span>
-          <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 600, fontSize: "clamp(18px,2.2vw,22px)", lineHeight: 1.3, color: "#F6E3EC" }}>ten women. one summer house. <br className="amor-phone-br" />one summer that&apos;s all yours.</span>
         </p>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, letterSpacing: "0.04em", color: "#F6E3EC", marginTop: 24, fontWeight: 600, textShadow: "0 1px 10px rgba(36,23,42,0.7)" }}>
           from $2,000 · all-inclusive · only 10 spots
@@ -156,7 +155,7 @@ function CameraRoll() {
       </div>
     ));
   return (
-    <div className="amor-roll-wrap" style={{ background: "var(--color-bg-page)", overflow: "hidden", padding: "28px 0 20px" }}>
+    <div className="amor-roll-wrap" style={{ background: "var(--color-bg-page)", overflow: "hidden", padding: "8px 0 48px" }}>
       <div className="amor-roll" style={{ display: "flex", gap: 20, width: "max-content" }}>
         {strip(false)}
         <div aria-hidden="true" style={{ display: "contents" }}>{strip(true)}</div>
@@ -256,9 +255,9 @@ const dayStops: { when: string; title: string; body: ReactNode; why: string; pho
     title: "let it go",
     body: <>sound baths under the stars, to release what you came here to put down.</>,
     why: "you leave lighter than you arrived.",
-    photo: "women gathered on blankets on the sand under string lights at night",
-    img: "/images/spain-beach-dinner-string-lights.jpg",
-    imgPos: "center 60%",
+    photo: "singing bowls, mats and blankets laid out on the sand at sunset",
+    img: "/images/spain sound bath.jpeg",
+    imgPos: "center 72%",
     light: true,
   },
 ];
@@ -828,7 +827,6 @@ export default function SpainPage() {
       {/* HERO */}
       <SpainHero />
       <Marquee />
-      <CameraRoll />
       <AmorStyles />
 
       {/* INVITATION */}
@@ -975,6 +973,9 @@ export default function SpainPage() {
 
       {/* PROOF */}
       <ProofSection />
+
+      {/* summer camera roll, between their words and "this one's for you if" */}
+      <CameraRoll />
 
       {/* THIS ONE'S FOR YOU IF */}
       <ForYouIf />
