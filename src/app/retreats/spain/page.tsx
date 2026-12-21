@@ -478,15 +478,15 @@ const faqs: { question: string; answer: ReactNode }[] = [
     question: "which airport do I fly into?",
     answer: (
       <div>
-        <p style={faqPara}>we&apos;re looking at three airports: <strong>Jerez (XRY), Seville (SVQ) and Málaga (AGP)</strong>. which one works best really depends on where you&apos;re flying from, so we&apos;re mapping it out with the group before we lock it in.</p>
-        <p style={faqLead}>what we do know:</p>
+        <p style={faqPara}>fly into <strong>Málaga Airport (AGP)</strong>. that&apos;s where we pick everyone up.</p>
         <ul style={faqList}>
-          <li><strong>Tuesday, June 15:</strong>{" "}arrival day. we pick you up at the airport and drive to Casa Amor together</li>
-          <li><strong>Sunday, June 20:</strong>{" "}group transfer back to the airport for your flight home</li>
-          <li><strong>your airport transfers are included</strong>, whichever airport we land on</li>
+          <li><strong>Tuesday, June 15:</strong>{" "}arrival day. we pick you up at Málaga Airport and drive to Casa Amor together</li>
+          <li><strong>Sunday, June 20:</strong>{" "}group transfer back to Málaga Airport for your flight home</li>
+          <li><strong>your Málaga airport transfers are included</strong></li>
         </ul>
-        <p style={faqPara}><strong>hold off on booking your flight until we confirm the airport.</strong> we&apos;ll email everyone who&apos;s booked as soon as it&apos;s set, and we&apos;re happy to help you find the best route from home.</p>
-        <p style={{ marginBottom: 0 }}><strong>flight late on the 15th?</strong> don&apos;t stress. just tell us, and <em>your ride to the house is covered</em>, whatever time you land that day.</p>
+        <p style={faqPara}>the airport&apos;s confirmed, so you&apos;re good to book your flight.</p>
+        <p style={faqPara}><strong>found a better flight into Jerez or Seville?</strong> go for it. you&apos;d arrange your own ride to and from the house, and we&apos;ll put you in touch with anyone else landing there so you can share it.</p>
+        <p style={{ marginBottom: 0 }}><strong>flight late on the 15th?</strong> don&apos;t stress. just tell us, and <em>your ride from Málaga is covered</em>, whatever time you land that day.</p>
       </div>
     ),
   },
@@ -646,7 +646,7 @@ function ProofSection() {
 const steps = [
   { title: "reserve your spot", body: "pick your room, then pay in full or hold your spot with a $500 deposit." },
   { title: "you hear from us", body: "Ashley and Shannon reach out personally, ask about dietary needs and send your pre-travel guide." },
-  { title: "we meet you there", body: "we pick you up at the airport on June 15 and take you back on June 20. everything in between is included, and we're with you all week." },
+  { title: "we meet you there", body: "we pick you up at Málaga Airport on June 15 and take you back on June 20. everything in between is included, and we're with you all week." },
 ];
 
 function BookingSteps() {
@@ -963,9 +963,16 @@ export default function SpainPage() {
           <TravelDays
             accent={AMOR.mintDeep}
             background="#FFFFFF"
+            note={
+              <>
+                <span className="travel-note-lead">group transfers run on these days.</span>{" "}
+                coming early or staying on? those days are your own adventure, and we&apos;re happy to help you plan them.
+                <span style={{ display: "block", marginTop: 8, textWrap: "balance" }}>flying into a different airport? you&apos;d arrange your own ride, and we&apos;ll connect you with anyone landing there too.</span>
+              </>
+            }
             rows={[
-              { kind: "arrive", label: "arrive", when: "Tue, June 15", detail: <>we pick everyone up at the airport and drive to Casa Amor together. <em>airport to be confirmed.</em></> },
-              { kind: "leave", label: "leave", when: "Sun, June 20", detail: <>group transfer back to the airport for your flight home.</> },
+              { kind: "arrive", label: "arrive", when: "Tue, June 15", detail: <>we pick everyone up at Málaga Airport (AGP) and drive to Casa Amor together.</> },
+              { kind: "leave", label: "leave", when: "Sun, June 20", detail: <>group transfer back to Málaga Airport for your flight home.</> },
             ]}
           />
         </div>

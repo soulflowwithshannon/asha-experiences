@@ -498,7 +498,7 @@ ${kenyaCta}
 <p>Prices are per person. Every room includes all meals, activities and transport for the week, including airport transfers. Flights, personal spending and travel insurance aren't included.</p>
 
 <h2>Getting there</h2>
-<p>Arrival is Tuesday, June 15. We're choosing between Jerez, Seville and Málaga airports, based on where everyone's flying from, and we'll confirm it before you book your flight. We pick everyone up and drive to the house together. If your flight is late, tell us. Your ride is always covered. On June 20, we take you back to the airport.</p>
+<p>Arrival is Tuesday, June 15. Fly into Málaga Airport (AGP), where we pick everyone up and drive to the house together. If your flight is late, tell us. Your ride from Málaga is always covered. On June 20, we take you back to Málaga Airport. Found a better flight into Jerez or Seville? Go for it. You'd arrange your own ride to and from the house, and we'll put you in touch with anyone else landing there so you can share it.</p>
 
 <p>If you're weighing up the cost, <a href="/blog/how-to-afford-a-womens-retreat">how to afford a women's retreat</a> might help. And if you're comparing options, our <a href="/blog/womens-retreats-2027-ultimate-guide">2027 guide to women's retreats</a> covers what to look for in any of them.</p>
 ${spainCta}
