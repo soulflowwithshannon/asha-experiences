@@ -6,7 +6,6 @@
 // next → closing.
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import AllInclusive from "@/components/AllInclusive";
 import { useSyncExternalStore } from "react";
 import FadeIn, { SafeReveal } from "@/components/FadeIn";
@@ -268,48 +267,41 @@ function NowBooking() {
 }
 
 const pillars = [
-  { num: "01", name: "land-based ceremony", caption: "rituals rooted in the place, led by local wisdom keepers.", img: "/images/ceremony.jpeg" },
-  { num: "02", name: "movement & somatic practice", caption: "yoga, dance, sound healing. no experience needed.", img: "/images/somatic practices.jpg" },
-  { num: "03", name: "nourishing cuisine", caption: "local, seasonal meals at long shared tables.", img: "/images/cuisine.jpeg" },
-  { num: "04", name: "integration & circle work", caption: "women's circles, journaling, and a group that stays in touch after you're home.", img: "/images/circle.jpeg" },
+  { num: "01", name: "land-based ceremony", caption: "rituals rooted in the place, led by local wisdom keepers.", img: "/images/ceremony.jpeg", alt: "smoke rising from a carved clay bowl held in one hand" },
+  { num: "02", name: "movement & somatic practice", caption: "yoga, dance, sound healing. no experience needed.", img: "/images/somatic practices.jpg", alt: "women sitting on yoga mats in a sunlit wooden studio with a lake view" },
+  { num: "03", name: "nourishing cuisine", caption: "local, seasonal meals at long shared tables.", img: "/images/cuisine.jpeg", alt: "a wooden table set with flatbread, olives and small shared dishes" },
+  { num: "04", name: "integration & circle work", caption: "women's circles, journaling, and a group that stays in touch after you're home.", img: "/images/circle.jpeg", alt: "a circle of women's hands stacked together" },
 ];
 
 function Pillars() {
   return (
-    <section style={{ background: "var(--color-bg-surface)", padding: "80px 32px 56px" }}>
+    <section style={{ background: "var(--color-bg-surface)", padding: "80px 32px 72px" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <FadeIn>
-          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, fontWeight: 600, color: "var(--color-accent)", letterSpacing: "0.08em", textTransform: "uppercase", textAlign: "center", marginBottom: 16 }}>what every retreat holds</p>
-          <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px, 4vw, 40px)", color: "var(--color-text-headline)", textAlign: "center", fontWeight: 700, marginBottom: 48 }}>
+          <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px, 4vw, 40px)", color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 10 }}>
             the pillars of ASHA
           </h2>
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 17, color: "var(--color-text-body)", marginBottom: 36 }}>what every retreat holds.</p>
         </FadeIn>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }} className="pillars-grid">
+        <ol className="pillars-grid" style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "36px clamp(14px, 2.4vw, 28px)" }}>
           {pillars.map((pillar, i) => (
-            <FadeIn key={pillar.num} delay={i * 0.08}>
-              <div>
-                <motion.div
-                  whileHover={{ scale: 1.04, filter: "brightness(1.05)" }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  style={{ position: "relative", aspectRatio: "3/2", background: "var(--color-bg-card)", overflow: "hidden" }}
-                >
-                  <Image src={pillar.img} alt={pillar.name} fill style={{ objectFit: "cover", objectPosition: "center" }} sizes="(max-width: 640px) 100vw, 50vw" />
-                  <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "60px 24px 24px", background: "linear-gradient(to top, rgba(45,37,33,0.85) 0%, transparent 100%)" }}>
-                    <p style={{ fontFamily: "var(--font-cormorant)", fontSize: 20, color: "#F1F0E5", fontWeight: 400 }}>
-                      {pillar.num} / {pillar.name}
-                    </p>
-                  </div>
-                </motion.div>
-                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.7, marginTop: 16, textAlign: "center" }}>
-                  {pillar.caption}
-                </p>
-              </div>
-            </FadeIn>
+            <li key={pillar.num}>
+              <FadeIn delay={i * 0.08}>
+                <div style={{ position: "relative", aspectRatio: "3/4", background: "var(--color-bg-card)", overflow: "hidden" }}>
+                  <Image src={pillar.img} alt={pillar.alt} fill style={{ objectFit: "cover", objectPosition: "center" }} sizes="(max-width: 860px) 50vw, 290px" />
+                </div>
+                <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(18px, 1.7vw, 22px)", fontWeight: 400, color: "var(--color-text-headline)", lineHeight: 1.2, margin: "14px 0 8px" }}>
+                  <span style={{ display: "block", fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontSize: 18, color: "var(--color-accent)", marginBottom: 2 }}>{pillar.num}</span>
+                  {pillar.name}
+                </h3>
+                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.55 }}>{pillar.caption}</p>
+              </FadeIn>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
-      <style>{`@media(max-width:640px){.pillars-grid{grid-template-columns:1fr!important}}`}</style>
+      <style>{`@media(max-width:860px){.pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}`}</style>
     </section>
   );
 }
