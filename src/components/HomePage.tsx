@@ -1,12 +1,13 @@
 "use client";
 
 // The home page (/). Rendered by src/app/page.tsx, which holds the metadata.
-// Order (Nov 2026): hero → proof strip → Kenya card → in their words →
-// from our retreats (clips + photos) → pillars → the two of us → what's
-// next → closing.
+// Order (Dec 2026): hero → proof strip → retreat cards → you book the
+// flight (map) → in their words → from our retreats (clips + photos) →
+// pillars → the two of us → what's next → closing.
 import Link from "next/link";
 import Image from "next/image";
 import AllInclusive from "@/components/AllInclusive";
+import TripCard from "@/components/TripCard";
 import { useSyncExternalStore } from "react";
 import FadeIn, { SafeReveal } from "@/components/FadeIn";
 import RetreatMoments from "@/components/RetreatMoments";
@@ -201,9 +202,12 @@ function NowBooking() {
       title: "Casa Amor",
       where: "Vejer de la Frontera, Spain",
       dates: "June 15 – 20, 2027",
-      img: "/images/spain-sea-floats-group.jpg",
-      alt: "a group of friends floating on colourful rings in calm sea water",
-      pos: "center 72%",
+      photos: [
+        { src: "/images/spain-sea-floats-group.jpg", alt: "a group of friends floating on colourful rings in calm sea water", pos: "center 72%" },
+        { src: "/images/spain-candlelit-picnic-flower-crowns.jpg", alt: "women in flower crowns around a candlelit picnic at dusk", pos: "center 60%" },
+        { src: "/images/spain-beach-picnic-friends.jpg", alt: "a group of women picnicking on white sand by turquoise water", pos: "center 85%" },
+        { src: "/images/spain-flamenco-dancer.jpg", alt: "a flamenco dancer mid-turn in a gold dress" },
+      ],
       hook: "five nights in a summer house near the white town of Vejer, with candlelit garden dinners, beach picnics and flamenco.",
       price: "from $2,000 · all-inclusive",
       small: "a $500 deposit holds your spot",
@@ -214,9 +218,12 @@ function NowBooking() {
       title: "Into the Wild",
       where: "Ol Pejeta Conservancy, Kenya",
       dates: "Nov 28 – Dec 4, 2027",
-      img: "/images/lion 2.jpeg",
-      alt: "a safari jeep with guests watching a lion resting by a waterhole",
-      pos: "center 50%",
+      photos: [
+        { src: "/images/lion 2.jpeg", alt: "a safari jeep with guests watching a lion resting by a waterhole" },
+        { src: "/images/kenya-safari-jeep.JPG", alt: "a woman in a sun hat leaning out of a safari jeep at sunrise" },
+        { src: "/images/kenya-yoga-zebras.JPG", alt: "women resting on yoga mats on the plains with zebras grazing behind them" },
+        { src: "/images/kenya-dinner.JPG", alt: "a candlelit dinner table on the safari plains", pos: "center 60%" },
+      ],
       hook: "sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.",
       price: `$6,900 · all-inclusive${SOLD_NOTE ? ` · ${SOLD_NOTE}` : ""}`,
       small: planOpen ? "10-month payment plan closes december 31" : "",
@@ -230,38 +237,15 @@ function NowBooking() {
         <FadeIn>
           <p className="eyebrow-accent" style={{ marginBottom: 24, textAlign: "center", fontSize: 16, letterSpacing: "0.12em", fontWeight: 600 }}>NOW BOOKING — 2027</p>
         </FadeIn>
-        <div className="now-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
+        <div className="now-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 32 }}>
           {trips.map((t, i) => (
             <FadeIn key={t.href} delay={i * 0.1}>
-              <div style={{ background: "var(--color-bg-page)", border: "0.5px solid var(--color-border)", borderRadius: 4, overflow: "hidden", height: "100%", display: "flex", flexDirection: "column" }}>
-                <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
-                  <Image src={t.img} alt={t.alt} fill style={{ objectFit: "cover", objectPosition: t.pos ?? "center" }} sizes="(max-width: 768px) 100vw, 560px" />
-                </div>
-                <div style={{ padding: "32px 32px 36px", display: "flex", flexDirection: "column", flex: 1 }} className="now-copy">
-                  <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,3vw,34px)", color: "var(--color-text-headline)", fontWeight: 700, marginBottom: 8 }}>{t.title}</h3>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", color: "var(--color-text-muted)", marginBottom: 18 }}>
-                    {t.where} · <span style={{ whiteSpace: "nowrap" }}>{t.dates}</span>
-                  </p>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--color-text-body)", lineHeight: 1.7, marginBottom: 18 }}>{t.hook}</p>
-                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, fontWeight: 600, color: "var(--color-text-headline)", marginBottom: 6 }}>{t.price}</p>
-                  {t.small && (
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, fontStyle: "italic", color: "var(--color-text-body)", marginBottom: 0 }}>{t.small}</p>
-                  )}
-                  <div style={{ marginTop: "auto", paddingTop: 28 }}>
-                    <Link href={t.href} className="ghost-btn">{t.cta}</Link>
-                  </div>
-                </div>
-              </div>
+              <TripCard trip={t} offset={i * 2000} />
             </FadeIn>
           ))}
         </div>
-        <FadeIn delay={0.2}>
-          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", textAlign: "center", marginTop: 28 }}>
-            both all-inclusive: your room, every meal, transport and every activity. you just book the flight.
-          </p>
-        </FadeIn>
       </div>
-      <style>{`@media(max-width:768px){.now-grid{grid-template-columns:1fr!important;gap:24px!important}.now-copy{padding:28px 24px 32px!important}}`}</style>
+      <style>{`@media(max-width:768px){.now-grid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}.now-copy{padding:28px 24px 32px!important}}`}</style>
     </section>
   );
 }
@@ -461,14 +445,14 @@ export default function HomePage() {
         <ProofStrip />
         {/* 3 — Kenya */}
         <NowBooking />
+        {/* all-inclusive: you book the flight, we handle the rest */}
+        <AllInclusive />
         {/* 4 — in their words (same band as /retreats/kenya) */}
         <InTheirWords heading="in their words" eyebrow="" compact clips={["rebecca", "christina", "kimberley"]} />
         {/* from our retreats: both clips + four photos in one section */}
         <RetreatMoments />
         {/* 5 — what every retreat holds */}
         <Pillars />
-        {/* all-inclusive: you book the flight, we handle the rest */}
-        <AllInclusive />
         {/* 6 — the two of us */}
         <TwoOfUs />
         {/* 8 — what's next */}

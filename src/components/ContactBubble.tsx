@@ -301,11 +301,11 @@ export default function ContactBubble() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={open ? "Close the message window" : "Message Ashley and Shannon"}
+        aria-label={open ? "Close the message window" : "questions? message Ashley and Shannon"}
+        className="chat-toggle"
+        data-open={open}
         style={{
-          width: 68,
-          height: 68,
-          borderRadius: "50%",
+          borderRadius: 999,
           background: "var(--color-logo-brown)",
           border: "none",
           color: "#FFFCF5",
@@ -313,6 +313,7 @@ export default function ContactBubble() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          gap: 10,
           boxShadow: "0 10px 30px rgba(45,37,33,0.26)",
           transition: "transform 0.2s ease",
         }}
@@ -324,11 +325,19 @@ export default function ContactBubble() {
             <path d="M5 5l14 14M19 5L5 19" />
           </svg>
         ) : (
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFCF5" strokeWidth="1.5" aria-hidden="true">
-            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.1-.5L3 21l1.7-5a8.2 8.2 0 0 1-.7-3.4 8.4 8.4 0 0 1 8.5-8.1 8.4 8.4 0 0 1 8.5 8z" />
-          </svg>
+          <>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFCF5" strokeWidth="1.5" aria-hidden="true">
+              <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.1-.5L3 21l1.7-5a8.2 8.2 0 0 1-.7-3.4 8.4 8.4 0 0 1 8.5-8.1 8.4 8.4 0 0 1 8.5 8z" />
+            </svg>
+            <span style={{ fontFamily: "var(--font-dm-sans)", fontWeight: 500 }}>questions?</span>
+          </>
         )}
       </button>
+      <style>{`
+        .chat-toggle{height:72px;padding:0 30px 0 24px;font-size:19px}
+        .chat-toggle[data-open="true"]{width:72px;padding:0}
+        @media(max-width:640px){.chat-toggle{height:58px;padding:0 22px 0 18px;font-size:17px}.chat-toggle[data-open="true"]{width:58px}}
+      `}</style>
     </div>
   );
 }
