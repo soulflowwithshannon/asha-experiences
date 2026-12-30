@@ -3,7 +3,7 @@
 // The home page (/). Rendered by src/app/page.tsx, which holds the metadata.
 // Order (Dec 2026): hero → proof strip → retreat cards → you book the
 // flight (map) → in their words → from our retreats (clips + photos) →
-// pillars → the two of us → what's next → closing.
+// pillars → the two of us → what's next → questions → closing.
 import Link from "next/link";
 import Image from "next/image";
 import AllInclusive from "@/components/AllInclusive";
@@ -11,6 +11,8 @@ import TripCard from "@/components/TripCard";
 import { useSyncExternalStore } from "react";
 import FadeIn, { SafeReveal } from "@/components/FadeIn";
 import RetreatMoments from "@/components/RetreatMoments";
+import HomeQuestions from "@/components/HomeQuestions";
+import { CALENDAR_URL } from "@/components/MeetUs";
 import InTheirWords from "@/components/InTheirWords";
 import { SOLD_NOTE, PAYMENT_PLAN_CLOSES } from "@/lib/kenya";
 
@@ -44,7 +46,18 @@ const secondaryBtn: React.CSSProperties = {
   transition: "background 0.3s ease",
 };
 
+// The Kenya plan reminder shows until the end of Dec 31, 2026 in New York,
+// then hides itself. The static HTML always includes it; the browser checks the real date.
+function usePlanOpen() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => Date.now() < PAYMENT_PLAN_CLOSES.getTime(),
+    () => true,
+  );
+}
+
 function Hero() {
+  const planOpen = usePlanOpen();
   return (
     <section
       className="section-dark hero-section"
@@ -64,10 +77,13 @@ function Hero() {
       }}
     >
       <style>{`
+        .hero-plan { display: inline-block; padding: 12px 8px; font-family: var(--font-dm-sans); font-size: 15px; line-height: 1.5; color: #F1F0E5; text-decoration: underline; text-decoration-thickness: 0.5px; text-underline-offset: 4px; text-shadow: 0 1px 14px rgba(45,37,33,0.55); }
+        .hero-plan:hover { text-decoration-thickness: 1.5px; }
         @media (max-width: 768px) {
           .hero-section { aspect-ratio: auto !important; min-height: 82vh !important; }
         }
         @media (max-width: 560px) {
+          .hero-plan { max-width: 260px; }
           .home-hero-btns { flex-direction: column !important; align-items: stretch !important; max-width: 300px; margin-left: auto; margin-right: auto; }
         }
       `}</style>
@@ -155,6 +171,13 @@ function Hero() {
             all retreats
           </Link>
         </div>
+        {planOpen && (
+          <p className="hero-rise" style={{ animationDuration: "1s", animationDelay: "0.4s", marginTop: 14 }}>
+            <Link href="/retreats/kenya#rooms" className="hero-plan">
+              Kenya&apos;s 10-month payment plan <span style={{ whiteSpace: "nowrap" }}>closes december 31</span>
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );
@@ -188,13 +211,7 @@ function ProofStrip() {
 }
 
 function NowBooking() {
-  // The Kenya plan reminder shows until the end of Dec 31, 2026 in New York,
-  // then hides itself. The static HTML always includes it; the browser checks the real date.
-  const planOpen = useSyncExternalStore(
-    () => () => {},
-    () => Date.now() < PAYMENT_PLAN_CLOSES.getTime(),
-    () => true,
-  );
+  const planOpen = usePlanOpen();
 
   const trips = [
     {
@@ -226,7 +243,7 @@ function NowBooking() {
       ],
       hook: "sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.",
       price: `$6,900 · all-inclusive${SOLD_NOTE ? ` · ${SOLD_NOTE}` : ""}`,
-      small: planOpen ? "10-month payment plan closes december 31" : "",
+      small: planOpen ? "10-month payment plan closes december 31" : "a $1,000 deposit holds your spot",
       cta: "see the Kenya retreat",
     },
   ];
@@ -422,13 +439,16 @@ function Closing() {
         </FadeIn>
         <FadeIn delay={0.15}>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+            <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" style={primaryBtn} onMouseEnter={(e) => (e.currentTarget.style.background = "#b08d78")} onMouseLeave={(e) => (e.currentTarget.style.background = "#C39E88")}>
+              book a call with us
+            </a>
             <Link href="/retreats" style={btn} onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(195,158,136,0.45)")} onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(195,158,136,0.25)")}>
               see all retreats
             </Link>
-            <a href="https://instagram.com/asha_experiences" target="_blank" rel="noopener noreferrer" style={btn} onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(195,158,136,0.45)")} onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(195,158,136,0.25)")}>
-              follow along @asha_experiences →
-            </a>
           </div>
+          <a href="https://instagram.com/asha_experiences" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 16, padding: "12px 8px", fontFamily: "var(--font-dm-sans)", fontSize: 14, color: "#F1F0E5", textDecoration: "none" }}>
+            follow along @asha_experiences →
+          </a>
         </FadeIn>
       </div>
     </section>
@@ -457,6 +477,8 @@ export default function HomePage() {
         <TwoOfUs />
         {/* 8 — what's next */}
         <WhatsNext />
+        {/* questions she has before picking a retreat */}
+        <HomeQuestions />
         {/* 9 — closing */}
         <Closing />
       </main>

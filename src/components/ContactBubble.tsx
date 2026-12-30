@@ -326,17 +326,18 @@ export default function ContactBubble() {
           </svg>
         ) : (
           <>
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFCF5" strokeWidth="1.5" aria-hidden="true">
+            <svg className="chat-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFCF5" strokeWidth="1.5" aria-hidden="true">
               <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.1-.5L3 21l1.7-5a8.2 8.2 0 0 1-.7-3.4 8.4 8.4 0 0 1 8.5-8.1 8.4 8.4 0 0 1 8.5 8z" />
             </svg>
-            <span style={{ fontFamily: "var(--font-dm-sans)", fontWeight: 500 }}>questions?</span>
+            <span className="chat-label" style={{ fontFamily: "var(--font-dm-sans)", fontWeight: 500 }}>questions?</span>
           </>
         )}
       </button>
       <style>{`
         .chat-toggle{height:72px;padding:0 30px 0 24px;font-size:19px}
         .chat-toggle[data-open="true"]{width:72px;padding:0}
-        @media(max-width:640px){.chat-toggle{height:58px;padding:0 22px 0 18px;font-size:17px}.chat-toggle[data-open="true"]{width:58px}}
+        /* phones: icon only, so it stops covering the text beside it */
+        @media(max-width:640px){.chat-toggle,.chat-toggle[data-open="true"]{width:52px;height:52px;padding:0}.chat-label{display:none}.chat-icon{width:24px;height:24px}}
       `}</style>
     </div>
   );

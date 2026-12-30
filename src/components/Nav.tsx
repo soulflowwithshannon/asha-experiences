@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { CALENDAR_URL } from "@/components/MeetUs";
 
 const retreats = [
   { href: "/retreats/mexico", label: "Becoming HER — Mexico 2026" },
@@ -83,7 +84,7 @@ export default function Nav() {
           /* On a phone the logo sits 28px in from the left (Nov 2026: 14px read
              as jammed against the edge) and 18px from the top. The logo box is
              44px tall in a 72px bar, the hamburger 30px. */
-          @media (max-width: 768px) {
+          @media (max-width: 767px) {
             .nav-bar { padding: 0 !important; }
             /* Pulled into the corner: aligning to the top of the bar rather
                than centring lets the gap above match the gap to the left. */
@@ -268,6 +269,25 @@ export default function Nav() {
               <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
             </svg>
           </a>
+
+          <a
+            href={CALENDAR_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              fontFamily: "var(--font-dm-sans)",
+              fontSize: 13,
+              fontWeight: 600,
+              color: lightOnDark ? "#2D2521" : "#FFFCF5",
+              background: lightOnDark ? "#F1F0E5" : "var(--color-accent)",
+              padding: "10px 18px",
+              textDecoration: "none",
+              whiteSpace: "nowrap",
+              transition: "color 0.2s ease, background 0.4s ease",
+            }}
+          >
+            book a call
+          </a>
         </div>
 
         {/* Mobile hamburger */}
@@ -365,6 +385,14 @@ export default function Nav() {
           <Link href="/contact" style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: pathname === "/contact" ? "var(--color-accent)" : "var(--color-text-body)", textDecoration: "none" }}>
             contact us
           </Link>
+          <a
+            href={CALENDAR_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, fontWeight: 600, color: "#FFFCF5", background: "var(--color-accent)", padding: "13px 20px", textAlign: "center", textDecoration: "none" }}
+          >
+            book a call
+          </a>
         </div>
       )}
     </nav>
