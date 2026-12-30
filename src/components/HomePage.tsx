@@ -8,13 +8,13 @@ import Link from "next/link";
 import Image from "next/image";
 import AllInclusive from "@/components/AllInclusive";
 import TripCard from "@/components/TripCard";
-import { useSyncExternalStore } from "react";
 import FadeIn, { SafeReveal } from "@/components/FadeIn";
 import RetreatMoments from "@/components/RetreatMoments";
 import HomeQuestions from "@/components/HomeQuestions";
 import { CALENDAR_URL } from "@/components/MeetUs";
 import InTheirWords from "@/components/InTheirWords";
-import { SOLD_NOTE, PAYMENT_PLAN_CLOSES } from "@/lib/kenya";
+import { SOLD_NOTE } from "@/lib/kenya";
+import { useKenyaPlan } from "@/lib/useKenyaPlan";
 
 const primaryBtn: React.CSSProperties = {
   display: "inline-block",
@@ -46,18 +46,8 @@ const secondaryBtn: React.CSSProperties = {
   transition: "background 0.3s ease",
 };
 
-// The Kenya plan reminder shows until the end of Dec 31, 2026 in New York,
-// then hides itself. The static HTML always includes it; the browser checks the real date.
-function usePlanOpen() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => Date.now() < PAYMENT_PLAN_CLOSES.getTime(),
-    () => true,
-  );
-}
-
 function Hero() {
-  const planOpen = usePlanOpen();
+  const plan = useKenyaPlan();
   return (
     <section
       className="section-dark hero-section"
@@ -171,10 +161,11 @@ function Hero() {
             all retreats
           </Link>
         </div>
-        {planOpen && (
+        {plan !== "none" && (
           <p className="hero-rise" style={{ animationDuration: "1s", animationDelay: "0.4s", marginTop: 14 }}>
             <Link href="/retreats/kenya#rooms" className="hero-plan">
-              Kenya&apos;s 10-month payment plan <span style={{ whiteSpace: "nowrap" }}>closes december 31</span>
+              Kenya&apos;s {plan === "ten" ? "10" : "9"}-month payment plan{" "}
+              <span style={{ whiteSpace: "nowrap" }}>closes {plan === "ten" ? "december 31" : "january 31"}</span>
             </Link>
           </p>
         )}
@@ -211,7 +202,7 @@ function ProofStrip() {
 }
 
 function NowBooking() {
-  const planOpen = usePlanOpen();
+  const plan = useKenyaPlan();
 
   const trips = [
     {
@@ -243,7 +234,11 @@ function NowBooking() {
       ],
       hook: "sunrise game drives, circles under open sky, and a week on 90,000 acres at the foot of Mount Kenya.",
       price: `$6,900 · all-inclusive${SOLD_NOTE ? ` · ${SOLD_NOTE}` : ""}`,
-      small: planOpen ? "10-month payment plan closes december 31" : "a $1,000 deposit holds your spot",
+      small: {
+        ten: "10-month payment plan closes december 31",
+        nine: "9-month payment plan closes january 31",
+        none: "a $1,000 deposit holds your spot",
+      }[plan],
       cta: "see the Kenya retreat",
     },
   ];

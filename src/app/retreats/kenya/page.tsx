@@ -6,8 +6,9 @@ import { Shower, Drop, Sparkle, Jar, PlugCharging, WifiMedium, Binoculars } from
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState, useSyncExternalStore, ReactNode } from "react";
-import { PAYMENT_PLAN_CLOSES, SOLD_NOTE } from "@/lib/kenya";
+import { useEffect, useRef, useState, ReactNode } from "react";
+import { SOLD_NOTE } from "@/lib/kenya";
+import { useKenyaPlan, type KenyaPlan } from "@/lib/useKenyaPlan";
 import FadeIn from "@/components/FadeIn";
 import CallHerHome from "@/components/CallHerHome";
 import { ClipPlayer } from "@/components/VideoPair";
@@ -17,15 +18,52 @@ import GuestQuote from "@/components/GuestQuote";
 import InTheirWords from "@/components/InTheirWords";
 import { SplitHeadline, StaggerBlock, StaggerChild } from "@/components/AnimatedText";
 
-/** The 10-month plan ($1,000 in December, then $590 a month January to October):
- *  shows until the end of Dec 31, 2026 (New York), then shows `after` instead. The static HTML always includes it; the browser checks the date. */
-function PlanDeadline({ children, after = null }: { children: ReactNode; after?: ReactNode }) {
-  const open = useSyncExternalStore(
-    () => () => {},
-    () => Date.now() < PAYMENT_PLAN_CLOSES.getTime(),
-    () => true,
+/** Rows of the "or pay monthly" table for each payment plan (see src/lib/useKenyaPlan.ts). */
+const planRows = {
+  ten: [
+    ["dec 2026", "$1,000 deposit"],
+    ["jan – oct 2027", "10 payments of $590"],
+  ],
+  nine: [
+    ["jan 2027", "$1,000 deposit"],
+    ["feb – oct 2027", "9 payments of $656"],
+  ],
+};
+
+/** Shows its children only while one of the named plans is on offer. */
+function WhilePlan({ is, children }: { is: KenyaPlan[]; children: ReactNode }) {
+  return <>{is.includes(useKenyaPlan()) ? children : null}</>;
+}
+
+function PlanNote() {
+  const plan = useKenyaPlan();
+  if (plan === "none") return null;
+  return (
+    <p className="hero-rise" style={{ animationDuration: "1s", animationDelay: "0.28s", fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", color: "#E8D5BC", marginTop: 8 }}>
+      {plan === "ten" ? "10-month payment plan closes december 31" : "9-month payment plan closes january 31"}
+    </p>
   );
-  return <>{open ? children : after}</>;
+}
+
+function PlanTable() {
+  const plan = useKenyaPlan();
+  if (plan === "none") {
+    return <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginTop: -12, marginBottom: 8 }}>or a $1,000 deposit, with the rest split evenly over the months that are left</p>;
+  }
+  return (
+    <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, lineHeight: 1.5, color: "var(--color-text-body)", marginTop: -8, marginBottom: 12 }}>
+      <p style={{ fontWeight: 600, color: "var(--color-text-headline)", marginBottom: 4 }}>or pay monthly</p>
+      {planRows[plan].map(([when, what]) => (
+        <div key={when} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "7px 0", borderTop: "0.5px solid var(--color-border)" }}>
+          <span>{when}</span>
+          <span style={{ fontWeight: 600, whiteSpace: "nowrap" }}>{what}</span>
+        </div>
+      ))}
+      <p style={{ fontSize: 13, fontWeight: 600, color: "color-mix(in srgb, var(--color-accent) 70%, #2D2521)", paddingTop: 7, borderTop: "0.5px solid var(--color-border)" }}>
+        {plan === "ten" ? "book by december 31 to get the 10-month plan" : "book by january 31 to get the 9-month plan"}
+      </p>
+    </div>
+  );
 }
 
 
@@ -165,11 +203,7 @@ function KenyaHero() {
         >
           $6,900 · all-inclusive{SOLD_NOTE && ` · ${SOLD_NOTE}`}
         </p>
-        <PlanDeadline>
-          <p className="hero-rise" style={{ animationDuration: "1s", animationDelay: "0.28s", fontFamily: "var(--font-dm-sans)", fontSize: 13, fontStyle: "italic", color: "#E8D5BC", marginTop: 8 }}>
-            10-month payment plan closes december 31
-          </p>
-        </PlanDeadline>
+        <PlanNote />
         <div className="hero-rise kenya-hero-btns" style={{ animationDuration: "1s", animationDelay: "0.3s", marginTop: 40, display: "flex", gap: 14, justifyContent: "center", alignItems: "center" }}>
           {/* STRIPE LINK: cottage - $1,000 deposit (same link as the rooms section) */}
           <a
@@ -312,9 +346,15 @@ const faqs: { question: string; answer: ReactNode }[] = [
         <p style={faqLead}><strong>two ways to pay:</strong></p>
         <ul style={faqList}>
           <li>pay in full, or</li>
-          <li>hold your spot with a <strong>$1,000 deposit</strong> in December, then pay the rest in <strong>10 monthly payments of $590</strong>, January to October 2027</li>
+          <li>hold your spot with a <strong>$1,000 deposit</strong>, then pay the rest monthly</li>
         </ul>
-        <p style={faqPara}>the balance is due <strong>30 days before the retreat (October 29, 2027)</strong>, so the 10-month plan is for women who book by December 31, 2026. book later and we&apos;ll split it evenly over the months that are left.</p>
+        <p style={faqLead}><strong>your monthly payments depend on when you book:</strong></p>
+        <ul style={faqList}>
+          <WhilePlan is={["ten"]}><li><strong>by December 31, 2026:</strong>{" "}10 payments of $590, January to October 2027</li></WhilePlan>
+          <WhilePlan is={["ten", "nine"]}><li><strong>in January 2027:</strong>{" "}9 payments of $656, February to October 2027</li></WhilePlan>
+          <li><strong>in February 2027 or later:</strong>{" "}we&apos;ll split it evenly over the months that are left</li>
+        </ul>
+        <p style={faqPara}>the balance is due <strong>30 days before the retreat (October 29, 2027)</strong>.</p>
         <p style={faqPara}><strong>all payments are non-refundable</strong>, including the deposit.</p>
         <p style={faqLead}><strong>if your plans change</strong>, you can transfer your spot:</p>
         <ul style={faqList}>
@@ -918,23 +958,7 @@ export default function KenyaPage() {
                       <p style={{ fontFamily: "var(--font-cormorant)", fontSize: 40, color: "var(--color-accent)", fontWeight: 400 }}>$6,900</p>
                       <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)" }}>per person · shared room · all-inclusive</p>
                     </div>
-                    <PlanDeadline
-                      after={<p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--color-text-body)", marginTop: -12, marginBottom: 8 }}>or a $1,000 deposit, with the rest split evenly over the months that are left</p>}
-                    >
-                      <div style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, lineHeight: 1.5, color: "var(--color-text-body)", marginTop: -8, marginBottom: 12 }}>
-                        <p style={{ fontWeight: 600, color: "var(--color-text-headline)", marginBottom: 4 }}>or pay monthly</p>
-                        {[
-                          ["dec 2026", "$1,000 deposit"],
-                          ["jan – oct 2027", "10 payments of $590"],
-                        ].map(([when, what]) => (
-                          <div key={when} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "7px 0", borderTop: "0.5px solid var(--color-border)" }}>
-                            <span>{when}</span>
-                            <span style={{ fontWeight: 600, whiteSpace: "nowrap" }}>{what}</span>
-                          </div>
-                        ))}
-                        <p style={{ fontSize: 13, fontWeight: 600, color: "color-mix(in srgb, var(--color-accent) 70%, #2D2521)", paddingTop: 7, borderTop: "0.5px solid var(--color-border)" }}>book by december 31 to get the 10-month plan</p>
-                      </div>
-                    </PlanDeadline>
+                    <PlanTable />
                     <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12.5, fontStyle: "italic", color: "var(--color-text-body)", marginBottom: 20 }}>everything but your flight and a few small extras</p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 10 }} className="cottage-buttons">
                       {/* STRIPE LINK: cottage - pay in full */}
