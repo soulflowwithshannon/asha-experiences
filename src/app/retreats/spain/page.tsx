@@ -116,7 +116,7 @@ function SpainHero() {
           Andalusia, Spain
         </p>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: "clamp(15px,2vw,20px)", fontWeight: 500, color: "#F6E3EC", maxWidth: 640, margin: "40px auto 0", lineHeight: 1.7 }}>
-          <span className="amor-tagline" style={{ display: "block", fontSize: "clamp(21px,2.8vw,28px)", fontWeight: 400, letterSpacing: "0.08em", color: "#FFF4FA", lineHeight: 1.3 }}>a summer love affair <br className="amor-phone-br" />with yourself</span>
+          <span className="amor-tagline" style={{ display: "block", fontSize: "clamp(21px,2.8vw,28px)", fontWeight: 400, letterSpacing: "0.08em", color: "#FFF4FA", lineHeight: 1.3 }}>5 nights in Spain. <br className="amor-phone-br" />why not?</span>
         </p>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, letterSpacing: "0.04em", color: "#F6E3EC", marginTop: 24, fontWeight: 600, textShadow: "0 1px 10px rgba(36,23,42,0.7)" }}>
           from $2,000 · all-inclusive · only 10 spots
