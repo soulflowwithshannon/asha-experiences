@@ -121,9 +121,16 @@ function SpainHero() {
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, letterSpacing: "0.04em", color: "#F6E3EC", marginTop: 24, fontWeight: 600, textShadow: "0 1px 10px rgba(36,23,42,0.7)" }}>
           from $2,000 · all-inclusive · only 10 spots
         </p>
-        <a href="#rooms" className="amor-btn" style={{ display: "inline-block", marginTop: 28, padding: "14px 30px", borderRadius: 999, background: AMOR.pinkDeep, color: "#fff", fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.04em", textDecoration: "none", boxShadow: `0 0 24px rgba(255,79,174,0.55)` }}>
-          choose your room →
-        </a>
+        <div className="amor-hero-btns" style={{ display: "flex", gap: 14, justifyContent: "center", alignItems: "center", marginTop: 28 }}>
+          {/* same deposit checkout as the room cards */}
+          <a href={DEPOSIT_URL} target="_blank" rel="noopener noreferrer" className="amor-btn" style={{ display: "inline-block", marginTop: 0, padding: "14px 30px", borderRadius: 999, background: AMOR.pinkDeep, border: "1.5px solid #D11C7A", color: "#fff", fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.04em", textDecoration: "none", boxShadow: `0 0 24px rgba(255,79,174,0.55)` }}>
+            hold my spot — {DEPOSIT}
+          </a>
+          <a href="#rooms" className="amor-btn" style={{ display: "inline-block", marginTop: 0, padding: "14px 30px", borderRadius: 999, background: "rgba(36,23,42,0.35)", border: "1.5px solid #FFE6F3", color: "#fff", fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 700, letterSpacing: "0.04em", textDecoration: "none" }}>
+            choose your room →
+          </a>
+        </div>
+        <style>{`@media (max-width: 560px) { .amor-hero-btns { flex-direction: column !important; align-items: stretch !important; max-width: 300px; margin-left: auto; margin-right: auto; } .amor-hero-btns a { text-align: center; } }`}</style>
       </div>
     </section>
   );
