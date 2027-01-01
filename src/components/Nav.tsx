@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { CALENDAR_URL } from "@/components/MeetUs";
 
 const retreats = [
-  { href: "/retreats/mexico", label: "Becoming HER — Mexico 2026" },
   { href: "/retreats/morocco", label: "Sacred Sands — Morocco 2026" },
   { href: "/retreats/spain", label: "Casa Amor — Spain 2027" },
   { href: "/retreats/kenya", label: "Into the Wild — Kenya 2027" },
